@@ -1,59 +1,65 @@
-# SiennaworkFrontend
+# SiennaWork — Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.2.
+## Descripción
 
-## Development server
+SiennaWork es una plataforma web de comercio electrónico
+para una tienda de ropa, orientada a facilitar la consulta
+del catálogo, la compra en línea y la recolección de
+pedidos en sucursal (pickup).
 
-To start a local development server, run:
+Este repositorio contiene el frontend de la plataforma,
+desarrollado con Angular.
 
-```bash
-ng serve
-```
+## Tecnologías
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 22
+- TypeScript
+- SCSS
+- Node.js 24 LTS
 
-## Code scaffolding
+## Arquitectura
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+El sistema contempla una arquitectura separada:
 
-```bash
-ng generate component component-name
-```
+- Frontend: Angular
+- Backend: Laravel (repositorio independiente)
+- Base de datos: MySQL
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+La comunicación entre frontend y backend se realizará
+mediante una API. Esta integración está pendiente.
 
-```bash
-ng generate --help
-```
+## Instalación y ejecución
 
-## Building
+Requisitos:
+- Node.js 24 LTS
+- npm
 
-To build the project run:
+Instalar dependencias:
 
-```bash
-ng build
-```
+npm ci
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Iniciar servidor de desarrollo:
 
-## Running unit tests
+npm start
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+Abrir en el navegador:
 
-```bash
-ng test
-```
+http://localhost:4200
 
-## Running end-to-end tests
+## Estado del proyecto
 
-For end-to-end (e2e) testing, run:
+- [x] Creación inicial del proyecto Angular.
+- [x] Compilación y ejecución local verificadas.
+- [ ] Implementación de pantallas.
+- [ ] Configuración de navegación funcional.
+- [ ] Integración con el backend.
+- [ ] Pruebas funcionales.
 
-```bash
-ng e2e
-```
+## Proyecto académico
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Universidad Tecnológica de Torreón  
+Formulación de Proyectos de Tecnología  
+Equipo 3 — Unidad 2
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+La documentación completa se integrará conforme
+avance el desarrollo del proyecto.
