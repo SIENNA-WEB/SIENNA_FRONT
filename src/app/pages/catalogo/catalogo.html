@@ -1,0 +1,53 @@
+
+<section class="catalogo">
+  <header class="catalogo-header">
+    <p class="subtitulo">SIENNAWORK · COLECCIÓN</p>
+    <h1>Descubre nuestra colección</h1>
+    <p>Prendas para cada estilo y ocasión.</p>
+  </header>
+
+  <nav class="categorias" aria-label="Categorías de productos">
+    @for (categoria of categorias; track categoria) {
+      <button
+        type="button"
+        [class.activa]="categoriaActiva() === categoria"
+        [attr.aria-pressed]="categoriaActiva() === categoria"
+        (click)="categoriaActiva.set(categoria)">
+        {{ categoria }}
+      </button>
+    }
+  </nav>
+
+  <div class="resultado">
+    <span>{{ productosFiltrados().length }} productos</span>
+    <span>Precios en MXN</span>
+  </div>
+
+  <div class="productos-grid">
+    @for (producto of productosFiltrados(); track producto.id) {
+      <article class="producto-card">
+        <a [routerLink]="['/producto', producto.id]">
+          <div class="imagen-producto">
+            <span>SIENNAWORK</span>
+            <small>Imagen de ejemplo</small>
+          </div>
+        </a>
+
+        <div class="producto-info">
+          <p class="categoria">{{ producto.categoria }}</p>
+          <h2>{{ producto.nombre }}</h2>
+          <p class="precio">
+            {{ producto.precio | currency:'MXN':'symbol-narrow':'1.0-0' }} MXN
+          </p>
+          <p class="variantes">
+            Color: {{ producto.color }} · Tallas: {{ producto.tallas.join(', ') }}
+          </p>
+
+          <a class="ver-detalle" [routerLink]="['/producto', producto.id]">
+            Ver producto
+          </a>
+        </div>
+      </article>
+    }
+  </div>
+</section>
