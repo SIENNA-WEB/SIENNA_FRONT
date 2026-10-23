@@ -1,0 +1,311 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+  color: #202020;
+}
+
+.saltar-contenido {
+  position: absolute;
+  left: -9999px;
+  z-index: 100;
+
+  &:focus {
+    left: 12px;
+    top: 12px;
+    padding: 12px;
+    background: #fff;
+  }
+}
+
+.encabezado {
+  position: relative;
+  z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.barra-informativa {
+  background: #1b1b1b;
+  color: white;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-align: center;
+  padding: 10px;
+}
+
+.encabezado-principal {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  max-width: 1500px;
+  margin: auto;
+  padding: 24px 36px;
+}
+
+.navegacion-izquierda {
+  display: flex;
+  align-items: center;
+}
+
+.navegacion-escritorio {
+  display: flex;
+  gap: 26px;
+
+  a {
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 1px;
+    white-space: nowrap;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+  }
+}
+
+.logo-sienna {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(33px, 4vw, 49px);
+  letter-spacing: 0.075em;
+  line-height: 1.2;
+  color: #111;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 21px;
+}
+
+.boton-icono {
+  width: 25px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: #222;
+
+  svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+
+  &:hover {
+    opacity: 0.55;
+  }
+}
+
+.boton-menu {
+  display: none;
+}
+
+.buscador {
+  padding: 22px 36px;
+  border-top: 1px solid #eeeeee;
+  max-width: 100%;
+  background: #fafafa;
+
+  label {
+    display: block;
+    max-width: 800px;
+    margin: 0 auto 8px;
+    font-size: 12px;
+    color: #555;
+  }
+}
+
+.buscador-controles {
+  display: flex;
+  max-width: 800px;
+  margin: auto;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #d4d4d4;
+    padding: 13px 15px;
+    background: white;
+    outline-offset: 3px;
+  }
+
+  button {
+    padding: 12px 25px;
+    border: 1px solid #1b1b1b;
+    background: #1b1b1b;
+    color: white;
+    cursor: pointer;
+    letter-spacing: 1px;
+    font-size: 11px;
+  }
+}
+
+.navegacion-movil {
+  display: none;
+}
+
+.contenido {
+  min-height: 65vh;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px 36px 60px;
+}
+
+.pie-pagina {
+  background: #f7f6f4;
+  padding: 55px 36px 25px;
+}
+
+.pie-contenido {
+  max-width: 1400px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  padding-bottom: 50px;
+
+  p {
+    color: #666;
+    font-size: 13px;
+  }
+
+  .pie-logo {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 29px;
+    color: #111;
+    letter-spacing: 2px;
+    margin: 0 0 8px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+
+    a {
+      font-size: 12px;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.pie-inferior {
+  max-width: 1400px;
+  margin: auto;
+  padding-top: 22px;
+  border-top: 1px solid #dedbd8;
+  color: #777;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .encabezado-principal {
+    padding: 20px;
+  }
+
+  .navegacion-escritorio {
+    gap: 12px;
+  }
+
+  .acciones {
+    gap: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  .barra-informativa {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .encabezado-principal {
+    padding: 15px 18px;
+    gap: 8px;
+  }
+
+  .navegacion-escritorio {
+    display: none;
+  }
+
+  .boton-menu {
+    display: inline-flex;
+  }
+
+  .logo-sienna {
+    font-size: 31px;
+    letter-spacing: 0.04em;
+  }
+
+  .acciones {
+    gap: 12px;
+  }
+
+  .acciones .boton-icono svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .navegacion-movil {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #eee;
+    padding: 15px 24px 25px;
+
+    a {
+      padding: 13px 0;
+      text-decoration: none;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+  }
+
+  .buscador {
+    padding: 18px;
+  }
+
+  .contenido {
+    padding: 18px;
+  }
+
+  .pie-contenido,
+  .pie-inferior {
+    flex-direction: column;
+  }
+
+  .pie-pagina {
+    padding: 35px 22px 20px;
+  }
+}
+
+@media (max-width: 390px) {
+  .logo-sienna {
+    font-size: 25px;
+  }
+
+  .acciones {
+    gap: 8px;
+  }
+
+  .encabezado-principal {
+    padding-inline: 12px;
+  }
+}

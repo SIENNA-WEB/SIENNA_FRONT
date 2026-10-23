@@ -1,3 +1,61 @@
+
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  { path: '', redirectTo: 'catalogo', pathMatch: 'full' },
+
+  {
+    path: 'catalogo',
+    loadComponent: () =>
+      import('./pages/catalogo/catalogo').then(m => m.Catalogo),
+  },
+  {
+    path: 'producto/:id',
+    loadComponent: () =>
+      import('./pages/detalle-producto/detalle-producto')
+        .then(m => m.DetalleProducto),
+  },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./pages/login/login').then(m => m.Login),
+  },
+  {
+    path: 'registro',
+    loadComponent: () =>
+      import('./pages/registro/registro').then(m => m.Registro),
+  },
+  {
+    path: 'perfil',
+    loadComponent: () =>
+      import('./pages/perfil/perfil').then(m => m.Perfil),
+  },
+  {
+    path: 'carrito',
+    loadComponent: () =>
+      import('./pages/carrito/carrito').then(m => m.Carrito),
+  },
+  {
+    path: 'checkout',
+    loadComponent: () =>
+      import('./pages/checkout/checkout').then(m => m.Checkout),
+  },
+  {
+    path: 'pedidos',
+    loadComponent: () =>
+      import('./pages/pedidos/pedidos').then(m => m.Pedidos),
+  },
+  {
+    path: 'personal',
+    loadComponent: () =>
+      import('./pages/personal/personal').then(m => m.Personal),
+  },
+  {
+    path: 'administracion',
+    loadComponent: () =>
+      import('./pages/administracion/administracion')
+        .then(m => m.Administracion),
+  },
+
+  { path: '**', redirectTo: 'catalogo' },
+];
