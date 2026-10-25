@@ -1,0 +1,36 @@
+
+/* Reutilizar la identidad visual del login */
+@use '../login/login.scss';
+
+/* Ajustes específicos del registro */
+
+.acceso-formulario {
+  padding-top: 45px;
+  padding-bottom: 45px;
+}
+
+.volver {
+  margin-bottom: 32px;
+}
+
+.encabezado-formulario {
+  margin-bottom: 28px;
+}
+
+.campo {
+  margin-bottom: 19px;
+}
+
+.panel-sienna {
+  align-items: center;
+}
+
+@media (max-width: 540px) {
+  .acceso-formulario {
+    padding: 25px 18px 35px;
+  }
+
+  .encabezado-formulario h1 {
+    font-size: 38px;
+  }
+}

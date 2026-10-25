@@ -1,1 +1,288 @@
-<p>perfil works!</p>
+
+<section class="perfil">
+
+  <header class="perfil-encabezado">
+    <a routerLink="/catalogo" class="volver">
+      ← Volver a la tienda
+    </a>
+
+    <p class="etiqueta">SIENNA · MI CUENTA</p>
+    <h1>Mi perfil</h1>
+
+    <p class="intro">
+      Un espacio para tus datos, preferencias y prendas favoritas.
+    </p>
+
+    <p class="aviso-demo">
+      Vista de demostración académica. No existe una sesión
+      real ni se guardan datos permanentemente.
+      Utiliza únicamente información ficticia.
+    </p>
+  </header>
+
+  <div class="perfil-grid">
+
+    <!-- INFORMACIÓN PERSONAL -->
+    <section class="panel">
+      <div class="panel-titulo">
+        <span>01</span>
+        <h2>Información personal</h2>
+      </div>
+
+      <form (submit)="guardarDatos($event)">
+
+        <div class="campo">
+          <label for="nombre-perfil">Nombre completo</label>
+          <input
+            id="nombre-perfil"
+            type="text"
+            [value]="nombre()"
+            (input)="actualizarNombre($event)"
+          />
+        </div>
+
+        <div class="campo">
+          <label for="correo-perfil">Correo electrónico</label>
+          <input
+            id="correo-perfil"
+            type="email"
+            [value]="correo()"
+            (input)="actualizarCorreo($event)"
+          />
+        </div>
+
+        <button type="submit" class="boton-principal">
+          APLICAR CAMBIOS · DEMO
+        </button>
+
+        @if (mensaje()) {
+          <p class="mensaje" role="status">
+            {{ mensaje() }}
+          </p>
+        }
+
+      </form>
+    </section>
+
+    <!-- PREFERENCIAS -->
+    <section class="panel">
+      <div class="panel-titulo">
+        <span>02</span>
+        <h2>Mis preferencias</h2>
+      </div>
+
+      <div class="grupo-preferencia">
+        <h3>Talla preferida</h3>
+
+        <div class="opciones">
+          @for (talla of tallas; track talla) {
+            <button
+              type="button"
+              [class.activa]="tallaPreferida() === talla"
+              [attr.aria-pressed]="tallaPreferida() === talla"
+              (click)="seleccionarTalla(talla)">
+              {{ talla }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="grupo-preferencia">
+        <h3>Color preferido</h3>
+
+        <div class="opciones">
+          @for (color of colores; track color) {
+            <button
+              type="button"
+              [class.activa]="colorPreferido() === color"
+              [attr.aria-pressed]="colorPreferido() === color"
+              (click)="seleccionarColor(color)">
+              {{ color }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="grupo-preferencia">
+        <h3>Categorías de interés</h3>
+
+        <div class="opciones">
+          @for (categoria of categorias; track categoria) {
+            <button
+              type="button"
+              [class.activa]="categoriasSeleccionadas().includes(categoria)"
+              [attr.aria-pressed]="categoriasSeleccionadas().includes(categoria)"
+              (click)="alternarCategoria(categoria)">
+              {{ categoria }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <p class="nota">
+        Estas preferencias son simuladas. La selección de
+        categorías modifica los productos de la sección «Para ti».
+      </p>
+    </section>
+
+  </div>
+
+  <!-- PEDIDOS -->
+  <section class="pedidos-panel">
+    <div>
+      <p class="etiqueta">TUS COMPRAS</p>
+      <h2>Historial de pedidos</h2>
+      <p>
+        Consulta el estado de tus compras y la preparación
+        para recolección en sucursal.
+      </p>
+    </div>
+
+    <a routerLink="/pedidos" class="boton-secundario">
+      VER MIS PEDIDOS →
+    </a>
+  </section>
+
+  <!-- FAVORITOS -->
+  <section class="seccion-productos">
+    <div class="seccion-titulo">
+      <div>
+        <p class="etiqueta">TU SELECCIÓN</p>
+        <h2>Mis favoritos</h2>
+      </div>
+      <span>{{ favoritos().length }} productos</span>
+    </div>
+
+    @if (favoritos().length > 0) {
+      <div class="productos-grid">
+        @for (producto of favoritos(); track producto.id) {
+          <article class="producto-card">
+
+            <a [routerLink]="['/producto', producto.id]">
+              <img
+                [src]="producto.imagenes[0].src"
+                [alt]="producto.imagenes[0].alt"
+                loading="lazy"
+              />
+            </a>
+
+            <p class="categoria">{{ producto.categoria }}</p>
+            <h3>{{ producto.nombre }}</h3>
+
+            <p class="precio">
+              {{ producto.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}
+              MXN
+            </p>
+
+            <button
+              type="button"
+              class="favorito-accion"
+              (click)="alternarFavorito(producto.id)">
+              ♥ Quitar de favoritos
+            </button>
+
+          </article>
+        }
+      </div>
+    } @else {
+      <p class="vacio">
+        No tienes productos favoritos en esta demostración.
+      </p>
+    }
+  </section>
+
+  <!-- VISTOS RECIENTEMENTE -->
+  <section class="seccion-productos">
+    <div class="seccion-titulo">
+      <div>
+        <p class="etiqueta">TU HISTORIAL</p>
+        <h2>Vistos recientemente</h2>
+      </div>
+    </div>
+
+    <div class="productos-grid">
+      @for (producto of vistosRecientemente; track producto.id) {
+        <article class="producto-card">
+
+          <a [routerLink]="['/producto', producto.id]">
+            <img
+              [src]="producto.imagenes[0].src"
+              [alt]="producto.imagenes[0].alt"
+              loading="lazy"
+            />
+          </a>
+
+          <p class="categoria">{{ producto.categoria }}</p>
+          <h3>{{ producto.nombre }}</h3>
+
+          <p class="precio">
+            {{ producto.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}
+            MXN
+          </p>
+        </article>
+      }
+    </div>
+
+    <p class="nota">
+      Esta sección muestra productos de ejemplo;
+      todavía no registra visitas reales.
+    </p>
+  </section>
+
+  <!-- PARA TI -->
+  <section class="seccion-productos">
+    <div class="seccion-titulo">
+      <div>
+        <p class="etiqueta">DESCUBRE SIENNA</p>
+        <h2>Para ti</h2>
+      </div>
+    </div>
+
+    <p class="nota">
+      Selección de demostración basada en tus categorías de interés.
+    </p>
+
+    @if (recomendaciones().length > 0) {
+      <div class="productos-grid">
+
+        @for (producto of recomendaciones(); track producto.id) {
+          <article class="producto-card">
+
+            <a [routerLink]="['/producto', producto.id]">
+              <img
+                [src]="producto.imagenes[0].src"
+                [alt]="producto.imagenes[0].alt"
+                loading="lazy"
+              />
+            </a>
+
+            <p class="categoria">{{ producto.categoria }}</p>
+            <h3>{{ producto.nombre }}</h3>
+
+            <p class="precio">
+              {{ producto.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}
+              MXN
+            </p>
+
+            <button
+              type="button"
+              class="favorito-accion"
+              [attr.aria-pressed]="esFavorito(producto.id)"
+              (click)="alternarFavorito(producto.id)">
+              {{ esFavorito(producto.id)
+                  ? '♥ Quitar de favoritos'
+                  : '♡ Agregar a favoritos' }}
+            </button>
+
+          </article>
+        }
+
+      </div>
+    } @else {
+      <p class="vacio">
+        Selecciona alguna categoría de interés para ver productos.
+      </p>
+    }
+  </section>
+
+</section>

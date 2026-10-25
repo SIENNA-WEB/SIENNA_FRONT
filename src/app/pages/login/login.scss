@@ -1,0 +1,373 @@
+
+.acceso {
+  max-width: 1150px;
+  margin: 45px auto 85px;
+
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+
+  border: 1px solid #eee8e3;
+  background: #fff;
+}
+
+/* FORMULARIO */
+
+.acceso-formulario {
+  padding: clamp(28px, 5vw, 75px);
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 50px;
+
+  color: #867970;
+  text-decoration: none;
+  font-size: 12px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* ENCABEZADO */
+
+.encabezado-formulario {
+  margin-bottom: 40px;
+
+  .etiqueta {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    color: #977f6d;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(38px, 4vw, 49px);
+    font-weight: 400;
+    margin: 0 0 15px;
+    color: #242121;
+  }
+
+  .descripcion {
+    color: #807770;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 400px;
+  }
+}
+
+/* CAMPOS */
+
+.campo {
+  margin-bottom: 25px;
+
+  label {
+    display: block;
+    margin-bottom: 10px;
+
+    color: #34302e;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  input {
+    width: 100%;
+    height: 48px;
+    padding: 12px 14px;
+
+    background: #fff;
+    color: #242121;
+
+    border: 1px solid #dcd7d2;
+    border-radius: 0;
+
+    font-size: 13px;
+
+    &:focus {
+      outline: 1px solid #242121;
+      border-color: #242121;
+    }
+
+    &[aria-invalid="true"] {
+      border-color: #a94442;
+    }
+  }
+}
+
+/* CONTRASEÑA */
+
+.campo-contrasena {
+  display: flex;
+  position: relative;
+
+  input {
+    padding-right: 90px;
+  }
+
+  .mostrar {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    background: transparent;
+    border: 0;
+
+    cursor: pointer;
+    color: #655b54;
+    font-size: 11px;
+  }
+}
+
+/* VALIDACIONES */
+
+.error {
+  margin: 8px 0 0;
+  color: #a94442;
+  font-size: 11px;
+}
+
+.nota-seguridad {
+  margin: 16px 0;
+
+  color: #85796f;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* BOTÓN INICIAR SESIÓN */
+
+.boton-ingresar {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 20px;
+
+  background: #242121;
+  color: #fff;
+
+  border: 1px solid #242121;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+
+  cursor: pointer;
+
+  &:hover {
+    background: #44403e;
+  }
+}
+
+/* MENSAJE DE DEMOSTRACIÓN */
+
+.mensaje {
+  background: #f4f0eb;
+  color: #5a514b;
+
+  padding: 13px;
+  margin-top: 15px;
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ENLACE AL PERFIL */
+
+.continuar-demo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 15px;
+  padding: 16px 18px;
+
+  border: 1px solid #242121;
+
+  color: #242121;
+  background: #fff;
+
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background: #242121;
+    color: #fff;
+  }
+
+  span:last-child {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+}
+
+/* REGISTRO */
+
+.registro {
+  margin-top: 35px;
+  padding-top: 26px;
+
+  border-top: 1px solid #e9e5e1;
+  text-align: center;
+
+  p {
+    color: #807770;
+    font-size: 13px;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 12px;
+
+    color: #242121;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    text-decoration: none;
+    border-bottom: 1px solid #242121;
+    padding-bottom: 5px;
+  }
+}
+
+/* PANEL EDITORIAL */
+
+.panel-sienna {
+  background: #f0e8df;
+
+  padding: clamp(30px, 5vw, 65px);
+
+  display: flex;
+  align-items: center;
+}
+
+.panel-contenido {
+  width: 100%;
+}
+
+.panel-etiqueta {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #927a69;
+  margin-bottom: 22px;
+}
+
+.panel-sienna h2 {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(35px, 4vw, 49px);
+  font-weight: 400;
+  line-height: 1.15;
+
+  color: #292321;
+  margin-bottom: 20px;
+}
+
+.panel-descripcion {
+  color: #776c64;
+
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 360px;
+}
+
+/* BENEFICIOS */
+
+.beneficios {
+  margin-top: 45px;
+}
+
+.beneficio {
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+
+  padding: 20px 0;
+  border-top: 1px solid #d8ccc1;
+
+  span {
+    color: #9c8878;
+    font-family: Georgia, serif;
+    font-size: 19px;
+  }
+
+  h3 {
+    margin: 0 0 8px;
+
+    color: #292321;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  p {
+    color: #84776d;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+.firma {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: 35px;
+  letter-spacing: 2px;
+
+  text-align: right;
+  margin-top: 55px;
+  color: #968071;
+}
+
+/* TABLET */
+
+@media (max-width: 850px) {
+  .acceso {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-sienna {
+    padding: 35px;
+  }
+
+  .beneficios {
+    margin-top: 25px;
+  }
+}
+
+/* CELULAR */
+
+@media (max-width: 540px) {
+  .acceso {
+    margin: 10px auto 45px;
+  }
+
+  .acceso-formulario {
+    padding: 28px 18px 35px;
+  }
+
+  .volver {
+    margin-bottom: 35px;
+  }
+
+  .encabezado-formulario {
+    margin-bottom: 28px;
+  }
+
+  .panel-sienna {
+    padding: 28px 20px;
+  }
+
+  .panel-sienna h2 {
+    font-size: 35px;
+  }
+
+  .firma {
+    margin-top: 30px;
+  }
+}

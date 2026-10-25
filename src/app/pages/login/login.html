@@ -1,1 +1,275 @@
-<p>login works!</p>
+
+<section class="acceso">
+
+  <!-- FORMULARIO DE ACCESO -->
+  <div class="acceso-formulario">
+
+    <a
+      routerLink="/catalogo"
+      class="volver">
+      ← Volver a la tienda
+    </a>
+
+    <!-- ENCABEZADO -->
+    <div class="encabezado-formulario">
+
+      <p class="etiqueta">
+        SIENNA · MI CUENTA
+      </p>
+
+      <h1>Iniciar sesión</h1>
+
+      <p class="descripcion">
+        Accede a tu cuenta para consultar tus preferencias,
+        productos favoritos y pedidos.
+      </p>
+
+    </div>
+
+    <!-- FORMULARIO -->
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="enviar()"
+      novalidate>
+
+      <!-- CORREO -->
+      <div class="campo">
+
+        <label for="correo">
+          Correo electrónico
+        </label>
+
+        <input
+          id="correo"
+          type="email"
+          formControlName="correo"
+          autocomplete="username"
+          placeholder="correo@ejemplo.com"
+          [attr.aria-invalid]="
+            formulario.controls.correo.touched &&
+            formulario.controls.correo.invalid
+          "
+          (input)="reiniciarDemo()"
+        />
+
+        @if (
+          formulario.controls.correo.touched &&
+          formulario.controls.correo.hasError('required')
+        ) {
+
+          <p class="error" role="alert">
+            Ingresa tu correo electrónico.
+          </p>
+
+        } @else if (
+          formulario.controls.correo.touched &&
+          formulario.controls.correo.hasError('email')
+        ) {
+
+          <p class="error" role="alert">
+            Ingresa un correo electrónico válido.
+          </p>
+
+        }
+
+      </div>
+
+      <!-- CONTRASEÑA -->
+      <div class="campo">
+
+        <label for="contrasena">
+          Contraseña
+        </label>
+
+        <div class="campo-contrasena">
+
+          <input
+            id="contrasena"
+            [type]="
+              mostrarContrasena()
+                ? 'text'
+                : 'password'
+            "
+            formControlName="contrasena"
+            autocomplete="current-password"
+            placeholder="Ingresa tu contraseña"
+            [attr.aria-invalid]="
+              formulario.controls.contrasena.touched &&
+              formulario.controls.contrasena.invalid
+            "
+            (input)="reiniciarDemo()"
+          />
+
+          <button
+            type="button"
+            class="mostrar"
+            [attr.aria-label]="
+              mostrarContrasena()
+                ? 'Ocultar contraseña'
+                : 'Mostrar contraseña'
+            "
+            (click)="alternarContrasena()">
+
+            {{
+              mostrarContrasena()
+                ? 'Ocultar'
+                : 'Mostrar'
+            }}
+
+          </button>
+
+        </div>
+
+        @if (
+          formulario.controls.contrasena.touched &&
+          formulario.controls.contrasena.hasError('required')
+        ) {
+
+          <p class="error" role="alert">
+            Ingresa tu contraseña.
+          </p>
+
+        }
+
+      </div>
+
+      <!-- AVISO ACADÉMICO -->
+      <p class="nota-seguridad">
+        Prototipo académico: utiliza datos ficticios.
+        No ingreses contraseñas reales.
+      </p>
+
+      <!-- BOTÓN DE ACCESO -->
+      <button
+        type="submit"
+        class="boton-ingresar">
+
+        INICIAR SESIÓN
+
+      </button>
+
+      <!-- MENSAJE DE VALIDACIÓN -->
+      @if (mensaje()) {
+
+        <p
+          class="mensaje"
+          role="status">
+
+          {{ mensaje() }}
+
+        </p>
+
+      }
+
+      <!-- ACCESO AL PERFIL -->
+      @if (accesoDemoValidado()) {
+
+        <a
+          routerLink="/perfil"
+          class="continuar-demo">
+
+          <span>
+            VER PERFIL DE DEMOSTRACIÓN
+          </span>
+
+          <span aria-hidden="true">
+            →
+          </span>
+
+        </a>
+
+      }
+
+    </form>
+
+    <!-- CREAR CUENTA -->
+    <div class="registro">
+
+      <p>
+        ¿Todavía no tienes una cuenta?
+      </p>
+
+      <a routerLink="/registro">
+        CREAR CUENTA
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- PANEL EDITORIAL -->
+  <aside class="panel-sienna">
+
+    <div class="panel-contenido">
+
+      <p class="panel-etiqueta">
+        TU EXPERIENCIA SIENNA
+      </p>
+
+      <h2>
+        Una experiencia más personal.
+      </h2>
+
+      <p class="panel-descripcion">
+        Organiza tus preferencias, descubre prendas
+        de tu interés y consulta tus compras.
+      </p>
+
+      <!-- BENEFICIOS -->
+      <div class="beneficios">
+
+        <div class="beneficio">
+
+          <span>01</span>
+
+          <div>
+            <h3>Tus preferencias</h3>
+
+            <p>
+              Guarda tus tallas, colores y categorías
+              favoritas.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="beneficio">
+
+          <span>02</span>
+
+          <div>
+            <h3>Productos favoritos</h3>
+
+            <p>
+              Consulta las prendas que te interesan.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="beneficio">
+
+          <span>03</span>
+
+          <div>
+            <h3>Seguimiento de pedidos</h3>
+
+            <p>
+              Consulta el estado de tus compras
+              para recoger en sucursal.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+      <p class="firma">
+        SIENNA
+      </p>
+
+    </div>
+
+  </aside>
+
+</section>

@@ -1,1 +1,234 @@
-<p>registro works!</p>
+
+<section class="acceso">
+
+  <div class="acceso-formulario">
+
+    <a routerLink="/catalogo" class="volver">
+      ← Volver a la tienda
+    </a>
+
+    <div class="encabezado-formulario">
+      <p class="etiqueta">SIENNA · MI CUENTA</p>
+
+      <h1>Crear cuenta</h1>
+
+      <p class="descripcion">
+        Regístrate como cliente para disfrutar de
+        una experiencia personalizada en SIENNA.
+      </p>
+    </div>
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="registrar()"
+      novalidate>
+
+      <!-- NOMBRE -->
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+
+        <input
+          id="nombre"
+          type="text"
+          formControlName="nombre"
+          autocomplete="name"
+          placeholder="Tu nombre completo"
+        />
+
+        @if (
+          formulario.controls.nombre.touched &&
+          formulario.controls.nombre.invalid
+        ) {
+          <p class="error">
+            Ingresa un nombre de al menos 2 caracteres.
+          </p>
+        }
+      </div>
+
+      <!-- CORREO -->
+      <div class="campo">
+        <label for="correo-registro">
+          Correo electrónico
+        </label>
+
+        <input
+          id="correo-registro"
+          type="email"
+          formControlName="correo"
+          autocomplete="email"
+          placeholder="correo@ejemplo.com"
+        />
+
+        @if (
+          formulario.controls.correo.touched &&
+          formulario.controls.correo.invalid
+        ) {
+          <p class="error">
+            Ingresa un correo electrónico válido.
+          </p>
+        }
+      </div>
+
+      <!-- CONTRASEÑA -->
+      <div class="campo">
+        <label for="contrasena-registro">
+          Contraseña
+        </label>
+
+        <div class="campo-contrasena">
+          <input
+            id="contrasena-registro"
+            [type]="mostrarContrasena() ? 'text' : 'password'"
+            formControlName="contrasena"
+            autocomplete="new-password"
+            placeholder="Mínimo 8 caracteres"
+          />
+
+          <button
+            type="button"
+            class="mostrar"
+            (click)="mostrarContrasena.set(!mostrarContrasena())">
+            {{ mostrarContrasena() ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+
+        @if (
+          formulario.controls.contrasena.touched &&
+          formulario.controls.contrasena.invalid
+        ) {
+          <p class="error">
+            La contraseña debe tener al menos 8 caracteres.
+          </p>
+        }
+      </div>
+
+      <!-- CONFIRMACIÓN -->
+      <div class="campo">
+        <label for="confirmar-contrasena">
+          Confirmar contraseña
+        </label>
+
+        <div class="campo-contrasena">
+          <input
+            id="confirmar-contrasena"
+            [type]="mostrarConfirmacion() ? 'text' : 'password'"
+            formControlName="confirmar"
+            autocomplete="new-password"
+            placeholder="Repite tu contraseña"
+          />
+
+          <button
+            type="button"
+            class="mostrar"
+            (click)="mostrarConfirmacion.set(!mostrarConfirmacion())">
+            {{ mostrarConfirmacion() ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+
+        @if (
+          formulario.controls.confirmar.touched &&
+          formulario.controls.confirmar.hasError('required')
+        ) {
+          <p class="error">
+            Confirma tu contraseña.
+          </p>
+        }
+
+        @if (
+          formulario.controls.confirmar.touched &&
+          formulario.hasError('noCoinciden')
+        ) {
+          <p class="error">
+            Las contraseñas no coinciden.
+          </p>
+        }
+      </div>
+
+      <p class="nota-seguridad">
+        Prototipo académico. Utiliza información ficticia
+        y no ingreses contraseñas reales.
+      </p>
+
+      <button type="submit" class="boton-ingresar">
+        CREAR CUENTA · DEMO
+      </button>
+
+      @if (mensaje()) {
+        <p class="mensaje" role="status">
+          {{ mensaje() }}
+        </p>
+      }
+
+    </form>
+
+    <div class="registro">
+      <p>¿Ya tienes una cuenta?</p>
+
+      <a routerLink="/login">
+        INICIAR SESIÓN
+      </a>
+    </div>
+
+  </div>
+
+  <!-- PANEL EDITORIAL -->
+  <aside class="panel-sienna">
+    <div class="panel-contenido">
+
+      <p class="panel-etiqueta">
+        BIENVENIDA A SIENNA
+      </p>
+
+      <h2>Tu estilo, tu espacio.</h2>
+
+      <p class="panel-descripcion">
+        Una experiencia creada para descubrir prendas,
+        organizar tus preferencias y disfrutar
+        de tus compras.
+      </p>
+
+      <div class="beneficios">
+
+        <div class="beneficio">
+          <span>01</span>
+
+          <div>
+            <h3>Descubre nuevas prendas</h3>
+            <p>
+              Explora nuestro catálogo por categoría,
+              talla y estilo.
+            </p>
+          </div>
+        </div>
+
+        <div class="beneficio">
+          <span>02</span>
+
+          <div>
+            <h3>Guarda tus favoritos</h3>
+            <p>
+              Organiza los productos que más te gustan.
+            </p>
+          </div>
+        </div>
+
+        <div class="beneficio">
+          <span>03</span>
+
+          <div>
+            <h3>Recoge en sucursal</h3>
+            <p>
+              Compra en línea y consulta cuándo
+              estará listo tu pedido.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="firma">SIENNA</p>
+
+    </div>
+  </aside>
+
+</section>
