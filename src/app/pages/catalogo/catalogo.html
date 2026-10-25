@@ -1,53 +1,175 @@
 
 <section class="catalogo">
+
   <header class="catalogo-header">
-    <p class="subtitulo">SIENNAWORK · COLECCIÓN</p>
+    <p class="subtitulo">SIENNA · COLECCIÓN</p>
     <h1>Descubre nuestra colección</h1>
-    <p>Prendas para cada estilo y ocasión.</p>
+    <p class="descripcion-header">
+      Prendas para cada estilo y ocasión.
+    </p>
   </header>
 
+  <!-- CATEGORÍAS -->
   <nav class="categorias" aria-label="Categorías de productos">
     @for (categoria of categorias; track categoria) {
       <button
         type="button"
         [class.activa]="categoriaActiva() === categoria"
         [attr.aria-pressed]="categoriaActiva() === categoria"
-        (click)="categoriaActiva.set(categoria)">
+        (click)="seleccionarCategoria(categoria)">
         {{ categoria }}
       </button>
     }
   </nav>
 
+  <!-- FILTROS -->
+  <div class="filtros-avanzados">
+
+    <div class="campo-filtro">
+      <label for="filtro-talla">Talla</label>
+      <select
+        id="filtro-talla"
+        [value]="tallaActiva()"
+        (change)="seleccionarTalla($event)">
+        @for (talla of tallas; track talla) {
+          <option [value]="talla">
+            {{ talla }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <div class="campo-filtro">
+      <label for="precio-minimo">Precio mínimo (MXN)</label>
+      <input
+        id="precio-minimo"
+        type="number"
+        min="0"
+        step="100"
+        placeholder="Sin mínimo"
+        [value]="precioMinimo() ?? ''"
+        (input)="actualizarPrecioMinimo($event)"
+      />
+    </div>
+
+    <div class="campo-filtro">
+      <label for="precio-maximo">Precio máximo (MXN)</label>
+      <input
+        id="precio-maximo"
+        type="number"
+        min="0"
+        step="100"
+        placeholder="Sin máximo"
+        [value]="precioMaximo() ?? ''"
+        (input)="actualizarPrecioMaximo($event)"
+      />
+    </div>
+
+    <button
+      type="button"
+      class="limpiar-filtros"
+      (click)="restablecerFiltros()">
+      RESTABLECER FILTROS
+    </button>
+
+  </div>
+
+  <!-- CONTADOR -->
   <div class="resultado">
-    <span>{{ productosFiltrados().length }} productos</span>
+    <span>
+      {{ productosFiltrados().length }}
+      {{ productosFiltrados().length === 1 ? 'producto' : 'productos' }}
+    </span>
+
     <span>Precios en MXN</span>
   </div>
 
-  <div class="productos-grid">
-    @for (producto of productosFiltrados(); track producto.id) {
-      <article class="producto-card">
-        <a [routerLink]="['/producto', producto.id]">
-          <div class="imagen-producto">
-            <span>SIENNAWORK</span>
-            <small>Imagen de ejemplo</small>
-          </div>
-        </a>
+  <!-- CATÁLOGO -->
+  @if (productosFiltrados().length > 0) {
 
-        <div class="producto-info">
-          <p class="categoria">{{ producto.categoria }}</p>
-          <h2>{{ producto.nombre }}</h2>
-          <p class="precio">
-            {{ producto.precio | currency:'MXN':'symbol-narrow':'1.0-0' }} MXN
-          </p>
-          <p class="variantes">
-            Color: {{ producto.color }} · Tallas: {{ producto.tallas.join(', ') }}
-          </p>
+    <div class="productos-grid">
+      @for (producto of productosFiltrados(); track producto.id) {
 
-          <a class="ver-detalle" [routerLink]="['/producto', producto.id]">
-            Ver producto
+        <article class="producto-card">
+
+          <a
+            class="producto-imagen-enlace"
+            [routerLink]="['/producto', producto.id]"
+            [attr.aria-label]="'Ver ' + producto.nombre">
+
+            <div class="imagen-producto">
+              <img
+                [src]="obtenerImagen(producto)"
+                [alt]="obtenerAlt(producto)"
+                loading="lazy"
+                (error)="usarImagenRespaldo($event)"
+              />
+            </div>
           </a>
-        </div>
-      </article>
-    }
-  </div>
+
+          <div class="producto-info">
+
+            <p class="categoria">{{ producto.categoria }}</p>
+
+            <h2>
+              <a [routerLink]="['/producto', producto.id]">
+                {{ producto.nombre }}
+              </a>
+            </h2>
+
+            <p class="precio">
+              {{ producto.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}
+              MXN
+            </p>
+
+            <p class="variantes">
+              Colores: {{ obtenerColores(producto) }}
+            </p>
+
+            <p class="variantes">
+              Tallas: {{ producto.tallas.join(', ') }}
+            </p>
+
+            <p class="disponibilidad">
+              @if (obtenerExistencia(producto) > 0) {
+                Disponible en variantes seleccionadas
+              } @else {
+                Agotado
+              }
+            </p>
+
+            <a
+              class="ver-detalle"
+              [routerLink]="['/producto', producto.id]">
+              VER PRODUCTO
+              <span aria-hidden="true">→</span>
+            </a>
+
+          </div>
+        </article>
+
+      }
+    </div>
+
+  } @else {
+
+    <div class="sin-resultados">
+      <h2>No encontramos productos</h2>
+
+      <p>
+        No hay productos que coincidan con los filtros.
+      </p>
+
+      <button type="button" (click)="restablecerFiltros()">
+        MOSTRAR TODOS LOS PRODUCTOS
+      </button>
+    </div>
+
+  }
+
+  <p class="nota-demostracion">
+    Catálogo de demostración académica.
+    Productos, precios y existencias simulados.
+  </p>
+
 </section>
