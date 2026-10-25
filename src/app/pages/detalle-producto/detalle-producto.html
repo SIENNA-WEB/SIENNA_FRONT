@@ -1,1 +1,224 @@
-<p>detalle-producto works!</p>
+
+@if (producto(); as p) {
+
+  <section class="detalle">
+
+    <!-- GALERÍA -->
+    <div class="galeria">
+
+      <div class="imagen-principal">
+
+        @if (imagenActiva(); as imagen) {
+          <img
+            [src]="imagen.src"
+            [alt]="imagen.alt"
+          />
+        } @else {
+          <div class="sin-fotografia">
+            Fotografía no disponible
+          </div>
+        }
+
+      </div>
+
+      @if (imagenesVisibles().length > 1) {
+
+        <div class="miniaturas">
+
+          @for (
+            imagen of imagenesVisibles();
+            track imagen.src;
+            let i = $index
+          ) {
+
+            <button
+              type="button"
+              [class.activa]="indiceImagen() === i"
+              [attr.aria-pressed]="indiceImagen() === i"
+              [attr.aria-label]="'Ver fotografía ' + (i + 1)"
+              (click)="seleccionarImagen(i)">
+
+              <img
+                [src]="imagen.src"
+                [alt]="imagen.alt"
+              />
+
+            </button>
+
+          }
+
+        </div>
+
+      }
+
+      <p class="nota-demo">
+        Fotografías de demostración académica.
+      </p>
+
+    </div>
+
+    <!-- INFORMACIÓN DEL PRODUCTO -->
+    <div class="informacion">
+
+      <a routerLink="/catalogo" class="volver">
+        ← Volver al catálogo
+      </a>
+
+      <p class="categoria">
+        {{ p.categoria }}
+      </p>
+
+      <h1>{{ p.nombre }}</h1>
+
+      <p class="precio">
+        {{
+          p.precio | currency:'MXN':'symbol-narrow':'1.0-0'
+        }}
+        MXN
+      </p>
+
+      <p class="descripcion">
+        {{ p.descripcion }}
+      </p>
+
+      <!-- COLOR -->
+      <div class="selector">
+        <h2>Color</h2>
+
+        <div class="opciones">
+
+          @for (color of colores(); track color) {
+
+            <button
+              type="button"
+              [class.seleccionado]="colorSeleccionado() === color"
+              [attr.aria-pressed]="colorSeleccionado() === color"
+              (click)="seleccionarColor(color)">
+
+              {{ color }}
+
+            </button>
+
+          }
+
+        </div>
+      </div>
+
+      <!-- TALLA -->
+      <div class="selector">
+        <h2>Talla</h2>
+
+        <div class="opciones">
+
+          @for (talla of tallas(); track talla) {
+
+            <button
+              type="button"
+              [class.seleccionado]="tallaSeleccionada() === talla"
+              [attr.aria-pressed]="tallaSeleccionada() === talla"
+              (click)="seleccionarTalla(talla)">
+
+              {{ talla }}
+
+            </button>
+
+          }
+
+        </div>
+      </div>
+
+      <!-- DISPONIBILIDAD -->
+      <div class="disponibilidad" aria-live="polite">
+
+        @if (!colorSeleccionado() || !tallaSeleccionada()) {
+          Selecciona una talla y un color.
+        } @else if (!variante()) {
+          Esta combinación de talla y color no existe.
+        } @else if (existencia() > 0) {
+          Disponible: {{ existencia() }} unidades de ejemplo.
+        } @else {
+          Esta combinación está agotada.
+        }
+
+      </div>
+
+      <!-- CANTIDAD -->
+      <div class="selector">
+        <h2>Cantidad</h2>
+
+        <div class="cantidad">
+
+          <button
+            type="button"
+            aria-label="Disminuir cantidad"
+            [disabled]="cantidad() <= 1"
+            (click)="cambiarCantidad(-1)">
+            −
+          </button>
+
+          <span>{{ cantidad() }}</span>
+
+          <button
+            type="button"
+            aria-label="Aumentar cantidad"
+            [disabled]="!variante() || cantidad() >= existencia()"
+            (click)="cambiarCantidad(1)">
+            +
+          </button>
+
+        </div>
+      </div>
+
+      <!-- CARRITO -->
+      <button
+        type="button"
+        class="agregar"
+        [disabled]="!puedeAgregar()"
+        (click)="simularAgregado()">
+
+        AGREGAR AL CARRITO · DEMO
+
+      </button>
+
+      @if (mensaje()) {
+        <p class="mensaje" role="status">
+          {{ mensaje() }}
+        </p>
+      }
+
+      <!-- MODALIDAD DE ENTREGA -->
+      <div class="informacion-extra">
+
+        <h2>
+          Compra en línea y recolección en sucursal
+        </h2>
+
+        <p>
+          Los pedidos de SIENNA se realizan en línea
+          y se recogen en la sucursal establecida.
+          No contamos con envío a domicilio en este prototipo.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+} @else {
+
+  <section class="sin-producto">
+
+    <h1>Producto no encontrado</h1>
+
+    <p>
+      El producto solicitado no existe en nuestro catálogo.
+    </p>
+
+    <a routerLink="/catalogo">
+      Volver al catálogo
+    </a>
+
+  </section>
+
+}

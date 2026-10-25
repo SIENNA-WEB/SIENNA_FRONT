@@ -1,0 +1,297 @@
+
+.detalle {
+  max-width: 1250px;
+  margin: 30px auto 75px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 55px;
+  align-items: start;
+}
+
+/* GALERÍA */
+
+.galeria {
+  min-width: 0;
+}
+
+.imagen-principal {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #f5f2ee;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.sin-fotografia {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: 13px;
+}
+
+.miniaturas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+
+  button {
+    width: 78px;
+    height: 100px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #e2ddd8;
+    background: #f5f2ee;
+    cursor: pointer;
+
+    &.activa {
+      border: 2px solid #222;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+  }
+}
+
+.nota-demo {
+  color: #999;
+  font-size: 11px;
+  margin-top: 13px;
+}
+
+/* INFORMACIÓN */
+
+.informacion {
+  min-width: 0;
+  padding-top: 12px;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 35px;
+  color: #777;
+  text-decoration: none;
+  font-size: 12px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.categoria {
+  color: #8b7d72;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: "Bodoni Moda", Georgia, serif;
+  font-size: clamp(32px, 4vw, 45px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 12px 0 20px;
+}
+
+.precio {
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 26px;
+}
+
+.descripcion {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #777;
+  margin-bottom: 35px;
+}
+
+/* VARIANTES */
+
+.selector {
+  margin: 25px 0;
+
+  h2 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+}
+
+.opciones {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+
+  button {
+    min-width: 47px;
+    padding: 12px 15px;
+    border: 1px solid #d6d6d6;
+    background: #fff;
+    color: #222;
+    cursor: pointer;
+
+    &:hover {
+      border-color: #222;
+    }
+
+    &.seleccionado {
+      background: #222;
+      color: #fff;
+      border-color: #222;
+    }
+  }
+}
+
+.disponibilidad {
+  margin: 20px 0;
+  font-size: 13px;
+  color: #71665e;
+}
+
+/* CANTIDAD */
+
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ddd;
+
+  button {
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: #fff;
+    font-size: 18px;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+
+  span {
+    min-width: 32px;
+    text-align: center;
+    font-size: 14px;
+  }
+}
+
+/* BOTÓN */
+
+.agregar {
+  width: 100%;
+  padding: 17px;
+  background: #222;
+  border: 1px solid #222;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+
+  &:disabled {
+    background: #ccc;
+    border-color: #ccc;
+    cursor: not-allowed;
+  }
+}
+
+.mensaje {
+  margin-top: 15px;
+  padding: 14px;
+  background: #f5f1eb;
+  font-size: 13px;
+  color: #5c5047;
+}
+
+.informacion-extra {
+  margin-top: 35px;
+  padding-top: 23px;
+  border-top: 1px solid #e5e5e5;
+
+  h2 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #777;
+  }
+}
+
+.sin-producto {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .detalle {
+    gap: 30px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* CELULAR */
+
+@media (max-width: 700px) {
+  .detalle {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin: 0 auto 45px;
+  }
+
+  .imagen-principal {
+    aspect-ratio: 4 / 5;
+    max-height: 460px;
+  }
+
+  .informacion {
+    padding-top: 0;
+  }
+
+  .volver {
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  .miniaturas button {
+    width: 62px;
+    height: 82px;
+  }
+
+  .selector {
+    margin: 22px 0;
+  }
+}
+
+@media (max-width: 390px) {
+  .imagen-principal {
+    max-height: 390px;
+  }
+
+  h1 {
+    font-size: 29px;
+  }
+}
