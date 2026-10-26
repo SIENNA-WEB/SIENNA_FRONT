@@ -1263,12 +1263,6 @@ El trabajo de U2 **no se presenta** como sistema de e-commerce desplegado y oper
 
 1. **Documentación**: revisar el `README.md` publicado en GitHub, confirmar imágenes/rutas, ortografía y enlaces privados; enlazar desde SIENNA_BACK.
 2. **Arquitectura/BD**: aprobar diagrama de arquitectura propuesto, validar la notación UML, actualizar migraciones reales a DER v2.1 y comprobar restricciones.
-3. **UX**: concluir la revisión de Figma del cliente; agregar capturas o referencias de la vista móvil del Angular responsive ya desarrollado por Mike.
-4. **Maquetado**: cotejar las pantallas Angular existentes con los wireframes, revisar semántica, navegación, estados vacío/error/carga y registrar pruebas en escritorio/móvil.
-5. **Colaboración**: abrir PR reales, solicitar revisión cruzada, documentar autores y adjuntar capturas/comandos ejecutados.
-6. **Entrega**: auditar nueve criterios específicos y seis generales; guardar comprobante de la fecha efectiva.
-
----
 
 ## 13. Conclusión de Unidad 2
 
