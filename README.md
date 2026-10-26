@@ -1,4 +1,4 @@
-# SiennaWork — Frontend y documentación académica (Equipo 3)
+# SiennaWork — Frontend y documentación académica
 
 **Universidad Tecnológica de Torreón** · Formulación de Proyectos de Tecnología · **Unidad 2**  
 **Proyecto:** SiennaWork, plataforma web de comercio electrónico para tienda de ropa, con **compra en línea y recolección en una sola sucursal (pickup)**.  
