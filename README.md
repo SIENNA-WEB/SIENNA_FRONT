@@ -1,74 +1,64 @@
-# SiennaWork — Frontend
+# SiennaWork — Frontend y documentación académica (Equipo 3)
 
-## Descripción
+**Proyecto:** plataforma web de comercio electrónico para tienda de ropa con pago en línea y recolección en una sola sucursal (**pickup**).  
+**Institución:** Universidad Tecnológica de Torreón · Formulación de Proyectos de Tecnología.  
+**Corte documental:** 26 de octubre de 2026 · **Unidad 1:** formulación · **Unidad 2:** prototipado, maquetado, colaboración y modelado.  
+**Repositorio frontend:** [SIENNA_FRONT](https://github.com/natsuwa27/SIENNA_FRONT) · **Backend:** [SIENNA_BACK](https://github.com/natsuwa27/SIENNA_BACK).
 
-SiennaWork es una plataforma web de comercio electrónico
-para una tienda de ropa, orientada a facilitar la consulta
-del catálogo, la compra en línea y la recolección de
-pedidos en sucursal (pickup).
+> **Cómo leer este README.** Los capítulos **1 a 4** conservan la documentación sustantiva de Unidad 1; los capítulos **5 a 13** son la integración documental de Unidad 2. Los diagramas de la primera unidad son antecedentes históricos. El modelo y los acuerdos posteriores figuran en los capítulos de Unidad 2. Un prototipo o un diseño en Figma **no equivale a una función implementada en Angular/Laravel**.
 
-Este repositorio contiene el frontend de la plataforma,
-desarrollado con Angular.
+## Resumen técnico y estado verificable
 
-## Tecnologías
+| Componente | Tecnología prevista o indicada | Estado documentado |
+|---|---|---|
+| Interfaz | Angular 22, TypeScript, SCSS | Proyecto creado y ejecución local reportada. Maquetado, rutas y responsive pendientes de validación contra el código actual. |
+| Servidor | Laravel 13, PHP 8.4, Composer | Proyecto y ejecución local reportados. API funcional y reglas de negocio no verificadas. |
+| Persistencia | MySQL | Integración y migraciones no verificadas; el esquema de 21 entidades es **diseño lógico**, no prueba de BD creada. |
+| Pago | Pasarela externa sin proveedor seleccionado | Diseño de flujo definido; **no hay operación real de pago verificada**. |
+| Diseño | Figma, cliente / personal / administración | Archivo de Personal y Administrador inspeccionado: 26 frames (incluye variantes) y 103 transiciones configuradas. Diseño móvil específico aún pendiente. |
+| Modelo de datos | DER actualizado y diccionario v2.1 | Documentación disponible; coherencia técnica final y migraciones pendientes. |
 
-- Angular 22
-- TypeScript
-- SCSS
-- Node.js 24 LTS
+### Comandos para ejecutar el frontend
 
-## Arquitectura
+Requisitos declarados: **Node.js 24 LTS** y npm. Ejecutar en el directorio de `SIENNA_FRONT`:
 
-El sistema contempla una arquitectura separada:
-
-- Frontend: Angular
-- Backend: Laravel (repositorio independiente)
-- Base de datos: MySQL
-
-La comunicación entre frontend y backend se realizará
-mediante una API. Esta integración está pendiente.
-
-## Instalación y ejecución
-
-Requisitos:
-- Node.js 24 LTS
-- npm
-
-Instalar dependencias:
-
+```bash
 npm ci
-
-Iniciar servidor de desarrollo:
-
 npm start
+```
 
-Abrir en el navegador:
+Abrir `http://localhost:4200`. Si el repositorio define scripts distintos, verificar `package.json` antes de ejecutar. Verificación adicional recomendada:
 
-http://localhost:4200
+```bash
+node --version
+npm --version
+npm run build
+```
 
-## Estado del proyecto
+**Nota:** no se afirma que ya estén funcionales el catálogo, carrito, pagos o integración API; son funcionalidades previstas que requieren código y pruebas. No subir archivos de configuración con secretos.
 
-- [x] Creación inicial del proyecto Angular.
-- [x] Compilación y ejecución local verificadas.
-- [ ] Implementación de pantallas.
-- [ ] Configuración de navegación funcional.
-- [ ] Integración con el backend.
-- [ ] Pruebas funcionales.
+## Equipo y responsabilidades
 
-## Proyecto académico
+| Integrante | Función académica original | Situación al cierre documental |
+|---|---|---|
+| Natalia Anile Díaz Alvarado | Scrum Master, liderazgo técnico e integración | Coordinación e integración del informe y desarrollo. |
+| Juan Miguel Hinojos Gutiérrez (Mike) | Product Owner, backend y base de datos | Alcance, modelado y documentación técnica. |
+| Manuel González Ramos | Frontend y análisis (plan inicial de U1/U2) | La participación inicial consta en el plan; no se atribuyen aportaciones posteriores sin evidencia. |
+| Luis Ángel Bravo Ostiguin | Desarrollo y apoyo general (plan inicial de U1/U2) | La participación inicial consta en el plan; no se atribuyen aportaciones posteriores sin evidencia. |
 
-Universidad Tecnológica de Torreón  
-Formulación de Proyectos de Tecnología  
-Equipo 3 — Unidad 2
+> La Unidad 1 se planificó para cuatro integrantes. Para el cierre de Unidad 2, Natalia y Mike indicaron que continuaban con el trabajo. No modificar el historial histórico ni presentar como trabajo entregado una tarea reasignada sin evidencia.
 
-## Índice
+---
+## Índice general
+
+### Unidad 1 — formulación
 
 1. [1.1 Problemática](#11-problemática)
 2. [1.2 Justificación](#12-justificación)
 3. [1.3 Objetivos del proyecto](#13-objetivos-del-proyecto)
 4. [1.4 Alcance, limitaciones y MVP](#14-alcance-limitaciones-y-mvp)
 5. [1.5 Actores y usuarios del sistema](#15-actores-y-usuarios-del-sistema)
-6. [2.1 Requisitos funcionales](#21-Requisitos-funcionales)
+6. [2.1 Requisitos funcionales](#21-requisitos-funcionales)
 7. [2.2 Requisitos no funcionales](#22-requisitos-no-funcionales)
 8. [2.3 Trazabilidad de requisitos](#23-trazabilidad-de-requisitos)
 9. [2.4 Análisis de riesgos](#24-análisis-de-riesgos)
@@ -85,6 +75,21 @@ Equipo 3 — Unidad 2
 20. [4.3 Auditoría S0 R14 contra la rúbrica](#43-auditoría-s0-r14-contra-la-rúbrica)
 21. [4.4 Conclusiones](#44-conclusiones)
 
+
+
+### Unidad 2 — construcción documental y evidencias
+
+- [5. Propósito, alcance y rúbrica](#5-unidad-2--propósito-alcance-y-entregables)
+- [6. Figma, UX y maquetado](#6-prototipado-perfiles-y-maquetado-previsto)
+- [7. Arquitectura y UML](#7-arquitectura-de-la-solución-y-casos-de-uso-uml)
+- [8. DER y diccionario](#8-modelo-entidad-relación-y-diccionario-de-datos-v21)
+- [9. Git/GitHub, workflow y colaboración](#9-control-de-versiones-y-colaboración-con-git-y-github)
+- [10. Instalación, pruebas y límites](#10-instalación-calidad-pruebas-y-límites-del-prototipo)
+- [11. Evidencias y anexos](#11-evidencias-anexos-y-trazabilidad-de-la-entrega)
+- [12. Pendientes](#12-pendientes-priorizados-y-plan-de-cierre)
+- [13. Conclusiones](#13-conclusión-de-unidad-2)
+
+---
 
 ## 1.1 Problemática
 
@@ -405,6 +410,8 @@ Las fechas mostradas son compromisos de planeación. El avance real se actualiza
 
 ## 3.1 Arquitectura web
 
+> **Nota de versión:** este capítulo reproduce la propuesta académica de Unidad 1. La arquitectura para Unidad 2, su estado de implementación y las decisiones pendientes se documentan en el capítulo 7.
+
 SiennaWork se plantea con una arquitectura web desacoplada en tres capas: presentación con Angular, lógica de aplicación y API con Laravel, y persistencia relacional con MySQL. La separación busca mantener las responsabilidades técnicas delimitadas y evitar que decisiones de interfaz sustituyan validaciones que corresponden al servidor.
 
 ### 3.1.1 Vista general
@@ -444,6 +451,8 @@ La integración externa prevista para el proceso de pago se realizará desde Lar
 | RNF-11 Manejo de errores | Laravel devolverá respuestas controladas y Angular presentará mensajes orientados al usuario. |
 
 ### 3.2.3 Modelo de datos propuesto
+
+> **Modelo histórico de U1:** esta figura se conserva como antecedente. El modelo actualizado de **21 entidades**, sus campos y el DER v2.1 de Unidad 2 se encuentran en el capítulo 8; ante diferencias, consultar dicho modelo y las migraciones una vez verificadas.
 El siguiente modelo lógico desarrolla las tareas de UML y base de datos del backlog. Define una propuesta inicial implementable con migraciones, no una base ya desplegada. PK identifica la clave primaria, FK una referencia y 1:N una relación de uno a varios. Los nombres físicos podrán ajustarse sin perder las relaciones ni las restricciones descritas.
 <img width="1804" height="1208" alt="Figura 3 Modelo lógico del catálogo y la compra" src="https://github.com/user-attachments/assets/4cc44a2a-5c78-4b8a-89c1-9777f46101c2" />
 
@@ -688,5 +697,577 @@ La arquitectura Angular-Laravel-MySQL separa la experiencia de usuario, las regl
 El documento mantiene abiertas únicamente las decisiones que todavía requieren validación, como proveedor de pago, alojamiento, métricas cuantitativas y elementos visuales definitivos. Esta separación entre decisiones confirmadas y pendientes evita presentar supuestos como hechos y permite que la documentación siga siendo útil durante los siguientes Sprints.
 
 
-La documentación completa se integrará conforme
-avance el desarrollo del proyecto.
+La documentación de Unidad 2 y sus evidencias se desarrolla a continuación. La implementación y las pruebas siguen el estado declarado y verificable, no la funcionalidad hipotética del plan de Unidad 1.
+
+---
+
+## 5. Unidad 2 — Propósito, alcance y entregables
+
+### 5.1 Objetivo de la unidad
+
+Dar continuidad a la formulación de SiennaWork mediante un prototipo navegable, maquetado Angular alineado con los wireframes de Unidad 1, un modelo de datos definido, diagramas de arquitectura y UML, repositorios compartidos con un proceso documentado de versionamiento y un README capaz de presentar ambas unidades y sus evidencias.
+
+### 5.2 Criterios específicos de la rúbrica
+
+La rúbrica de Unidad 2 contempla **nueve** apartados evaluables:
+
+| Criterio | Exigencia | Evidencia incluida en este README | Estado al 26/10/2026 |
+|---|---|---|---|
+| U2-R01 Maquetado fiel y semántico | Pantallas Angular fieles a wireframes, navegación usable, semántica y adaptación | §6.4, §10 y listas de comprobación | **Por verificar** en código; responsive pendiente |
+| U2-R02 Prototipado/UX | Vistas, recorridos, acciones y coherencia por perfil | §6 y enlaces de Figma | **Parcial**: Personal/Admin revisado; cliente por validar |
+| U2-R03 README integrado U1+U2 | Información sustancial de ambas unidades | §1–§13, imágenes y anexos | **Redactado**; falta subir y comprobar render en GitHub |
+| U2-R04 Justificación Git/GitHub | Razón técnica y utilidad de las herramientas | §9.1 | **Documentado**, adopción por verificar |
+| U2-R05 Workflow de colaboración | Ramas, commits, PR, revisor, integración y conflictos | §9.2–§9.5 | **Documentado**, evidencias reales por aportar |
+| U2-R06 Configuración, acceso y seguridad | Repositorios, permisos, `.gitignore`, manejo seguro de configuración | §9.6 | **Parcial**: existencia reportada; ajustes por verificar |
+| U2-R07 Repositorio activo y colaboración | Commits, ramas, PR, autores y contribuciones verificables | §9.7 y §11 | **Pendiente de recopilar** |
+| U2-R08 Arquitectura + UML + DER | Diagramas legibles y coherentes con alcance y datos | §7 y §8 | **Avanzado**, arquitectura propuesta pendiente de aprobación final |
+| U2-R09 Diccionario de datos | Entidades, campos, tipos, PK/FK, nulos, validaciones | §8.2 con 21 tablas y anexo DOCX | **Documentado**, falta cotejo con migraciones reales |
+
+**Importante:** “documentado” no significa “funcional”, “aprobado por el profesor” ni “entregado en la plataforma”. La fecha original de entrega de U2 fue el **23/10/2026**; la entrega y su comprobante no se han aportado a esta revisión.
+
+### 5.3 Criterios generales
+
+| Criterio | Cómo debe acreditarse |
+|---|---|
+| Cumplimiento de la actividad | Entregar todos los apartados de Unidad 2 y comprobar enlaces/archivos solicitados. |
+| Calidad técnica | Coherencia entre alcance, wireframes, UML, DER, diccionario y código. |
+| Creatividad y originalidad | Aplicación propia al caso Sienna con flujos de pickup y permisos; citar y autorizar recursos visuales. |
+| Presentación y orden | README con títulos, tablas legibles, figuras rotuladas y rutas que funcionen. |
+| Ortografía y redacción | Corrección editorial de nombres, etiquetas y terminología consistente. |
+| Entrega y responsabilidad | Enlaces definitivos y comprobante de la plataforma académica. **Aún por verificar**. |
+
+---
+
+## 6. Prototipado, perfiles y maquetado previsto
+
+### 6.1 Fuentes de diseño
+
+- [**Figma Personal y Administrador — fuente revisada**](https://www.figma.com/design/EOQtYpT5vCKTazwsHzTH8G/SIENNA-Personal-y-Admin?node-id=0-1): incluye **26 frames** en escritorio (**1728 × 1117**) con variantes, más **103 interacciones de navegación** configuradas (102 clics y 1 arrastre). Estas cifras no corresponden a 26 rutas únicas ni prueban implementación de lógica real.
+- [**Figma del cliente — copia de trabajo**](https://www.figma.com/design/GFbVn8tpvmo1YfpB0DiyC9/Sin-t%C3%ADtulo--Copia-?node-id=0-1): enlazado como insumo previo; su correspondencia con el diseño final y su navegabilidad completa **no están verificadas**.
+- Los wireframes de la Unidad 1 se encuentran en §3.4 y representan la base funcional, no una implementación final.
+
+### 6.2 Reglas y recorridos por perfil
+
+| Perfil | Pantallas / módulos | Recorrido y resultado esperado | Límites |
+|---|---|---|---|
+| Cliente | Inicio/catálogo, categoría, búsqueda/filtros, detalle, acceso/registro, perfil/preferencias, favoritos, carrito, checkout, confirmación, historial de pedidos | Explorar → elegir talla/color → agregar al carrito → revalidar disponibilidad → pagar → mostrar folio → consultar estado del pedido | Pago y generación de pedido solo tras resultado validado; **sin envío a domicilio** |
+| Personal de tienda | Login, pedidos pickup, detalle, preparación, listo para recoger, confirmación de entrega, inventario y perfil | Consultar pedido → preparar → marcar listo → verificar folio → entregar; consultar/ajustar inventario **solo con permiso** | No administrar roles, usuarios ni pagos |
+| Administrador | Inicio, productos, edición, inventario, pedidos, usuarios/roles, consulta de pagos, perfil | Gestionar catálogo y existencias; consultar pedidos; administrar roles y usuarios; revisar estados de pago | Consultar pagos no implica procesar pagos manualmente |
+
+#### Flujo principal del cliente
+
+```mermaid
+flowchart TD
+  A[Catálogo y detalle] --> B[Elegir variante y cantidad]
+  B --> C[Carrito]
+  C --> D[Checkout pickup: una sucursal]
+  D --> E{¿Stock y datos válidos?}
+  E -- No --> Z[Corregir compra]
+  E -- Sí --> F[Intento de compra y reserva temporal]
+  F --> G[Pago en línea: integración futura]
+  G --> H{¿Pago aprobado y verificado?}
+  H -- No --> I[No confirmar pedido; informar/reconciliar resultado]
+  H -- Sí --> J[Crear pedido + líneas + asociar pago]
+  J --> K[Mostrar Id_pedido como folio]
+  K --> L[Recibido → En preparación → Listo → Entregado]
+```
+
+### 6.3 Pantallas y controles observados en Personal/Admin
+
+**Personal:** bandeja de pedidos por estado, detalle de pedido recibido, preparación, listo para recoger, confirmación de entrega, consulta y ajuste de inventario, acceso y perfil.  
+**Administrador:** panel de inicio, productos/edición, inventario, usuarios/roles (consulta y edición), pagos en consulta, acceso y perfil.  
+**Datos:** los nombres, folios, cantidades y montos que aparecen en Figma son **demostrativos**. El diseño no demuestra conexión con MySQL ni autenticación real.
+
+### 6.4 Correspondencia con el maquetado Angular (criterio U2-R01)
+
+| Pantalla prioritaria | Elementos que debe mostrar el maquetado | Estado de verificación |
+|---|---|---|
+| Inicio / catálogo | Encabezado, marca, categorías, tarjetas y filtros | Pendiente de comparar con código |
+| Detalle de producto | Galería, talla, color, precio, stock, CTA | Pendiente de comparar con código |
+| Login / registro / perfil | Campos etiquetados, validaciones, mensajes y enlaces | Pendiente de comparar con código |
+| Carrito / checkout / confirmación | Cantidades, totales, pickup, folio y estados | Pendiente de comparar con código |
+| Personal de tienda | Lista y detalle de pedidos, cambio de estados | Pendiente de comparar con código |
+| Administrador | Productos, inventario, usuarios, roles y pagos solo consulta | Pendiente de comparar con código |
+
+**Estándar de verificación antes de marcar “cumplido”:** usar estructura semántica (`header`, `main`, `nav`, `section`, formularios con `label`, botones reales), comprobar orden de tabulación y foco, indicadores de error/vacío/carga, navegación entre pantallas y ausencia de barras horizontales no intencionales. Revisar en anchos aproximados **390, 768 y 1440 px**; registrar evidencia real. Estos anchos son un **plan de prueba**, no mediciones ya efectuadas.
+
+**Responsividad:** los 26 frames revisados de Personal/Admin son de escritorio. Los wireframes de U1 sí contemplaban móvil, pero **no hay prototipo móvil final ni verificación del Angular responsive aportada**. Mantener este requisito como pendiente. Documentarlo no lo sustituye.
+
+---
+
+## 7. Arquitectura de la solución y casos de uso UML
+
+### 7.1 Capas y responsabilidades
+
+La arquitectura propuesta separa tres niveles: **Angular** (interfaz, navegación, consumo de API y feedback), **Laravel** (reglas, autorización, transacciones y endpoints REST pendientes) y **MySQL** (persistencia relacional pendiente de integración). La pasarela de pagos continúa **sin proveedor seleccionado**. Ninguna llamada a servicios externos, endpoint o tabla de base de datos se considera operativa por aparecer en este diagrama.
+
+```mermaid
+flowchart LR
+  subgraph CLIENTE[Dispositivos y perfiles]
+    BROWSER[Cliente / Personal / Administrador]
+  end
+  subgraph FRONT[SIENNA_FRONT - Angular]
+    UI[Componentes y vistas responsivas por desarrollar]
+    ROUTER[Rutas y navegación por validar]
+    HTTP[Cliente HTTP / API]
+  end
+  subgraph BACK[SIENNA_BACK - Laravel]
+    ROUTES[Rutas API - pendientes]
+    AUTH[Autenticación y autorización - pendientes]
+    SERVICES[Reglas: catálogo, inventario, checkout, pickup - pendientes]
+    ORM[Modelos y migraciones - pendientes]
+  end
+  DB[(MySQL - integración pendiente)]
+  PAY[[Pasarela de pago - proveedor sin seleccionar]]
+  BROWSER --> UI
+  UI --> ROUTER
+  ROUTER --> HTTP
+  HTTP -->|HTTPS / JSON, previsto| ROUTES
+  ROUTES --> AUTH
+  AUTH --> SERVICES
+  SERVICES --> ORM
+  ORM --> DB
+  SERVICES -.->|Integración futura| PAY
+```
+
+[Descargar fuente Mermaid editable de la arquitectura](docs/diagramas/ARQUITECTURA_SiennaWork.mmd).
+
+### 7.2 Responsabilidades y seguridad
+
+| Capa | Responsabilidades | Lo que NO debe hacer |
+|---|---|---|
+| Angular | Renderizar páginas, gestionar interacciones, validar formularios para UX, llamar a API, mostrar resultados | Conectarse directo a MySQL, definir roles confiables o declarar pago exitoso por sí solo |
+| Laravel | Verificar identidad, permisos, existencias, precios, reglas pickup, idempotencia y transacciones | Confiar en precios/totales suministrados por cliente; almacenar claves en repositorio |
+| MySQL | Mantener usuarios, roles, productos, variantes, stock, reservas, pedidos, pagos y auditoría | Ejecutar lógica visual o almacenar datos completos de tarjetas |
+| Pasarela (pendiente) | Procesamiento de pagos y confirmaciones verificables | Considerarse integrada antes de pruebas y contrato seleccionado |
+
+### 7.3 Diagramas de casos de uso entregados
+
+| Diagrama | Vista incluida | Revisión y observaciones |
+|---|---|---|
+| General | ![CU general](docs/diagramas/CU_general.png) | Tres actores: cliente, personal y administrador; delimita responsabilidades principales. |
+| Cliente | ![CU cliente](docs/diagramas/CU_cliente.png) | Catálogo, carrito, checkout, preferencias y pedidos. Revisar significado/dirección de `«include»` y `«extend»` para pago y generación de pedido. |
+| Personal | ![CU personal](docs/diagramas/CU_personal.png) | Preparación y entrega pickup; confirmar que el ajuste de inventario exige permiso específico. |
+| Administrador | ![CU administrador](docs/diagramas/CU_administrador.png) | Productos, variantes, inventario, usuarios/roles, pedidos y pagos de consulta. Revisar relaciones UML de edición y consulta. |
+
+**Criterios UML:** cada caso representa una meta del actor (no una pantalla ni un endpoint); las asociaciones unen actor y caso; `«include»` incorpora comportamiento obligatorio reutilizado; `«extend»` representa comportamiento condicionado y opcional. Las flechas deben apuntar según el tipo de relación. Los diagramas están **recibidos**, con observaciones pendientes antes de su aprobación final.
+
+### 7.4 Trazabilidad funcional de los tres perfiles
+
+| Perfil | Función / caso de uso | RF asociado | Entidad / artefacto principal |
+|---|---|---|---|
+| Cliente | Registro, acceso y preferencias | RF-01 a RF-04, RF-12 | Usuario, Roles, Preferencias |
+| Cliente | Catálogo, filtros, detalle, favoritos | RF-05 a RF-16 | Producto, Categoría, Variantes, Favoritos, VistaReciente |
+| Cliente | Carrito, checkout, pago, historial | RF-17 a RF-23 | Carrito, IntentoCompra, Reservas, Pago, Pedido, LineaPedido |
+| Personal | Consulta y preparación pickup | RF-24 a RF-27 | Pedido, HistorialEstado, LineaPedido |
+| Personal | Actualización autorizada de inventario | RF-28 | Inventario, Movimiento, Usuario |
+| Administrador | Catálogo, usuarios, pedidos, consulta de pago | RF-29 a RF-33 | Producto, Variantes, Usuario, Roles, Pedido, Pago |
+
+---
+
+## 8. Modelo entidad-relación y diccionario de datos (v2.1)
+
+### 8.1 DER y decisiones de modelado
+
+![DER de SiennaWork: versión visual revisada](docs/diagramas/DER_SiennaWork_actualizado.png)
+
+[Fuente Mermaid editable y verificable del DER](docs/diagramas/DER_SiennaWork_editable.mmd). Esta representación contiene el modelo lógico de **21 entidades**; las cardinalidades y nombres físicos deben cotejarse con las migraciones y restricciones reales cuando se implementen. La imagen es una representación visual académica, mientras el **diccionario de este capítulo es la fuente de campos, tipos y restricciones**.
+
+Tres acuerdos ya aprobados:
+
+1. **`Pedido.Id_pedido` es también el folio** empleado en confirmación y recolección. Un formato de visualización como `SIE-1042` puede derivarse de ese identificador sin almacenar un segundo folio.
+2. **`Pedido.FechaPedido`**: `DATETIME`, no nulo, predeterminado `CURRENT_TIMESTAMP` (propuesta de diseño). Fecha de creación del pedido confirmado.
+3. **`Producto.Activo`**: `BOOLEAN`, no nulo, predeterminado `TRUE`; determina si el artículo se publica/vende en el catálogo.
+
+Las claves y tablas aquí enumeradas representan el **modelo diseñado, no una BD creada o migraciones verificadas**. Restricciones como `UNIQUE`, `CHECK`, índices, nombres de tablas y `DEFAULT` deberán expresarse de manera compatible con las migraciones de Laravel y MySQL, y validarse en pruebas.
+
+### 8.2 Diccionario completo de las 21 entidades
+
+Formato: `PK` clave primaria, `FK` clave foránea, `UNIQUE` valor único, `CHECK` restricción de integridad y `Nulo` posibilidad de aceptar `NULL`. Los campos conservan los nombres entregados en el diccionario de origen, que pueden normalizarse a `snake_case` al crear migraciones **sin cambiar su significado**. Si la tabla indica “-” no significa que esté probado que no existan índices o valores por defecto en una BD real.
+
+### 8.2.1 Roles
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `id_rol` | `INT` | PK | No | Identificador único auto-incremental del rol. |
+| `Nombre_rol` | `VARCHAR(50)` | - | No | Nombre único del rol (Cliente, Personal de la tienda, Administrador). |
+| `Descripción` | `VARCHAR(255)` | - | No | Detalle o descripción de las funciones del rol. |
+| `Permisos` | `TEXT` | - | No | Lista o configuración en texto de los accesos permitidos. |
+
+### 8.2.2 Usuario
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `id_user` | `INT` | PK | No | Identificador único del usuario. |
+| `Nombre` | `VARCHAR(35)` | - | No | Nombre o nombres del usuario. |
+| `Apellido_paterno` | `VARCHAR(30)` | - | No | Primer apellido del usuario. |
+| `Apellido_materno` | `VARCHAR(35)` | - | Sí | Segundo apellido del usuario. |
+| `Email` | `VARCHAR(50)` | UNIQUE | No | Correo electrónico (utilizado para iniciar sesión o registro). |
+| `Telefono` | `VARCHAR(10)` | - | Sí | Número de contacto telefónico. |
+| `rol_id` | `INT` | FK | No | Referencia al rol asignado (Roles). |
+| `Contraseña` | `VARCHAR(255)` | - | No | Hash seguro de la contraseña de acceso. |
+| `Activo` | `BOOLEAN` | - | No | Indica si el usuario está habilitado en el sistema. |
+
+### 8.2.3 Preferencias
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_ref` | `INT` | PK | No | Identificador único de la preferencia. |
+| `Talla_preferida` | `CHAR(3)` | - | Sí | Talla de ropa favorita del usuario. (CH, M, G, XL, XLL) |
+| `Color_preferido` | `VARCHAR(30)` | - | Sí | Color favorito para filtros del catálogo. |
+| `Categoría_preferida` | `VARCHAR(50)` | - | Sí | Categoría que más frecuenta el usuario. |
+| `usuario_id` | `INT` | FK, UNIQUE | No | Referencia al usuario dueño de la preferencia. (Usuario) |
+
+### 8.2.4 Favoritos
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_favorito` | `INT` | PK | No | Identificador único de la fila de favorito. |
+| `prod_id` | `INT` | FK | No | Referencia al producto marcado como favorito. |
+| `usuario_id` | `INT` | FK | No | Referencia al usuario dueño del favorito. (Usuario) |
+| `FechaGuardado` | `DATETIME` | - | No | Fecha y hora en que se agregó a favoritos. |
+
+### 8.2.5 VistaReciente
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_vista` | `INT` | PK | No | Identificador único de la consulta. |
+| `prod_id` | `INT` | FK | No | Referencia al producto visitado.(Producto) |
+| `usuario_id` | `INT` | FK | No | Referencia al usuario dueño de esa última visita. (Usuario) |
+| `FechaConsulta` | `DATETIME` | - | No | Fecha y hora exacta de la visita. |
+
+### 8.2.6 Categoría
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_cat` | `INT` | PK | No | Identificador único de la categoría. |
+| `Nombre_cat` | `VARCHAR(100)` | - | No | Nombre de la categoría (ej. Botas, Camisas). |
+
+### 8.2.7 Etiquetas
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_tag` | `INT` | PK | No | Identificador único de la etiqueta. |
+| `Nombre_tag` | `VARCHAR(50)` | - | No | Nombre del tag (ej. Invierno, Halloween, Fiesta). |
+
+### 8.2.8 Producto
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_prod` | `INT` | PK | No | Identificador único del producto. |
+| `cat_id` | `INT` | FK | No | Categoría a la que pertenece el producto (Categoría). |
+| `Nombre` | `VARCHAR(150)` | - | No | Nombre comercial del producto. |
+| `Descripcion` | `TEXT` | - | Sí | Descripción detallada del artículo. |
+| `Marca` | `VARCHAR(50)` | - | No | Nombre de la marca comercial a la que pertenece el producto. |
+| `Activo` | `BOOLEAN` | DEFAULT TRUE | No | Define si el producto está habilitado para mostrarse y venderse en el catálogo. Valor predeterminado: TRUE (1). |
+
+### 8.2.9 Producto_Etiquetas
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `prod_id` | `INT` | PK, FK | No | Referencia al producto. |
+| `tag_id` | `INT` | PK, FK | No | Referencia a la etiqueta. |
+
+### 8.2.10 Variantes
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_variante` | `INT` | PK | No | Identificador único de la variante. |
+| `Talla` | `CHAR(3)` | - | No | Talla de ropa correpondiente a la variante. (CH, M, G, XL, XLL) |
+| `Color` | `VARCHAR(30)` | - | No | Color específico de la variante. |
+| `Sexo` | `VARCHAR(20)` | - | Sí | Género asignado al artículo (Unisex, Mujer, Hombre). |
+| `Precio` | `DECIMAL(10,2)` | CHECK (Precio>=0) | No | Precio de venta actual para esta variante. |
+| `prod_id` | `INT` | FK | No | Referencia al producto principal. (Producto) |
+| `SKU` | `VARCHAR(50)` | UNIQUE | No | Código de barra o identificador único de stock comercial. |
+
+### 8.2.11 ImagenProducto
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_imagen` | `INT` | PK | No | Identificador único de la imagen. |
+| `prod_id` | `INT` | FK | No | Referencia al producto general. (Producto) |
+| `variante_id` | `INT` | FK | Sí | Referencia opcional si la imagen es de un color específico. (Variantes) |
+| `Ruta` | `VARCHAR(255)` | - | No | Enlace o ubicación del archivo de imagen en el servidor. |
+
+### 8.2.12 Inventario
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `variante_id` | `INT` | PK, FK | No | Referencia a la variante específica del producto e identificador del mismo en el inventario. (Variantes) |
+| `Existencia` | `INT` | CHECK (Existencia>=0) | No | Cantidad total de unidades físicas registradas para una variante en la sucursal. |
+| `Reservado` | `INT` | CHECK(Reservado >= 0 AND Reservado <= Existencia) | No | Cantidad de unidades temporalmente comprometidas para intentos de compra. |
+
+### 8.2.13 Movimiento
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_movimiento` | `INT` | PK | No | Identificador único del movimiento. |
+| `variante_id` | `INT` | FK | No | Variante afectada por el movimiento de inventario. (Variante) |
+| `TipoMovimiento` | `VARCHAR(50)` | - | No | Entrada, salida o ajuste, según las reglas definidas. |
+| `Cantidad` | `INT` | CHECK(Cantidad>0) | No | Número de unidades involucradas en el movimiento. |
+| `Motivo` | `VARCHAR(255)` | - | No | Explicación o causa del ajuste. |
+| `FechaMovimiento` | `DATETIME` | - | No | Fecha y hora del registro del movimiento. |
+| `usuario_id` | `INT` | FK | No | Empleado responsable que registró la acción. (Usuario) |
+
+### 8.2.14 Carrito
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_carrito` | `INT` | PK | No | Identificador único del carrito. |
+| `usuario_id` | `INT` | FK, UNIQUE | No | Referencia al usuario dueño del carrito. (Usuario. |
+
+### 8.2.15 LineaCarrito
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `variante_id` | `INT` | PK, FK | No | Referencia a la variante del producto elegida. (Variantes) |
+| `carrito_id` | `INT` | PK, FK | No | Referencia al carrito contenedor. (Carrito) |
+| `Cantidad` | `INT` | CHECK(Cantidad>0) | No | Número de unidades que el cliente desea comprar de la variante. |
+
+### 8.2.16 IntentoCompra
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_Intento` | `INT` | PK | No | Identificador único del intento de compra. |
+| `usuario_id` | `INT` | FK | No | Cliente que inició el intento de compra. (Usuario) |
+| `Estado` | `VARCHAR(50)` | - | No | Estatus del intento (Iniciado, Expirado, Realizado). |
+| `Importe` | `DECIMAL(10,2)` | CHECK(Importe>=0) | No | Monto total calculado para esta intención. |
+| `Vencimiento` | `DATETIME` | - | No | Fecha y hora máxima permitida para retener las reservas. |
+| `Clave_idempotencia` | `VARCHAR(100)` | UNIQUE | No | Token de seguridad para evitar compras duplicadas. |
+
+### 8.2.17 Reservas
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_reserva` | `INT` | PK | No | Identificador único de la reserva de apartado. |
+| `variante_id` | `INT` | FK | No | Variante del producto que queda bloqueada. (Variantes) |
+| `intento_id` | `INT` | FK | No | Referencia al intento de compra que lo originó. (IntentoCompra) |
+| `Cantidad` | `INT` | CHECK(Cantidad>0) | No | Cantidad de piezas apartadas. |
+| `Precio_Unitario` | `DECIMAL(10,2)` | - | No | Precio del artículo unitario al momento exacto de entrar en la reserva. |
+| `Estado` | `VARCHAR(50)` | - | No | Estado actual de la reserva. (Liberada, Expirada, etc.) |
+| `Vencimiento` | `DATETIME` | - | No | Fecha y hora en que vence la reserva temporal. |
+
+### 8.2.18 Pedido
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_pedido` | `INT` | PK | No | Identificador único del pedido, utilizado también como folio visible al cliente y al personal (por ejemplo, SIE-1042). No existe un segundo campo de folio. |
+| `usuario_id` | `INT` | FK | No | Referencia al cliente comprador. (Usuario) |
+| `Total` | `DECIMAL(10,2)` | CHECK(Total>=0) | No | Monto monetario neto a pagar. |
+| `Estado` | `VARCHAR(50)` | - | No | Estatus operativo (Recibido, En preparación, Listo para recoger, Entregado). |
+| `intento_id` | `INT` | FK, UNIQUE | No | Referencia al intento de compra origen. (IntentoCompra) |
+| `FechaPedido` | `DATETIME` | DEFAULT CURRENT_TIMESTAMP | No | Fecha y hora en que se registra el pedido confirmado; se asigna automáticamente al crear el registro. |
+
+### 8.2.19 LineaPedido
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `variante_id` | `INT` | PK, FK | No | Variante física comprada. (Variantes) |
+| `pedido_id` | `INT` | PK, FK | No | Referencia al pedido padre. (Pedido) |
+| `Cantidad` | `INT` | CHECK(Cantidad>0) | No | Número de piezas adquiridas de forma definitiva. |
+| `Precio_Unitario` | `DECIMAL(10,2)` | - | No | Precio del artículo unitario al momento exacto de la venta. |
+| `Subtotal` | `DECIMAL(10,2)` | - | No | Resultado de la multiplicación de Cantidad por Precio_Unitario. |
+
+### 8.2.20 HistorialEstado
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_historial` | `INT` | PK | No | Identificador único de este registro de cambio. |
+| `usuario_id` | `INT` | FK | Si | Empleado que ejecutó o autorizó el cambio, cuando corresponda a una acción humana. (Usuario) |
+| `pedido_id` | `INT` | FK | No | Referencia al pedido auditado. (Pedido) |
+| `Estado` | `VARCHAR(50)` | - | No | Nombre del nuevo estado operativo del pedido (Recibido, En preparación, Listo para recoger, Entregado). |
+| `OrigenCambio` | `VARCHAR(50)` | - | No | Indica si el cambio fue realizado por un empleado o automáticamente por el sistema (Empleado, Sistema). |
+| `FechaRegistro` | `DATETIME` | - | No | Fecha y hora exacta del movimiento de estatus. |
+
+### 8.2.21 Pago
+
+| Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
+|---|---|---|:---:|---|
+| `Id_pago` | `INT` | PK | No | Identificador único del movimiento de pago. |
+| `pedido_id` | `INT` | FK | Si | Referencia al pedido liquidado. (Pedido) |
+| `ReferenciaProveedor` | `VARCHAR(100)` | - | No | ID de transacción de la pasarela de pagos si aplica. |
+| `Importe` | `DECIMAL(10,2)` | - | No | Importe monetario asociado a la operación de pago. |
+| `FechaMovimiento` | `DATETIME` | - | No | Fecha y hora en que se procesó la transacción financiera. |
+| `Estado` | `VARCHAR(50)` | - | No | Nombre del estado del proceso del pago (Pendiente revisión, Realizado, En Proceso, etc). |
+| `intento_id` | `INT` | FK | Si | Referencia al intento de pago/compra. (IntentoCompra) |
+
+
+### 8.3 Reglas de integridad y decisiones por validar
+
+- `Inventario.Existencia >= 0`, `Reservado >= 0` y `Reservado <= Existencia`; disponibilidad teórica = existencia menos reservado.
+- `Variantes.Precio >= 0`; `SKU` es único según el diccionario. Cantidades de carrito, pedido, reserva y movimiento deben ser positivas.
+- Un carrito de usuario puede contener distintas variantes, pero no líneas duplicadas para el mismo par `carrito_id + variante_id` (PK compuesta).
+- `IntentoCompra.Clave_idempotencia` única evita confirmar dos veces el mismo intento de compra; el proveedor de pagos deberá soportar conciliación.
+- El pago aprobado no se determina por una pantalla: Laravel debe verificar y registrar el resultado antes de crear el pedido correspondiente.
+- Los estados operativos de `Pedido` son **Recibido → En preparación → Listo para recoger → Entregado**; `HistorialEstado` conserva cuándo y por quién se registró el cambio.
+- Las imágenes pueden referenciar el producto general y opcionalmente una variante; el servicio deberá verificar que la variante pertenezca a ese producto.
+- **Pendientes de conciliación:** la Unidad 1 menciona `EventoPago`, que **no está en el DER vigente de 21 entidades**; no incorporarlo por inferencia. Los campos de estado de categoría, índices adicionales y normalización de preferencias son propuestas de evolución, no decisiones aprobadas del nuevo DER.
+
+[Diccionario en Word, v2.1 (anexo)](docs/anexos/Diccionario_de_datos_SiennaWork_v2_1.docx).
+
+---
+
+## 9. Control de versiones y colaboración con Git y GitHub
+
+### 9.1 Justificación específica para SiennaWork
+
+Se eligieron **Git** como sistema distribuido de control de versiones y **GitHub** como plataforma de trabajo porque el proyecto tiene dos bases de código (Angular y Laravel) que evolucionan en paralelo. Git conserva diferencias por commit y facilita recuperar cambios; GitHub registra ramas, discusiones, revisiones de PR, autores y enlaces de evidencias. Esta trazabilidad reduce el riesgo de sobrescribir trabajo y permite mostrar ante la rúbrica **quién contribuyó y cómo se validó**.
+
+Se mantienen dos repositorios: [SIENNA_FRONT](https://github.com/natsuwa27/SIENNA_FRONT) y [SIENNA_BACK](https://github.com/natsuwa27/SIENNA_BACK). Cada uno posee su propio `main`, historial, incidencias y solicitudes de integración. La documentación académica principal de las Unidades 1 y 2 está en **este** README; el backend explica su instalación, arquitectura y estado, con referencia cruzada aquí.
+
+### 9.2 Flujo de trabajo (GitHub Flow adaptado)
+
+1. **Preparación**. Confirmar actividad aprobada, responsable, pruebas y criterio de terminado. Revisar que la rama local parte del `main` actualizado del mismo repositorio.
+2. **Rama de trabajo**. Crear rama aislada `feat/U2-XX-descripcion`, `fix/U2-XX-descripcion` o `docs/U2-XX-descripcion`. El plan admite `feature/` como variante en documentos históricos; usar una convención única acordada por el equipo para nuevos trabajos.
+3. **Cambios pequeños**. Realizar commits atómicos con mensaje claro, por ejemplo `feat(front): maquetar catalogo inicial [U2-11]` o `docs: integrar casos de uso de Unidad 2 [U2-16]`.
+4. **Verificación local**. Ejecutar instalación/compilación, revisar capturas de pantallas, coherencia con Figma y ausencia de credenciales. Registrar comandos y resultados reales.
+5. **Publicación**. Enviar rama a `origin`, abrir PR hacia `main` y solicitar revisión a integrante distinto del autor.
+6. **Revisión**. Verificar alcance, legibilidad, pruebas, permisos, documentación, riesgos y coherencia con el otro repositorio; corregir en la misma rama.
+7. **Integración**. Integrar únicamente después de atender observaciones críticas; `Squash and merge` es una opción acordada **cuando esté habilitada**, no evidencia de que se haya usado.
+8. **Seguimiento**. Comprobar el resultado en `main`, actualizar README/tablero y conservar enlace al PR. Para un bug posterior, usar una rama `fix/` en lugar de editar directamente la principal.
+
+```mermaid
+flowchart LR
+  M[main actualizado] --> R[Rama feat/fix/docs]
+  R --> C[Commits + verificación local]
+  C --> PR[Pull Request hacia main]
+  PR --> V{Revisión y pruebas aprobadas}
+  V -- No --> R
+  V -- Sí --> MM[Merge]
+  MM --> E[Evidencia en tablero y README]
+```
+
+### 9.3 Comandos de referencia
+
+```bash
+git checkout main
+git pull --ff-only origin main
+git switch -c docs/U2-16-readme
+# Editar archivos; revisar contenido y estado
+git status
+git diff --check
+git add README.md docs/
+git commit -m "docs: integrar documentacion de Unidad 2 [U2-16]"
+git push -u origin docs/U2-16-readme
+```
+
+El PR debe abrirse **en GitHub**, con base `main` y rama `docs/U2-16-readme`. Los comandos son una guía, **no un registro de ejecuciones reales**. Si `git pull --ff-only` no puede avanzar por divergencia, estudiar el historial y coordinar la solución en lugar de forzar.
+
+### 9.4 Plantilla mínima de PR
+
+```markdown
+## Resumen
+Qué se cambió y por qué.
+
+## Tarea y alcance
+ID de actividad, RF/RNF y archivos afectados.
+
+## Validación
+Comandos realizados y resultado real; capturas/enlaces Figma si aplica.
+
+## Evidencias
+URL del commit, capturas y enlace a tarea.
+
+## Riesgos / pendientes
+Cambios en API, base de datos, permisos o decisiones abiertas.
+
+## Revisor
+Persona distinta de quien creó los cambios.
+```
+
+### 9.5 Resolución de conflictos y revisión cruzada
+
+Un conflicto ocurre cuando Git no puede combinar automáticamente modificaciones compatibles en un mismo archivo. Comparar ambas versiones, conservar requisitos de cada módulo, ejecutar nuevamente verificaciones y registrar la decisión en el PR. No usar `git push --force` sobre `main` ni eliminar trabajo de otra persona para resolver el conflicto. Los cambios que afectan ambos repositorios deben enlazar sus PR y documentar el orden de integración. Para una modificación de esquema, actualizar DER, diccionario, migraciones y contrato API conjuntamente.
+
+### 9.6 Configuración, permisos y seguridad
+
+- La creación de ambos repositorios fue reportada previamente; **verificar que las invitaciones hayan sido aceptadas y que los permisos de colaboradores correspondan al equipo real**.
+- Comprobar en GitHub si `main` está protegida y requiere PR/revisión. Es **pendiente de validación**, no una configuración que demos por hecha.
+- `.gitignore` debe excluir `node_modules/`, `dist/`, `.angular/`, `.env`, `.env.*` privados (sin excluir `.env.example`), `vendor/`, secretos, logs y archivos temporales, según el repositorio.
+- Nunca versionar tokens, claves de pasarela, contraseñas reales, `.env` o bases de datos con datos personales. Utilizar `.env.example` con valores ficticios y variables documentadas.
+- Antes de publicar: `git status`, `git diff --check`, revisión de archivos preparados con `git diff --cached --name-only` y búsqueda de secretos. Si un secreto fue subido, **revocar/rotar el secreto** y revisar el historial.
+- La autenticación de usuarios en Laravel, la autorización backend y el manejo HTTPS son **objetivos del sistema**, no funciones acreditadas por la existencia del README.
+
+### 9.7 Evidencias reales de colaboración — por adjuntar
+
+| Evidencia solicitada | Referencia que debe completar el equipo | Estado |
+|---|---|---|
+| Acceso efectivo de colaboradores a ambos repositorios | Captura de miembros/permisos aceptados (sin datos privados innecesarios) | No verificada |
+| Rama creada para actividad U2 | URL de rama y nombre exacto | No adjunta |
+| Commits por persona | Enlaces a commits reales y fechas | No adjuntos |
+| Pull Request con revisión | URL del PR, revisor y resultado | No adjunto |
+| Comprobación de compilación y navegación | Capturas + comandos exitosos | No adjunta |
+| Versiones finales de diagramas y README | Enlaces a archivos efectivamente publicados en repositorio | Depende del próximo commit |
+
+**Prohibido simular capturas, commits o participación inexistente.** Si el trabajo se reasignó a Natalia y Mike, documentar la reasignación y adjuntar contribuciones reales, sin conservar atribuciones desactualizadas.
+
+---
+
+## 10. Instalación, calidad, pruebas y límites del prototipo
+
+### 10.1 Puesta en marcha
+
+- Frontend: ejecutar `npm ci` y `npm start` desde `SIENNA_FRONT`, abrir `http://localhost:4200`.
+- Backend: consultar [README de SIENNA_BACK](https://github.com/natsuwa27/SIENNA_BACK) para ejecutar `composer install`, copiar `.env.example`, generar APP_KEY y utilizar `php artisan serve`.
+- Integración HTTP, modelos/migraciones, seguridad y pasarela se documentan como **pendientes**. No ejecutar `php artisan migrate` sobre una BD de producción sin revisar migraciones y respaldo.
+
+### 10.2 Pruebas necesarias antes de marcar la Unidad 2 como verificada
+
+| Prueba | Cómo reproducirla | Evidencia esperada | Estado |
+|---|---|---|---|
+| Compilación Angular | `npm ci && npm run build` | Salida sin errores | Reporte previo de arranque; compilación actual no verificada |
+| Arranque del frontend | `npm start` | Captura de localhost:4200 | Reportada ejecución inicial |
+| Rutas del MVP | Navegar todas las vistas existentes | Capturas de pantalla + URL + resultado | Pendiente |
+| Fidelidad a Figma | Comparar pantalla del prototipo con navegador | Vista y dimensiones documentadas | Pendiente |
+| Responsive | Probar 390/768/1440 px; teclado y scroll | Capturas, hallazgos y correcciones | Pendiente |
+| Roles y permisos | Probar actor no autorizado en una ruta restringida | 403 / rechazo real, no solo ocultar menú | Pendiente de backend |
+| Inventario y checkout | Probar SKU agotado y pagos aprobados/rechazados con ambiente de prueba | Respuesta y estado consistentes | Pendiente de backend/pasarela |
+| Base de datos | Revisar migraciones, FK y restricciones contra DER v2.1 | Migración reproducible y validación SQL | Pendiente |
+
+### 10.3 Limitaciones declaradas
+
+El trabajo de U2 **no se presenta** como sistema de e-commerce desplegado y operativo. El catálogo, pagos y checkout pueden aparecer como pantallas o artefactos de diseño; su lógica y conexión requieren implementación y pruebas. La base MySQL y proveedor de pagos están pendientes de validación. La fecha original de entrega de Unidad 2 fue el **23 de octubre de 2026**; conservar el comprobante real de entrega o registrar la fecha efectiva cuando exista.
+
+---
+
+## 11. Evidencias, anexos y trazabilidad de la entrega
+
+| Evidencia | Archivo o enlace |
+|---|---|
+| Informe consolidado de revisión U2 | [Informe de avance U2 v2.2](docs/anexos/Informe_avance_U2_SiennaWork_v2_2.docx) |
+| Diccionario completo editado | [Diccionario v2.1](docs/anexos/Diccionario_de_datos_SiennaWork_v2_1.docx), §8.2 |
+| DER actualizado visual | [PNG](docs/diagramas/DER_SiennaWork_actualizado.png) y [Mermaid editable](docs/diagramas/DER_SiennaWork_editable.mmd) |
+| Arquitectura de tres capas (propuesta) | Diagrama §7.1, [fuente editable](docs/diagramas/ARQUITECTURA_SiennaWork.mmd) |
+| Casos de uso | [General](docs/diagramas/CU_general.png), [Cliente](docs/diagramas/CU_cliente.png), [Personal](docs/diagramas/CU_personal.png), [Admin](docs/diagramas/CU_administrador.png) |
+| Prototipo Personal/Admin | [Figma revisado](https://www.figma.com/design/EOQtYpT5vCKTazwsHzTH8G/SIENNA-Personal-y-Admin?node-id=0-1) |
+| Prototipo cliente | [Copia de trabajo pendiente de validación](https://www.figma.com/design/GFbVn8tpvmo1YfpB0DiyC9/Sin-t%C3%ADtulo--Copia-?node-id=0-1) |
+| README U1 y material histórico | §1–§4; anexos y figuras citados en la Unidad 1 |
+| Git/GitHub, workflow y riesgos | §9; guía de trabajo resumida de forma sustantiva en este README |
+| Evidencias de código y colaboración | URL de PR, commits, revisores y capturas **pendientes de adjuntar** (§9.7, §10) |
+| Comprobante de entrega a docente | **Pendiente de adjuntar** |
+
+### 11.1 Control de versiones documentales
+
+| Versión | Origen | Cambio relevante |
+|---|---|---|
+| Unidad 1 (septiembre 2026) | Documento integrado académico y README previo | Alcance, requisitos, 82 tareas, cronograma, arquitectura y wireframes originales. |
+| U2 v2.1 (octubre 2026) | Aclaraciones de modelo | `Id_pedido` como folio, `FechaPedido` y `Producto.Activo`; diccionario de 21 tablas. |
+| U2 v2.2 (octubre 2026) | Revisión de cuatro casos UML | Observaciones a inclusión/extensión y permisos del personal. |
+| README integrado (26/10/2026) | Preparación para repositorio | Se integran la U1 histórica y U2, reglas Git/PR, pruebas y matriz de rúbrica. **Publicación en GitHub aún no comprobada.** |
+
+---
+
+## 12. Pendientes priorizados y plan de cierre
+
+1. **Documentación**: revisar el `README.md` publicado en GitHub, confirmar imágenes/rutas, ortografía y enlaces privados; enlazar desde SIENNA_BACK.
+2. **Arquitectura/BD**: aprobar diagrama de arquitectura propuesto, validar la notación UML, actualizar migraciones reales a DER v2.1 y comprobar restricciones.
+3. **UX**: terminar revisión de Figma cliente y definir al menos los estados móviles esenciales, sin confundir wireframes con responsive implementado.
+4. **Maquetado**: confrontar Angular real con wireframes; completar navegación, semántica, estado vacío/error/carga y pruebas de escritorio/móvil.
+5. **Colaboración**: abrir PR reales, solicitar revisión cruzada, documentar autores y adjuntar capturas/comandos ejecutados.
+6. **Entrega**: auditar nueve criterios específicos y seis generales; guardar comprobante de la fecha efectiva.
+
+---
+
+## 13. Conclusión de Unidad 2
+
+SiennaWork cuenta con el problema, alcance y requisitos definidos desde Unidad 1, una propuesta de tres capas, prototipos de Personal y Administrador con navegación configurada, cuatro diagramas UML recibidos, un DER actualizado y un diccionario de 21 entidades con sus reglas de integridad. En paralelo, el equipo dispone de dos repositorios y una guía de colaboración que establece GitHub Flow, revisiones y control de secretos. Para concluir la rúbrica **no basta con documentar**: deben corroborarse el maquetado Angular y su responsividad, la adopción real del flujo de Git, la arquitectura/modelo frente al código, la participación verificable y la entrega académica. Los campos pendientes se conservan explícitos para no confundir diseño, prototipo y software operativo.
