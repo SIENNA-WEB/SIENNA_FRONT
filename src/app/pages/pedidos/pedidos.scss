@@ -1,0 +1,207 @@
+
+.pedidos-pagina {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 45px 15px 85px;
+  color: #292421;
+}
+
+.etiqueta {
+  color: #a18b7a;
+  letter-spacing: 2px;
+  font-size: 10px;
+}
+
+.encabezado {
+  margin-bottom: 35px;
+
+  h1 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-weight: 400;
+    font-size: 50px;
+    margin: 12px 0;
+  }
+
+  p:not(.etiqueta) {
+    color: #82766d;
+    font-size: 13px;
+  }
+}
+
+.pedido {
+  padding: 30px;
+  border: 1px solid #e7dfd8;
+  margin-bottom: 28px;
+}
+
+.pedido-cabecera {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+
+  h2 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
+    margin: 10px 0;
+  }
+}
+
+.fecha, .nota {
+  color: #8b7e74;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.estado {
+  background: #f2e9df;
+  padding: 9px 15px;
+  font-size: 11px;
+}
+
+.seguimiento {
+  margin-top: 30px;
+  padding: 25px;
+  background: #f8f5f2;
+
+  h3 {
+    font-size: 14px;
+    margin: 0 0 25px;
+  }
+
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    position: relative;
+    border-left: 1px solid #d3c8be;
+    padding: 0 0 26px 24px;
+    color: #99918a;
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #d3c8be;
+    }
+
+    &.actual {
+      color: #292421;
+
+      &::before {
+        background: #292421;
+      }
+    }
+
+    strong, span {
+      display: block;
+      font-size: 12px;
+    }
+
+    span {
+      margin-top: 7px;
+      font-size: 11px;
+    }
+  }
+}
+
+.productos {
+  margin-top: 22px;
+}
+
+.producto {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid #eee8e3;
+
+  img {
+    width: 80px;
+    height: 105px;
+    object-fit: contain;
+    background: #f7f3ef;
+  }
+
+  strong {
+    font-size: 13px;
+  }
+
+  p {
+    color: #83786f;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 25px;
+  font-size: 16px;
+}
+
+.sin-pedidos {
+  text-align: center;
+  padding: 65px 20px;
+  background: #f8f5f2;
+
+  h2 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-weight: 400;
+    font-size: 32px;
+  }
+
+  p {
+    font-size: 13px;
+    color: #82766d;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 20px;
+    background: #292421;
+    color: white;
+    padding: 15px 22px;
+    text-decoration: none;
+    font-size: 11px;
+  }
+}
+
+.volver {
+  display: inline-block;
+  margin-top: 25px;
+  font-size: 12px;
+  color: #72665e;
+}
+
+@media (max-width: 600px) {
+  .pedidos-pagina {
+    padding: 25px 0 60px;
+  }
+
+  .pedido {
+    padding: 20px 15px;
+  }
+
+  .pedido-cabecera {
+    flex-direction: column;
+  }
+
+  .encabezado h1 {
+    font-size: 40px;
+  }
+}

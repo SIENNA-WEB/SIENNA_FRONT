@@ -1,0 +1,275 @@
+
+.carrito-pagina {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 40px 15px 90px;
+  color: #292421;
+}
+
+.etiqueta {
+  font-size: 10px;
+  letter-spacing: 2.2px;
+  color: #9c8573;
+}
+
+.encabezado {
+  border-bottom: 1px solid #eee7e1;
+  padding-bottom: 30px;
+  margin-bottom: 38px;
+
+  h1 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(38px, 5vw, 55px);
+    font-weight: 400;
+    margin: 12px 0;
+  }
+
+  p:not(.etiqueta) {
+    font-size: 13px;
+    color: #82776f;
+  }
+}
+
+.carrito-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(290px, 0.8fr);
+  gap: 45px;
+  align-items: start;
+}
+
+.articulos-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+
+  h2 {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  span {
+    color: #8b8078;
+    font-size: 12px;
+  }
+}
+
+.articulo {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr) auto;
+  gap: 20px;
+  padding: 25px 0;
+  border-top: 1px solid #eae4df;
+}
+
+.imagen-articulo {
+  display: block;
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    background: #f5f2ee;
+  }
+}
+
+.datos-articulo {
+  min-width: 0;
+
+  h3 {
+    margin: 0 0 13px;
+    font-weight: 500;
+    font-size: 15px;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+
+  p {
+    font-size: 12px;
+    color: #83786f;
+    margin: 8px 0;
+  }
+
+  .precio-unitario {
+    margin-top: 15px;
+  }
+}
+
+.acciones-articulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.cantidad {
+  border: 1px solid #ddd6d0;
+  display: flex;
+  align-items: center;
+
+  button {
+    width: 38px;
+    height: 38px;
+    background: white;
+    border: 0;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+
+  span {
+    min-width: 25px;
+    text-align: center;
+    font-size: 13px;
+  }
+}
+
+.eliminar {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #84766c;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.importe {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.seguir-comprando {
+  display: inline-block;
+  margin-top: 24px;
+  color: #242121;
+  text-decoration: none;
+  border-bottom: 1px solid #242121;
+  padding-bottom: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.resumen {
+  padding: 30px;
+  background: #f5f0eb;
+
+  h2 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 31px;
+    font-weight: 400;
+    margin: 10px 0 30px;
+  }
+}
+
+.resumen-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 18px 0;
+  font-size: 12px;
+  color: #776c63;
+}
+
+.resumen-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #d8cec5;
+  margin-top: 25px;
+  padding-top: 23px;
+  font-size: 17px;
+}
+
+.continuar {
+  display: block;
+  text-align: center;
+  background: #242121;
+  color: white;
+  text-decoration: none;
+  padding: 17px 12px;
+  margin-top: 25px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+
+.nota {
+  font-size: 11px;
+  color: #82776e;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+.mensaje {
+  padding: 14px;
+  background: #f5e9e6;
+  color: #884639;
+  font-size: 12px;
+}
+
+.carrito-vacio {
+  padding: 70px 20px;
+  text-align: center;
+  background: #faf8f6;
+
+  h2 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 35px;
+    font-weight: 400;
+  }
+
+  p {
+    color: #82766d;
+    font-size: 13px;
+    margin-bottom: 30px;
+  }
+
+  a {
+    display: inline-block;
+    background: #242121;
+    color: white;
+    padding: 16px 25px;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-width: 900px) {
+  .carrito-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 540px) {
+  .carrito-pagina {
+    padding: 25px 0 60px;
+  }
+
+  .articulo {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .importe {
+    grid-column: 2;
+    margin: 0;
+  }
+
+  .resumen {
+    padding: 24px 20px;
+  }
+}

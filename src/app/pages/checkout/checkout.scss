@@ -1,0 +1,288 @@
+
+.checkout-pagina {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 45px 15px 90px;
+  color: #292421;
+}
+
+.etiqueta {
+  color: #a08b79;
+  font-size: 10px;
+  letter-spacing: 2.3px;
+}
+
+.checkout-encabezado {
+  margin-bottom: 40px;
+
+  .etiqueta {
+    margin-top: 35px;
+  }
+
+  h1 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(39px, 5vw, 55px);
+    font-weight: 400;
+    margin: 12px 0;
+  }
+
+  p:not(.etiqueta) {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #82766e;
+  }
+}
+
+.enlace-volver {
+  display: inline-block;
+  color: #786c63;
+  text-decoration: none;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.8fr);
+  gap: 45px;
+  align-items: start;
+}
+
+.formulario {
+  border: 1px solid #e9e2db;
+  padding: 35px;
+
+  h2 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 27px;
+    font-weight: 400;
+    margin: 0 0 15px;
+  }
+}
+
+.ayuda {
+  color: #887c73;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.campo {
+  margin: 22px 0;
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dcd4ce;
+    background: white;
+    color: #292421;
+  }
+}
+
+.seccion {
+  margin-top: 35px;
+  padding-top: 30px;
+  border-top: 1px solid #e9e2db;
+}
+
+.opcion-entrega {
+  padding: 22px;
+  background: #f8f5f2;
+  border: 1px solid #e9e2db;
+
+  strong {
+    font-size: 13px;
+  }
+
+  p {
+    color: #82766e;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 0;
+  }
+}
+
+.aceptacion {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 30px 0 15px;
+  cursor: pointer;
+
+  input {
+    margin-top: 3px;
+    accent-color: #242121;
+  }
+
+  span {
+    color: #6f645d;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+.error {
+  color: #a0443a;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.boton-principal {
+  display: block;
+  width: 100%;
+  border: 1px solid #242121;
+  background: #242121;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  padding: 17px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  margin-top: 24px;
+}
+
+.resumen {
+  background: #f4eee8;
+  padding: 32px;
+
+  h2 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin: 12px 0 25px;
+  }
+}
+
+.producto-resumen {
+  display: flex;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid #ddd3c9;
+
+  img {
+    width: 75px;
+    height: 100px;
+    object-fit: contain;
+    background: white;
+  }
+
+  div {
+    min-width: 0;
+  }
+
+  strong {
+    font-size: 12px;
+  }
+
+  p, span {
+    font-size: 11px;
+    color: #756a61;
+    line-height: 1.6;
+  }
+}
+
+.resumen-fila, .resumen-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  font-size: 12px;
+}
+
+.resumen-total {
+  border-top: 1px solid #d5c9bf;
+  margin-top: 12px;
+  padding-top: 22px;
+  font-size: 17px;
+}
+
+.confirmacion {
+  max-width: 650px;
+  margin: 40px auto;
+  text-align: center;
+
+  h1 {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(35px, 5vw, 48px);
+    font-weight: 400;
+  }
+
+  > p:not(.etiqueta) {
+    color: #756a61;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .enlace-volver {
+    margin-top: 25px;
+  }
+}
+
+.confirmacion-icono {
+  width: 68px;
+  height: 68px;
+  border: 1px solid #242121;
+  border-radius: 50%;
+  margin: 30px auto;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+}
+
+.confirmacion-resumen {
+  padding: 30px;
+  margin-top: 35px;
+  background: #f4eee8;
+  text-align: left;
+
+  > p {
+    font-size: 12px;
+    color: #80736a;
+  }
+
+  > strong {
+    display: block;
+    margin-bottom: 25px;
+    font-size: 18px;
+  }
+}
+
+.carrito-vacio {
+  text-align: center;
+  padding: 60px 20px;
+
+  .boton-principal {
+    max-width: 290px;
+    margin: 25px auto;
+  }
+}
+
+@media (max-width: 850px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
+@media (max-width: 540px) {
+  .checkout-pagina {
+    padding: 25px 0 60px;
+  }
+
+  .formulario, .resumen {
+    padding: 24px 18px;
+  }
+
+  .confirmacion-resumen {
+    padding: 22px 18px;
+  }
+}
