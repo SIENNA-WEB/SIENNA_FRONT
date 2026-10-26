@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph CLIENTE[Dispositivos y perfiles]
+    BROWSER[Cliente / Personal / Administrador]
+  end
+  subgraph FRONT[SIENNA_FRONT - Angular]
+    UI[Interfaz Angular responsiva - implementada por Mike]
+    ROUTER[Rutas y navegación por validar]
+    HTTP[Cliente HTTP / API]
+  end
+  subgraph BACK[SIENNA_BACK - Laravel]
+    ROUTES[Rutas API - pendientes]
+    AUTH[Autenticación y autorización - pendientes]
+    SERVICES[Reglas: catálogo, inventario, checkout, pickup - pendientes]
+    ORM[Modelos y migraciones - pendientes]
+  end
+  DB[(MySQL - integración pendiente)]
+  PAY[[Pasarela de pago - proveedor sin seleccionar]]
+  BROWSER --> UI
+  UI --> ROUTER
+  ROUTER --> HTTP
+  HTTP -->|HTTPS / JSON, previsto| ROUTES
+  ROUTES --> AUTH
+  AUTH --> SERVICES
+  SERVICES --> ORM
+  ORM --> DB
+  SERVICES -.->|Integración futura| PAY

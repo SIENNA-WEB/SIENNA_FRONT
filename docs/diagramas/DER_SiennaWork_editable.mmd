@@ -1,0 +1,130 @@
+erDiagram
+  ROLES ||--o{ USUARIO : asigna
+  USUARIO ||--o| PREFERENCIAS : configura
+  USUARIO ||--o{ FAVORITOS : guarda
+  PRODUCTO ||--o{ FAVORITOS : es_guardado
+  USUARIO ||--o{ VISTARECIENTE : consulta
+  PRODUCTO ||--o{ VISTARECIENTE : es_consultado
+  CATEGORIA ||--o{ PRODUCTO : clasifica
+  PRODUCTO ||--o{ PRODUCTO_ETIQUETAS : relaciona
+  ETIQUETAS ||--o{ PRODUCTO_ETIQUETAS : relaciona
+  PRODUCTO ||--o{ VARIANTES : contiene
+  PRODUCTO ||--o{ IMAGENPRODUCTO : ilustra
+  VARIANTES |o--o{ IMAGENPRODUCTO : ilustra_opcional
+  VARIANTES ||--o| INVENTARIO : controla
+  VARIANTES ||--o{ MOVIMIENTO : registra
+  USUARIO ||--o{ MOVIMIENTO : autoriza
+  USUARIO ||--o| CARRITO : posee
+  CARRITO ||--o{ LINEACARRITO : contiene
+  VARIANTES ||--o{ LINEACARRITO : seleccionada
+  USUARIO ||--o{ INTENTOCOMPRA : inicia
+  INTENTOCOMPRA ||--o{ RESERVAS : registra
+  VARIANTES ||--o{ RESERVAS : se_reserva
+  INTENTOCOMPRA ||--o| PEDIDO : confirma
+  USUARIO ||--o{ PEDIDO : genera
+  PEDIDO ||--|{ LINEAPEDIDO : incluye
+  VARIANTES ||--o{ LINEAPEDIDO : vendida
+  PEDIDO ||--o{ HISTORIALESTADO : audita
+  USUARIO |o--o{ HISTORIALESTADO : registra_opcional
+  PEDIDO |o--o{ PAGO : se_asocia
+  INTENTOCOMPRA |o--o{ PAGO : se_asocia
+  ROLES {
+    INT id_rol PK
+    VARCHAR nombre_rol
+  }
+  USUARIO {
+    INT id_user PK
+    INT rol_id FK
+    VARCHAR email UK
+    BOOLEAN activo
+  }
+  PREFERENCIAS {
+    INT id_ref PK
+    INT usuario_id FK,UK
+  }
+  FAVORITOS {
+    INT id_favorito PK
+    INT prod_id FK
+    INT usuario_id FK
+  }
+  VISTARECIENTE {
+    INT id_vista PK
+    INT prod_id FK
+    INT usuario_id FK
+  }
+  CATEGORIA {
+    INT id_cat PK
+    VARCHAR nombre_cat
+  }
+  ETIQUETAS {
+    INT id_tag PK
+    VARCHAR nombre_tag
+  }
+  PRODUCTO {
+    INT id_prod PK
+    INT cat_id FK
+    VARCHAR nombre
+    BOOLEAN activo
+  }
+  PRODUCTO_ETIQUETAS {
+    INT prod_id PK,FK
+    INT tag_id PK,FK
+  }
+  VARIANTES {
+    INT id_variante PK
+    INT prod_id FK
+    VARCHAR sku UK
+  }
+  IMAGENPRODUCTO {
+    INT id_imagen PK
+    INT prod_id FK
+    INT variante_id FK
+  }
+  INVENTARIO {
+    INT variante_id PK,FK
+    INT existencia
+    INT reservado
+  }
+  MOVIMIENTO {
+    INT id_movimiento PK
+    INT variante_id FK
+    INT usuario_id FK
+  }
+  CARRITO {
+    INT id_carrito PK
+    INT usuario_id FK,UK
+  }
+  LINEACARRITO {
+    INT variante_id PK,FK
+    INT carrito_id PK,FK
+  }
+  INTENTOCOMPRA {
+    INT id_intento PK
+    INT usuario_id FK
+    VARCHAR clave_idempotencia UK
+  }
+  RESERVAS {
+    INT id_reserva PK
+    INT variante_id FK
+    INT intento_id FK
+  }
+  PEDIDO {
+    INT id_pedido PK
+    INT usuario_id FK
+    INT intento_id FK,UK
+    DATETIME fecha_pedido
+  }
+  LINEAPEDIDO {
+    INT variante_id PK,FK
+    INT pedido_id PK,FK
+  }
+  HISTORIALESTADO {
+    INT id_historial PK
+    INT pedido_id FK
+    INT usuario_id FK
+  }
+  PAGO {
+    INT id_pago PK
+    INT pedido_id FK
+    INT intento_id FK
+  }
