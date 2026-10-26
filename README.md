@@ -39,12 +39,12 @@ npm run build
 
 ## Equipo responsable y aportaciones realizadas
 
-**Equipo de trabajo de Unidad 2: Natalia Anile Díaz Alvarado y Juan Miguel Hinojos Gutiérrez (Mike).** Esta sección identifica exclusivamente a los dos responsables de la integración y continuidad actual de SiennaWork.
+**Equipo de trabajo de Unidad 2: Natalia Anile Díaz Alvarado y Juan Miguel Hinojos Gutiérrez.** Esta sección identifica exclusivamente a los dos responsables de la integración y continuidad actual de SiennaWork.
 
 | Integrante | Rol en el proyecto | Trabajo realizado y entregables en esta etapa |
 |---|---|---|
 | **Natalia Anile Díaz Alvarado** | Scrum Master, coordinación técnica, frontend y documentación | Organización del trabajo y seguimiento de la Unidad 2; creación y organización de los repositorios **SIENNA_FRONT** y **SIENNA_BACK**; elaboración de la guía de **Git/GitHub y workflow**; preparación de la estructura inicial de Angular; revisión de prototipos y diagramas; integración documental de las Unidades 1 y 2 y control de cobertura de la rúbrica. |
-| **Juan Miguel Hinojos Gutiérrez (Mike)** | Product Owner, desarrollo Angular, backend y modelado de datos | Definición del alcance y del flujo de compra **pickup**; elaboración y revisión del DER y diccionario de datos; incorporación de la documentación de Unidad 1 en el README; preparación de Laravel; **implementación de la responsividad en Angular**, confirmada por el equipo; apoyo técnico y revisión de la documentación de Unidad 2. |
+| **Juan Miguel Hinojos Gutiérrez** | Product Owner, desarrollo Angular, backend y modelado de datos | Definición del alcance y del flujo de compra **pickup**; elaboración y revisión del DER y diccionario de datos; incorporación de la documentación de Unidad 1 en el README; preparación de Laravel; **implementación de la responsividad en Angular**, confirmada por el equipo; apoyo técnico y revisión de la documentación de Unidad 2. |
 
 **Alcance de las evidencias:** el modelo DER, el diccionario, los archivos UML, Figma y los README se integran como materiales del proyecto. La responsabilidad de revisarlos e integrarlos no supone atribuir a uno de los dos la autoría original de cada archivo. Las aportaciones de código se respaldarán con los commits reales al publicar la versión final.
 
