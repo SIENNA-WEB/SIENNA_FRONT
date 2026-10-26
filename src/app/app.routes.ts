@@ -56,6 +56,22 @@ export const routes: Routes = [
       import('./pages/administracion/administracion')
         .then(m => m.Administracion),
   },
-
+  { path: 'personal/:seccion/:id',
+    loadComponent: () =>
+      import('./pages/personal/personal').then(m => m.Personal) 
+  },
+  { path: 'personal/:seccion',
+    loadComponent: () => import('./pages/personal/personal').then(m => m.Personal)
+  },
+  { path: 'administracion/:seccion/:id/:accion',
+    loadComponent: () => import('./pages/administracion/administracion').then(m => m.Administracion)
+  },
+  { path: 'administracion/:seccion/:id',
+    loadComponent: () => import('./pages/administracion/administracion').then(m => m.Administracion)
+  },
+  { path: 'administracion/:seccion',
+    loadComponent: () => import('./pages/administracion/administracion').then(m => m.Administracion)
+  },
+  
   { path: '**', redirectTo: 'catalogo' },
 ];
