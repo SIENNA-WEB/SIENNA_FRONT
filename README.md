@@ -1,54 +1,51 @@
-# SiennaWork — Frontend y documentación académica
+# SiennaWork — Frontend y documentación académica (Equipo 3)
 
-**Proyecto:** plataforma web de comercio electrónico para tienda de ropa con pago en línea y recolección en una sola sucursal (**pickup**).  
-**Institución:** Universidad Tecnológica de Torreón · Formulación de Proyectos de Tecnología.  
-**Corte documental:** 26 de octubre de 2026 · **Unidad 1:** formulación · **Unidad 2:** prototipado, maquetado, colaboración y modelado.  
-**Repositorio frontend:** [SIENNA_FRONT](https://github.com/natsuwa27/SIENNA_FRONT) · **Backend:** [SIENNA_BACK](https://github.com/natsuwa27/SIENNA_BACK).
+**Universidad Tecnológica de Torreón** · Formulación de Proyectos de Tecnología · **Unidad 2**  
+**Proyecto:** SiennaWork, plataforma web de comercio electrónico para tienda de ropa, con **compra en línea y recolección en una sola sucursal (pickup)**.  
+**Responsables de la entrega:** Natalia Anile Díaz Alvarado y Juan Miguel Hinojos Gutiérrez (Mike).  
+**Última actualización documental:** 26 de octubre de 2026.  
+**Repositorios de la organización:** [SIENNA_FRONT](https://github.com/SIENNA-WEB/SIENNA_FRONT) · [SIENNA_BACK](https://github.com/SIENNA-WEB/SIENNA_BACK).
 
-> **Cómo leer este README.** Los capítulos **1 a 4** conservan la documentación sustantiva de Unidad 1; los capítulos **5 a 13** son la integración documental de Unidad 2. Los diagramas de la primera unidad son antecedentes históricos. El modelo y los acuerdos posteriores figuran en los capítulos de Unidad 2. Un prototipo o un diseño en Figma **no equivale a una función implementada en Angular/Laravel**.
+> **Guía de lectura.** Los capítulos **1–4** integran la documentación de la **Unidad 1** (antecedentes, análisis, requisitos, riesgos, metodología y diseño). Los capítulos **5–13** documentan la **Unidad 2**, sus prototipos, la maquetación real en Angular, los diagramas, el modelo de datos, GitHub Flow y las evidencias. Los diagramas y requisitos de Unidad 1 se conservan como antecedentes cuando la evolución del proyecto los ajusta.
 
 ## Resumen técnico y estado verificable
 
-| Componente | Tecnología prevista o indicada | Estado documentado |
+| Elemento | Tecnología | Evidencia y estado a la fecha |
 |---|---|---|
-| Interfaz | Angular 22, TypeScript, SCSS | Proyecto Angular creado y ejecutado localmente; **diseño responsive implementado por Mike**, según confirmación del equipo. Las evidencias de prueba por resolución y el alcance exacto de cada pantalla se documentarán por separado. |
-| Servidor | Laravel 13, PHP 8.4, Composer | Proyecto y ejecución local reportados. API funcional y reglas de negocio no verificadas. |
-| Persistencia | MySQL | Integración y migraciones no verificadas; el esquema de 21 entidades es **diseño lógico**, no prueba de BD creada. |
-| Pago | Pasarela externa sin proveedor seleccionado | Diseño de flujo definido; **no hay operación real de pago verificada**. |
-| Diseño | Figma, cliente / personal / administración | Archivo de Personal y Administrador inspeccionado: 26 frames (incluye variantes) y 103 transiciones configuradas. Diseño móvil específico aún pendiente. |
-| Modelo de datos | DER actualizado y diccionario v2.1 | Documentación disponible; coherencia técnica final y migraciones pendientes. |
+| **Frontend** | Angular 22, TypeScript, SCSS | **Maquetado real desarrollado** para Cliente, Personal y Administrador. `app.routes.ts` define las rutas del prototipo; las capturas incluidas muestran catálogo, detalle, carrito, registro, perfil, seguimiento, panel administrativo e inventario/productos. |
+| **Responsive** | CSS/SCSS con media queries | **Implementado en Angular**, con evidencia de ficha del cliente y pedidos operativos en formato móvil. Las capturas prueban estados visibles; no equivalen a una auditoría exhaustiva de accesibilidad. |
+| **Interacción académica** | Servicios Angular con datos de demostración | Carrito, pedidos, cambios de estado y ajustes de productos/usuarios cuentan con lógica demostrativa. **No implica almacenamiento persistente ni compras reales**. |
+| **Backend** | Laravel, PHP, Composer | Proyecto inicializado; en la evidencia actual no están acreditados endpoints propios ni integración real con el frontend. |
+| **Base de datos** | MySQL (previsto) | DER de 21 entidades y diccionario completos como **modelo propuesto**; las migraciones y persistencia deben implementarse y probarse después. |
+| **Pagos** | Pasarela por definir | Representados en la experiencia y diseño; **no hay transacciones reales ni proveedor integrado**. |
+| **Diseño UX/UI** | Figma | Enlaces definitivos del Cliente y de Personal/Administrador, documentados en el capítulo 6. |
+| **Colaboración** | Git + GitHub | Commits de Natalia y Mike, **PR #1–#4 integrados a `main`** y revisiones/aprobaciones confirmadas por el equipo; las revisiones pueden consultarse en cada PR. |
 
-### Comandos para ejecutar el frontend
+### Ejecución local del maquetado
 
-Requisitos declarados: **Node.js 24 LTS** y npm. Ejecutar en el directorio de `SIENNA_FRONT`:
+Desde la raíz de `SIENNA_FRONT`, con **Node.js 24 LTS recomendado** y npm compatible con `package.json`:
 
 ```bash
 npm ci
 npm start
 ```
 
-Abrir `http://localhost:4200`. Si el repositorio define scripts distintos, verificar `package.json` antes de ejecutar. Verificación adicional recomendada:
+Abrir `http://localhost:4200` y visitar, por ejemplo, `/catalogo`, `/producto/1`, `/carrito`, `/perfil`, `/personal` y `/administracion`. Para validar la compilación:
 
 ```bash
-node --version
-npm --version
 npm run build
 ```
 
-**Nota:** no se afirma que ya estén funcionales el catálogo, carrito, pagos o integración API; son funcionalidades previstas que requieren código y pruebas. No subir archivos de configuración con secretos.
+El prototipo permite demostrar pantallas e interacciones con información ficticia. El flujo de pago, las cuentas persistentes y las reglas transaccionales definitivas se desarrollarán mediante Laravel/MySQL en una fase posterior. **No se deben utilizar credenciales o información personal reales en el entorno demo.**
 
 ## Equipo responsable y aportaciones realizadas
 
-**Equipo de trabajo de Unidad 2: Natalia Anile Díaz Alvarado y Juan Miguel Hinojos Gutiérrez.** Esta sección identifica exclusivamente a los dos responsables de la integración y continuidad actual de SiennaWork.
-
-| Integrante | Rol en el proyecto | Trabajo realizado y entregables en esta etapa |
+| Integrante | Función en Unidad 2 | Aportaciones documentadas |
 |---|---|---|
-| **Natalia Anile Díaz Alvarado** | Scrum Master, coordinación técnica, frontend y documentación | Organización del trabajo y seguimiento de la Unidad 2; creación y organización de los repositorios **SIENNA_FRONT** y **SIENNA_BACK**; elaboración de la guía de **Git/GitHub y workflow**; preparación de la estructura inicial de Angular; revisión de prototipos y diagramas; integración documental de las Unidades 1 y 2 y control de cobertura de la rúbrica. |
-| **Juan Miguel Hinojos Gutiérrez** | Product Owner, desarrollo Angular, backend y modelado de datos | Definición del alcance y del flujo de compra **pickup**; elaboración y revisión del DER y diccionario de datos; incorporación de la documentación de Unidad 1 en el README; preparación de Laravel; **implementación de la responsividad en Angular**, confirmada por el equipo; apoyo técnico y revisión de la documentación de Unidad 2. |
+| **Natalia Anile Díaz Alvarado** | Scrum Master, coordinación e integración, desarrollo frontend | Organización de la Unidad 2, guía Git/GitHub, repositorios y documentación; base de Angular y PR [#1](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/1), catálogo/detalle y PR [#2](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/2), carrito/checkout/pedidos y PR [#3](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/3), además de acceso/registro/perfil evidenciados en commits; integración y revisión del informe académico. |
+| **Juan Miguel Hinojos Gutiérrez (Mike)** | Product Owner, modelado de datos y desarrollo frontend operativo | Definición funcional de pickup, DER y diccionario, integración de Unidad 1 al README, maquetado de Personal y Administrador incorporado mediante PR [#4](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/4), implementación responsive reportada por el equipo, revisión técnica y preparación del backend Laravel. |
 
-**Alcance de las evidencias:** el modelo DER, el diccionario, los archivos UML, Figma y los README se integran como materiales del proyecto. La responsabilidad de revisarlos e integrarlos no supone atribuir a uno de los dos la autoría original de cada archivo. Las aportaciones de código se respaldarán con los commits reales al publicar la versión final.
-
-**Resultado conjunto:** se dispone de un prototipo navegable de los módulos operativos y administrativos, una base técnica Angular/Laravel, documentación del modelo de datos y un flujo de colaboración para sostener el desarrollo del MVP.
+Las contribuciones de código se consultan en el historial de GitHub; esta distribución describe actividades documentadas y evita atribuir automáticamente la autoría de todo material histórico a quienes realizan la entrega final.
 
 ---
 ## Índice general
@@ -82,7 +79,7 @@ npm run build
 ### Unidad 2 — construcción documental y evidencias
 
 - [5. Propósito, alcance y rúbrica](#5-unidad-2--propósito-alcance-y-entregables)
-- [6. Figma, UX y maquetado](#6-prototipado-perfiles-y-maquetado-previsto)
+- [6. Figma, UX y maquetado](#6-prototipado-perfiles-y-maquetado-angular)
 - [7. Arquitectura y UML](#7-arquitectura-de-la-solución-y-casos-de-uso-uml)
 - [8. DER y diccionario](#8-modelo-entidad-relación-y-diccionario-de-datos-v21)
 - [9. Git/GitHub, workflow y colaboración](#9-control-de-versiones-y-colaboración-con-git-y-github)
@@ -383,7 +380,7 @@ El cronograma detallado se entrega como archivo Excel complementario. La línea 
 | 23 nov-12 dic | Calidad y pruebas | Mensajes, seguridad, integridad, responsive, pruebas unitarias, integración, E2E y regresión. |
 | 23 nov-15 dic | Despliegue y cierre | Infraestructura, configuración, despliegue, carga inicial, pruebas de humo, documentación, validación y demostración final. |
 
-Archivo complementario: Cronograma del Equipo 4 en formato Excel. El documento conserva el detalle por tarea, responsables, fechas, duración, porcentaje de avance y diagrama de Gantt. Cualquier ajuste posterior deberá registrarse sin eliminar la línea base, para poder comparar la planeación con el avance real.
+Archivo complementario: Cronograma de SiennaWork (planeación histórica de Unidad 1) en formato Excel. El documento conserva el detalle por tarea, responsables, fechas, duración, porcentaje de avance y diagrama de Gantt. Cualquier ajuste posterior deberá registrarse sin eliminar la línea base, para poder comparar la planeación con el avance real.
 [Cronograma TIENDA DE ROPA SIENNA.xlsx](https://github.com/user-attachments/files/33900937/Cronograma.TIENDA.DE.ROPA.SIENNA.xlsx)
 
 
@@ -711,21 +708,21 @@ Dar continuidad a la formulación de SiennaWork mediante un prototipo navegable,
 
 ### 5.2 Criterios específicos de la rúbrica
 
-La rúbrica de Unidad 2 contempla **nueve** apartados evaluables:
+La Unidad 2 evalúa **nueve criterios**. Cada uno se aborda con contenido sustantivo en este README y evidencia complementaria en las carpetas `docs/` y el informe final. **Evidencia presente** no equivale a la aprobación automática del docente.
 
-| Criterio | Exigencia | Evidencia incluida en este README | Estado al 26/10/2026 |
-|---|---|---|---|
-| U2-R01 Maquetado fiel y semántico | Pantallas Angular fieles a wireframes, navegación usable, semántica y adaptación | §6.4, §10 y listas de comprobación | **En desarrollo y revisión:** la responsividad en Angular fue implementada por Mike; falta adjuntar pruebas/capturas y evaluar semántica y fidelidad en las vistas existentes. |
-| U2-R02 Prototipado/UX | Vistas, recorridos, acciones y coherencia por perfil | §6 y enlaces de Figma | **Parcial**: Personal/Admin revisado; cliente por validar |
-| U2-R03 README integrado U1+U2 | Información sustancial de ambas unidades | §1–§13, imágenes y anexos | **Redactado**; falta subir y comprobar render en GitHub |
-| U2-R04 Justificación Git/GitHub | Razón técnica y utilidad de las herramientas | §9.1 | **Documentado**, adopción por verificar |
-| U2-R05 Workflow de colaboración | Ramas, commits, PR, revisor, integración y conflictos | §9.2–§9.5 | **Documentado**, evidencias reales por aportar |
-| U2-R06 Configuración, acceso y seguridad | Repositorios, permisos, `.gitignore`, manejo seguro de configuración | §9.6 | **Parcial**: existencia reportada; ajustes por verificar |
-| U2-R07 Repositorio activo y colaboración | Commits, ramas, PR, autores y contribuciones verificables | §9.7 y §11 | **Pendiente de recopilar** |
-| U2-R08 Arquitectura + UML + DER | Diagramas legibles y coherentes con alcance y datos | §7 y §8 | **Avanzado**, arquitectura propuesta pendiente de aprobación final |
-| U2-R09 Diccionario de datos | Entidades, campos, tipos, PK/FK, nulos, validaciones | §8.2 con 21 tablas y anexo DOCX | **Documentado**, falta cotejo con migraciones reales |
+| Criterio | Desarrollo incluido | Evidencia localizable |
+|---|---|---|
+| **U2-R01 — Maquetado fiel y semántico** | Componentes por pantalla, rutas, formularios, estados y responsive. | §6.4 y §10; `src/app/pages/`, `src/app/app.routes.ts`, capturas de Cliente, Administración y móvil. |
+| **U2-R02 — Prototipado y UX** | Recorridos de Cliente, Personal y Administrador. | §6.1–§6.3; enlaces de Figma y capturas de las vistas. |
+| **U2-R03 — README integra U1+U2** | Problema, requisitos, riesgos, planificación y documentación técnica de las dos unidades. | Capítulos 1–13; informe final en `docs/anexos/`. |
+| **U2-R04 — Justificación Git/GitHub** | Separación de repositorios, historial, trazabilidad, recuperación y colaboración. | §9.1 y guía de Git/GitHub adjunta. |
+| **U2-R05 — Workflow, ramas y PR** | Desarrollo en ramas, convención de commits, PR, revisiones y merges. | §9.2–§9.5; PR #1 a #4 en §9.7. |
+| **U2-R06 — Configuración y seguridad** | Repositorios privados, permisos, `.gitignore` y exclusión de secretos. | §9.6; `.gitignore` de Angular revisado en la copia del proyecto. |
+| **U2-R07 — Actividad real del repositorio** | Autores, historial y cuatro PR fusionados; acceso docente. | §9.7 y evidencias de GitHub. |
+| **U2-R08 — Arquitectura + UML + DER** | Arquitectura de tres capas, casos de uso de los tres perfiles y general, DER actualizado. | §7–§8; `docs/diagramas/`. |
+| **U2-R09 — Diccionario de datos** | 21 entidades, campos, claves, tipos, relaciones y correcciones aprobadas. | §8.2 y diccionario adjunto en `docs/anexos/`. |
 
-**Importante:** “documentado” no significa “funcional”, “aprobado por el profesor” ni “entregado en la plataforma”. La fecha original de entrega de U2 fue el **23/10/2026**; la entrega y su comprobante no se han aportado a esta revisión.
+**Alcance temporal:** el entregable de Unidad 2 documenta la base técnica, la interfaz y su operación académica. No presenta Laravel/MySQL ni los pagos como componentes integrados cuando las evidencias disponibles no lo confirman. La entrega inicialmente prevista era el 23 de octubre de 2026; conservar el comprobante de envío con su fecha efectiva.
 
 ### 5.3 Criterios generales
 
@@ -742,11 +739,13 @@ La rúbrica de Unidad 2 contempla **nueve** apartados evaluables:
 
 ## 6. Prototipado, perfiles y maquetado Angular
 
-### 6.1 Fuentes de diseño
+### 6.1 Fuentes de diseño y versiones seleccionadas
 
-- [**Figma Personal y Administrador — fuente revisada**](https://www.figma.com/design/EOQtYpT5vCKTazwsHzTH8G/SIENNA-Personal-y-Admin?node-id=0-1): incluye **26 frames** en escritorio (**1728 × 1117**) con variantes, más **103 interacciones de navegación** configuradas (102 clics y 1 arrastre). Estas cifras no corresponden a 26 rutas únicas ni prueban implementación de lógica real.
-- [**Figma del cliente — copia de trabajo**](https://www.figma.com/design/GFbVn8tpvmo1YfpB0DiyC9/Sin-t%C3%ADtulo--Copia-?node-id=0-1): enlazado como insumo previo; su correspondencia con el diseño final y su navegabilidad completa **no están verificadas**.
-- Los wireframes de la Unidad 1 se encuentran en §3.4 y representan la base funcional, no una implementación final.
+- **Cliente — referencia final aprobada por el equipo:** [Figma del cliente](https://www.figma.com/design/GFbVn8tpvmo1YfpB0DiyC9/Sin-t%C3%ADtulo--Copia-?node-id=0-1). Se emplea para comparar estructura del catálogo, detalle, acceso, carrito y experiencia de pickup.
+- **Personal y Administrador:** [Figma de operaciones y administración](https://www.figma.com/design/EOQtYpT5vCKTazwsHzTH8G/SIENNA-Personal-y-Admin?node-id=0-1). La revisión previa del archivo identificó 26 frames/variantes de escritorio y 103 interacciones configuradas; estas cantidades describen el prototipo, **no el número de rutas Angular ni servicios reales**.
+- **Wireframes históricos:** §3.4 conserva las propuestas iniciales de Unidad 1. El maquetado actual y las reglas de pickup aprobadas prevalecen cuando una propuesta anterior muestra envíos a domicilio, promociones, reseñas u otras funciones fuera del MVP.
+
+Los enlaces permiten al docente consultar el prototipo; la evidencia de implementación concreta se encuentra en el repositorio [SIENNA_FRONT](https://github.com/SIENNA-WEB/SIENNA_FRONT) y en las capturas de este capítulo.
 
 ### 6.2 Reglas y recorridos por perfil
 
@@ -780,22 +779,50 @@ flowchart TD
 **Administrador:** panel de inicio, productos/edición, inventario, usuarios/roles (consulta y edición), pagos en consulta, acceso y perfil.  
 **Datos:** los nombres, folios, cantidades y montos que aparecen en Figma son **demostrativos**. El diseño no demuestra conexión con MySQL ni autenticación real.
 
-### 6.4 Correspondencia con el maquetado Angular (criterio U2-R01)
+### 6.4 Maquetado real en Angular y correspondencia con requisitos (U2-R01)
 
-| Pantalla prioritaria | Elementos que debe mostrar el maquetado | Estado de verificación |
+El frontend no se limita a archivos de Figma: la copia del proyecto compartida por el equipo incluye **componentes `.ts`, plantillas `.html`, estilos `.scss`, servicios y rutas declaradas**. El código fuente que respalda cada vista se encuentra en `src/app/pages/` y `src/app/app.routes.ts`.
+
+| Perfil / pantalla | Rutas Angular verificadas en código | Comportamiento/evidencia |
 |---|---|---|
-| Inicio / catálogo | Encabezado, marca, categorías, tarjetas y filtros | Pendiente de comparar con código |
-| Detalle de producto | Galería, talla, color, precio, stock, CTA | Pendiente de comparar con código |
-| Login / registro / perfil | Campos etiquetados, validaciones, mensajes y enlaces | Pendiente de comparar con código |
-| Carrito / checkout / confirmación | Cantidades, totales, pickup, folio y estados | Pendiente de comparar con código |
-| Personal de tienda | Lista y detalle de pedidos, cambio de estados | Pendiente de comparar con código |
-| Administrador | Productos, inventario, usuarios, roles y pagos solo consulta | Pendiente de comparar con código |
+| Cliente · catálogo | `/catalogo` | Tarjetas, categorías, filtros por talla/precio e información de productos demo. |
+| Cliente · detalle | `/producto/:id` | Imágenes, talla, color, cantidad, disponibilidad y acción de agregar; captura de variante agotada. |
+| Cliente · acceso y perfil | `/login`, `/registro`, `/perfil` | Formularios de demostración, información de perfil y preferencias. |
+| Cliente · compra pickup | `/carrito`, `/checkout`, `/pedidos` | Cantidades/totales, continuidad del checkout y seguimiento ficticio por estados. |
+| Personal | `/personal`, `/personal/:seccion`, `/personal/:seccion/:id` | Pedidos, preparación, actualización de estados e inventario de demostración. |
+| Administración | `/administracion`, `/administracion/:seccion`, `/administracion/:seccion/:id`, `/administracion/:seccion/:id/:accion` | Panel, productos, inventario, pedidos, usuarios, roles y pagos de consulta. |
 
-**Estándar de verificación antes de marcar “cumplido”:** usar estructura semántica (`header`, `main`, `nav`, `section`, formularios con `label`, botones reales), comprobar orden de tabulación y foco, indicadores de error/vacío/carga, navegación entre pantallas y ausencia de barras horizontales no intencionales. Revisar en anchos aproximados **390, 768 y 1440 px**; registrar evidencia real. Estos anchos son un **plan de prueba**, no mediciones ya efectuadas.
+**Servicios de demostración:** `src/app/services/operacion-demo.service.ts` utiliza señales reactivas (`signal()`) para mostrar y actualizar arreglos locales de pedidos, productos y usuarios. `cambiarEstado`, `ajustarStock`, `guardarProducto`, `guardarVariante` y `guardarUsuario` actualizan el estado de la aplicación en memoria. Esto hace posible un recorrido académico de interfaz, pero **no sustituye validaciones del backend, permisos en servidor ni persistencia MySQL**.
 
-**Responsividad implementada en Angular:** Mike desarrolló la adaptación responsive del frontend, de acuerdo con la confirmación del equipo. El Figma de Personal/Admin permanece diseñado principalmente en escritorio; **eso no significa que Angular carezca de responsividad**. Las vistas móviles pueden documentarse con capturas del Angular real y, cuando se necesite, complementar el prototipo Figma. Queda pendiente únicamente recopilar evidencia visual/técnica (por ejemplo, 390, 768 y 1440 px) y revisar que la navegación y las funciones principales se mantengan accesibles.
+**Responsividad:** el proyecto contiene reglas `@media` en el catálogo, detalle, carrito, checkout, Personal y Administración. Las imágenes de una ficha de producto y de pedidos operativos en ancho móvil son evidencia visual de una distribución adaptable. Una tabla extensa en la vista móvil de pedidos requiere comprobar que su desplazamiento horizontal sea usable; no se oculta ese detalle.
 
----
+#### Evidencia visual de las pantallas desarrolladas
+
+Las siguientes imágenes fueron facilitadas por el equipo y corresponden a vistas de su prototipo de interfaz. Son evidencias de maquetación y visualización, **no pruebas de pagos reales**.
+
+**Figura 1. Catálogo y filtros — cliente.** Corresponde al listado de productos con selección de categorías, talla y precio.
+
+![Catálogo Angular de SiennaWork](docs/evidencias/cliente-catalogo.png)
+
+**Figura 2. Detalle de producto.** Se identifican galería, variante y controles de compra.
+
+![Detalle de producto Angular](docs/evidencias/cliente-detalle.png)
+
+**Figura 3. Carrito de compra.** Se muestra la composición de artículos, cantidades y total para pickup.
+
+![Carrito Angular](docs/evidencias/cliente-carrito.png)
+
+**Figura 4. Administración — productos.** Interfaz desarrollada para consulta y gestión demostrativa de catálogo.
+
+![Productos del panel administrativo](docs/evidencias/admin-productos.png)
+
+**Figura 5. Responsive — pedidos operativos.** Captura en ancho móvil del módulo de pedidos, con tarjetas por estado.
+
+![Pedidos móviles del personal y la administración](docs/evidencias/operacion-pedidos-movil.png)
+
+**Otras capturas incluidas:** [registro](docs/evidencias/cliente-registro.png), [perfil](docs/evidencias/cliente-perfil.png), [seguimiento pickup](docs/evidencias/cliente-pickup.png), [detalle móvil](docs/evidencias/cliente-detalle-movil.png), [estado agotado](docs/evidencias/cliente-agotado.png) y [panel administrativo de inicio](docs/evidencias/admin-inicio.png).
+
+**Criterios de revisión adicionales:** semántica HTML, `label` accesibles, navegación por teclado, estados vacío/error/carga y pruebas en tamaños de pantalla representativos. Las capturas y el código prueban la existencia del maquetado; no significan que haya pasado una batería exhaustiva de accesibilidad o pruebas E2E.
 
 ## 7. Arquitectura de la solución y casos de uso UML
 
@@ -1115,7 +1142,7 @@ Formato: `PK` clave primaria, `FK` clave foránea, `UNIQUE` valor único, `CHECK
 
 Se eligieron **Git** como sistema distribuido de control de versiones y **GitHub** como plataforma de trabajo porque el proyecto tiene dos bases de código (Angular y Laravel) que evolucionan en paralelo. Git conserva diferencias por commit y facilita recuperar cambios; GitHub registra ramas, discusiones, revisiones de PR, autores y enlaces de evidencias. Esta trazabilidad reduce el riesgo de sobrescribir trabajo y permite mostrar ante la rúbrica **quién contribuyó y cómo se validó**.
 
-Se mantienen dos repositorios: [SIENNA_FRONT](https://github.com/natsuwa27/SIENNA_FRONT) y [SIENNA_BACK](https://github.com/natsuwa27/SIENNA_BACK). Cada uno posee su propio `main`, historial, incidencias y solicitudes de integración. La documentación académica principal de las Unidades 1 y 2 está en **este** README; el backend explica su instalación, arquitectura y estado, con referencia cruzada aquí.
+Se mantienen dos repositorios: [SIENNA_FRONT](https://github.com/SIENNA-WEB/SIENNA_FRONT) y [SIENNA_BACK](https://github.com/SIENNA-WEB/SIENNA_BACK). Cada uno posee su propio `main`, historial, incidencias y solicitudes de integración. La documentación académica principal de las Unidades 1 y 2 está en **este** README; el backend explica su instalación, arquitectura y estado, con referencia cruzada aquí.
 
 ### 9.2 Flujo de trabajo (GitHub Flow adaptado)
 
@@ -1181,93 +1208,110 @@ Persona distinta de quien creó los cambios.
 
 Un conflicto ocurre cuando Git no puede combinar automáticamente modificaciones compatibles en un mismo archivo. Comparar ambas versiones, conservar requisitos de cada módulo, ejecutar nuevamente verificaciones y registrar la decisión en el PR. No usar `git push --force` sobre `main` ni eliminar trabajo de otra persona para resolver el conflicto. Los cambios que afectan ambos repositorios deben enlazar sus PR y documentar el orden de integración. Para una modificación de esquema, actualizar DER, diccionario, migraciones y contrato API conjuntamente.
 
-### 9.6 Configuración, permisos y seguridad
+### 9.6 Configuración, acceso a GitHub y protección de secretos
 
-- La creación de ambos repositorios fue reportada previamente; **verificar que las invitaciones hayan sido aceptadas y que los permisos de colaboradores correspondan al equipo real**.
-- Comprobar en GitHub si `main` está protegida y requiere PR/revisión. Es **pendiente de validación**, no una configuración que demos por hecha.
-- `.gitignore` debe excluir `node_modules/`, `dist/`, `.angular/`, `.env`, `.env.*` privados (sin excluir `.env.example`), `vendor/`, secretos, logs y archivos temporales, según el repositorio.
-- Nunca versionar tokens, claves de pasarela, contraseñas reales, `.env` o bases de datos con datos personales. Utilizar `.env.example` con valores ficticios y variables documentadas.
-- Antes de publicar: `git status`, `git diff --check`, revisión de archivos preparados con `git diff --cached --name-only` y búsqueda de secretos. Si un secreto fue subido, **revocar/rotar el secreto** y revisar el historial.
-- La autenticación de usuarios en Laravel, la autorización backend y el manejo HTTPS son **objetivos del sistema**, no funciones acreditadas por la existencia del README.
+- **Organización:** `SIENNA-WEB`; repositorios privados: [SIENNA_FRONT](https://github.com/SIENNA-WEB/SIENNA_FRONT) y [SIENNA_BACK](https://github.com/SIENNA-WEB/SIENNA_BACK). **El profesor fue agregado a la organización y, según confirmó el equipo, tiene acceso a ambos repositorios.** La captura de membresía se incluye como evidencia complementaria.
+- **Configuración del frontend comprobada en el ZIP:** el archivo `.gitignore` excluye `node_modules/`, resultados de `dist/`, caché de Angular y archivos `.env` de configuración local; mantiene la excepción `!.env.example`.
+- **Configuración del backend:** revisar el `.gitignore` real del repositorio Laravel antes de declarar que sus exclusiones están comprobadas. Nunca publicar `.env`, tokens de pago, claves privadas, contraseñas o datos personales reales.
+- **Rama `main`:** los PR #1–#4 muestran integraciones a la rama principal. La existencia de aprobaciones fue confirmada por el equipo y debe poder consultarse en la pestaña **Reviews** de cada PR; **no se afirma que GitHub tenga una regla técnica de branch protection activada** sin revisar los ajustes del repositorio.
+- **Buenas prácticas:** `git diff --check`, `git status`, revisión de cambios preparados y confirmación de que no se filtraron secretos. Si se expone un secreto, revocarlo y rotarlo; borrar el archivo de una versión nueva no invalida el historial previo.
 
-### 9.7 Evidencias reales de colaboración — por adjuntar
+### 9.7 Evidencias auténticas de commits, Pull Requests y colaboración (U2-R07)
 
-| Evidencia solicitada | Referencia que debe completar el equipo | Estado |
-|---|---|---|
-| Acceso efectivo de colaboradores a ambos repositorios | Captura de miembros/permisos aceptados (sin datos privados innecesarios) | No verificada |
-| Rama creada para actividad U2 | URL de rama y nombre exacto | No adjunta |
-| Commits por persona | Enlaces a commits reales y fechas | No adjuntos |
-| Pull Request con revisión | URL del PR, revisor y resultado | No adjunto |
-| Comprobación de compilación y navegación | Capturas + comandos exitosos | No adjunta |
-| Versiones finales de diagramas y README | Enlaces a archivos efectivamente publicados en repositorio | Depende del próximo commit |
+En el repositorio [SIENNA_FRONT](https://github.com/SIENNA-WEB/SIENNA_FRONT) constan **cuatro Pull Requests integrados a `main`**. La autoría del código se atribuye según los registros visibles en GitHub y el equipo confirma que los PR cuentan con aprobaciones; las conversaciones de revisión y sus responsables pueden consultarse al abrir cada enlace.
 
-**Evidencias de equipo:** registrar las contribuciones reales de Natalia y Mike (ramas, commits, revisiones, capturas o entregables). Los resultados de Figma, UML y DER se presentan como recursos integrados y revisados sin adjudicar autoría no acreditada.
+| PR | Rama y aportación | Autor mostrado en el historial | Estado |
+|---|---|---|---|
+| [**#1 — Base Angular**](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/1) | `feat/u2-10-base-angular` · estructura inicial y catálogo base | `natsuwa27` / Natalia | Fusionado a `main` |
+| [**#2 — Catálogo y detalle**](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/2) | `feat/u2-11-catalogo-detalle` · catálogo, filtros y variantes | `natsuwa27` / Natalia | Fusionado a `main` |
+| [**#3 — Carrito y checkout**](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/3) | `feat/u2-14-carrito-checkout` · carrito, checkout y pedidos | `natsuwa27` / Natalia | Fusionado a `main` |
+| [**#4 — Personal y Administrador**](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/4) | `feat/u2-15-personal-administrador` · módulos operativos y administrativos | `JuanMiguelHinojosGutierrez` / Mike | Fusionado a `main` |
 
----
+**Commits adicionales visibles:** integración de la documentación de Unidad 1 por Mike; pantallas de acceso, registro y perfil; actualizaciones de README y documentación por Natalia. Consultar el [historial de commits del frontend](https://github.com/SIENNA-WEB/SIENNA_FRONT/commits/main/). La captura también evidencia [los commits de inicialización y README del backend](https://github.com/SIENNA-WEB/SIENNA_BACK/commits/main/); **no se presenta eso como implementación de una API completa**.
+
+**Acceso académico:** el docente está incorporado a la organización `SIENNA-WEB` según evidencia proporcionada por el equipo; su acceso a ambos repositorios fue confirmado por los integrantes. Se incluye [captura de membresía](docs/evidencias/github-acceso-docente.png). Para comprobar las revisiones, abrir las pestañas **Conversation** y **Files changed / Reviews** de cada PR.
+
+**Evidencia complementaria:** [captura del historial y PR del frontend](docs/evidencias/github-pr-frontend.png), [captura del historial del backend](docs/evidencias/github-backend.png) y [archivo de actividades de Natalia y Mike](docs/anexos/Actividades_Natalia_Mike.xlsx).
+
+El historial muestra trabajo versionado, ramas e integración real. Se evita interpretar el botón *Verified* (firma de commit) como una aprobación de código: **la revisión se constata en la información propia de los PR**, no en esa etiqueta.
 
 ## 10. Instalación, calidad, pruebas y límites del prototipo
 
 ### 10.1 Puesta en marcha
 
-- Frontend: ejecutar `npm ci` y `npm start` desde `SIENNA_FRONT`, abrir `http://localhost:4200`.
-- Backend: consultar [README de SIENNA_BACK](https://github.com/natsuwa27/SIENNA_BACK) para ejecutar `composer install`, copiar `.env.example`, generar APP_KEY y utilizar `php artisan serve`.
-- Integración HTTP, modelos/migraciones, seguridad y pasarela se documentan como **pendientes**. No ejecutar `php artisan migrate` sobre una BD de producción sin revisar migraciones y respaldo.
+**Frontend:** `npm ci`, `npm start`, abrir `http://localhost:4200`. Archivos relevantes: `package.json`, `src/app/app.routes.ts`, `src/app/pages/` y servicios en `src/app/services/`.
 
-### 10.2 Pruebas necesarias antes de marcar la Unidad 2 como verificada
+**Backend:** consultar [README técnico de SIENNA_BACK](https://github.com/SIENNA-WEB/SIENNA_BACK) para instalar Composer, crear `.env` a partir de `.env.example` y ejecutar `php artisan serve` (en un entorno local). No crear ni ejecutar migraciones en producción sin respaldo y revisión previa.
 
-| Prueba | Cómo reproducirla | Evidencia esperada | Estado |
-|---|---|---|---|
-| Compilación Angular | `npm ci && npm run build` | Salida sin errores | Reporte previo de arranque; compilación actual no verificada |
-| Arranque del frontend | `npm start` | Captura de localhost:4200 | Reportada ejecución inicial |
-| Rutas del MVP | Navegar todas las vistas existentes | Capturas de pantalla + URL + resultado | Pendiente |
-| Fidelidad a Figma | Comparar pantalla del prototipo con navegador | Vista y dimensiones documentadas | Pendiente |
-| Responsive Angular | Probar 390/768/1440 px; teclado y scroll | Capturas del trabajo realizado por Mike, hallazgos y correcciones | **Implementado según el equipo; evidencia de pruebas pendiente de adjuntar** |
-| Roles y permisos | Probar actor no autorizado en una ruta restringida | 403 / rechazo real, no solo ocultar menú | Pendiente de backend |
-| Inventario y checkout | Probar SKU agotado y pagos aprobados/rechazados con ambiente de prueba | Respuesta y estado consistentes | Pendiente de backend/pasarela |
-| Base de datos | Revisar migraciones, FK y restricciones contra DER v2.1 | Migración reproducible y validación SQL | Pendiente |
+### 10.2 Matriz de comprobaciones y evidencias
 
-### 10.3 Limitaciones declaradas
+| Verificación | Evidencia existente | Resultado / límite |
+|---|---|---|
+| Componentes y rutas Angular | `app.routes.ts` y módulos en `src/app/pages/` revisados en el ZIP | **Declarados en código** para los tres perfiles. |
+| Maquetado del cliente | Capturas de catálogo, producto, carrito, registro, perfil y pedidos | **Pantallas visibles** con datos de demostración. |
+| Maquetado operativo | Capturas de panel/gestión de productos y pedidos | **Pantallas visibles**; PR #4 integrado. |
+| Responsive | SCSS `@media`, captura móvil de producto y pedidos | **Evidencia de adaptación visual**; falta prueba sistemática de teclado, overflow y diversos navegadores. |
+| Carrito, pedido y ajustes | Servicios y capturas de interfaz | **Interacción demo local**, sin pagos ni persistencia en BD. |
+| `npm run build` y pruebas automatizadas | Comando documentado para su reproducción | No se adjunta aquí un registro de ejecución reciente ni cobertura E2E. |
+| Laravel/MySQL/API | Proyecto backend inicializado | Endpoints propios, migraciones MySQL e integración frontend pendientes de pruebas. |
+| GitHub | Commits, PR #1–#4, miembros de la organización | **Evidencia de trabajo colaborativo**; aprobaciones confirmadas por el equipo y consultables en cada PR. |
 
-El trabajo de U2 **no se presenta** como sistema de e-commerce desplegado y operativo. El catálogo, pagos y checkout pueden aparecer como pantallas o artefactos de diseño; su lógica y conexión requieren implementación y pruebas. La base MySQL y proveedor de pagos están pendientes de validación. La fecha original de entrega de Unidad 2 fue el **23 de octubre de 2026**; conservar el comprobante real de entrega o registrar la fecha efectiva cuando exista.
+### 10.3 Limitaciones responsables
+
+SiennaWork **ya cuenta con maquetado funcional de demostración en Angular**, pero no constituye todavía una tienda de producción con autenticación persistente, cobros o inventario transaccional. La implementación de la API Laravel, el modelo físico MySQL, los pagos reales y las pruebas exhaustivas corresponden a etapas posteriores del MVP. El sistema seguirá la modalidad **pickup**, sin envío a domicilio.
 
 ---
 
 ## 11. Evidencias, anexos y trazabilidad de la entrega
 
-| Evidencia | Archivo o enlace |
+| Material de apoyo | Ubicación / enlace |
 |---|---|
-| Informe consolidado de revisión U2 | [Informe de avance U2 v2.2](docs/anexos/Informe_avance_U2_SiennaWork_v2_2.docx) |
-| Diccionario completo editado | [Diccionario v2.1](docs/anexos/Diccionario_de_datos_SiennaWork_v2_1.docx), §8.2 |
-| DER actualizado visual | [PNG](docs/diagramas/DER_SiennaWork_actualizado.png) y [Mermaid editable](docs/diagramas/DER_SiennaWork_editable.mmd) |
-| Arquitectura de tres capas (propuesta) | Diagrama §7.1, [fuente editable](docs/diagramas/ARQUITECTURA_SiennaWork.mmd) |
-| Casos de uso | [General](docs/diagramas/CU_general.png), [Cliente](docs/diagramas/CU_cliente.png), [Personal](docs/diagramas/CU_personal.png), [Admin](docs/diagramas/CU_administrador.png) |
-| Prototipo Personal/Admin | [Figma revisado](https://www.figma.com/design/EOQtYpT5vCKTazwsHzTH8G/SIENNA-Personal-y-Admin?node-id=0-1) |
-| Prototipo cliente | [Copia de trabajo pendiente de validación](https://www.figma.com/design/GFbVn8tpvmo1YfpB0DiyC9/Sin-t%C3%ADtulo--Copia-?node-id=0-1) |
-| README U1 y material histórico | §1–§4; anexos y figuras citados en la Unidad 1 |
-| Git/GitHub, workflow y riesgos | §9; guía de trabajo resumida de forma sustantiva en este README |
-| Evidencias de código y colaboración | URL de PR, commits, revisores y capturas **pendientes de adjuntar** (§9.7, §10) |
-| Comprobante de entrega a docente | **Pendiente de adjuntar** |
+| **Informe académico final de Unidad 2** | [PDF formal](docs/anexos/Informe_Final_Unidad2.pdf) y [Word editable](docs/anexos/Informe_Final_Unidad2.docx) (portada, índice paginado, 15 criterios y anexos). |
+| **Actividades desarrolladas** | [Hoja de actividades Natalia y Mike](docs/anexos/Actividades_Natalia_Mike.xlsx). |
+| **Guía de trabajo Git/GitHub** | [Word — responsabilidades actuales y PR reales](docs/anexos/Guia_Git_GitHub_Actualizada.docx); contenido sustantivo en §9. |
+| **Figma Cliente definitivo** | [Abrir diseño](https://www.figma.com/design/GFbVn8tpvmo1YfpB0DiyC9/Sin-t%C3%ADtulo--Copia-?node-id=0-1). |
+| **Figma Personal/Administrador** | [Abrir diseño](https://www.figma.com/design/EOQtYpT5vCKTazwsHzTH8G/SIENNA-Personal-y-Admin?node-id=0-1). |
+| **Frontend Angular** | [Repositorio y código fuente](https://github.com/SIENNA-WEB/SIENNA_FRONT); §6.4 y capturas en `docs/evidencias/`. |
+| **Backend Laravel** | [Repositorio separado](https://github.com/SIENNA-WEB/SIENNA_BACK); README técnico con estado real. |
+| **Arquitectura de capas** | [Fuente Mermaid](docs/diagramas/ARQUITECTURA_SiennaWork.mmd); §7. |
+| **Casos de uso UML** | [General](docs/diagramas/CU_general.png), [Cliente](docs/diagramas/CU_cliente.png), [Personal](docs/diagramas/CU_personal.png) y [Administrador](docs/diagramas/CU_administrador.png). |
+| **DER actualizado** | [Diagrama visual](docs/diagramas/DER_SiennaWork_actualizado.png) y [versión Mermaid de referencia](docs/diagramas/DER_SiennaWork_editable.mmd). |
+| **Diccionario de datos de 21 entidades** | [Word actualizado](docs/anexos/Diccionario_de_datos_SiennaWork_v2_1.docx) y §8.2. |
+| **PR / revisiones** | [#1](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/1), [#2](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/2), [#3](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/3), [#4](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/4). |
+| **Acceso del docente** | [Captura](docs/evidencias/github-acceso-docente.png), pertenencia a `SIENNA-WEB` y confirmación del equipo. |
 
-### 11.1 Control de versiones documentales
+Todos los enlaces relativos suponen que las carpetas `docs/` incluidas en este paquete se suben **junto con `README.md`**. Si se cambia la estructura de los repositorios, actualizar las rutas antes del commit. Por tratarse de repositorios privados, el docente debe consultar los enlaces con su cuenta autorizada.
 
-| Versión | Origen | Cambio relevante |
-|---|---|---|
-| Unidad 1 (septiembre 2026) | Documento integrado académico y README previo | Alcance, requisitos, 82 tareas, cronograma, arquitectura y wireframes originales. |
-| U2 v2.1 (octubre 2026) | Aclaraciones de modelo | `Id_pedido` como folio, `FechaPedido` y `Producto.Activo`; diccionario de 21 tablas. |
-| U2 v2.2 (octubre 2026) | Revisión de cuatro casos UML | Observaciones a inclusión/extensión y permisos del personal. |
-| README integrado (26/10/2026) | Preparación para repositorio | Se integran la U1 histórica y U2, reglas Git/PR, pruebas y matriz de rúbrica. **Publicación en GitHub aún no comprobada.** |
+### 11.1 Evolución documental
+
+| Etapa | Evidencia / decisión |
+|---|---|
+| Unidad 1 | Análisis, objetivos, RF/RNF, arquitectura inicial, tareas y wireframes conservados en capítulos 1–4. |
+| Unidad 2 — modelo v2.1 | `Id_pedido` se utiliza como folio; se añaden `Pedido.FechaPedido` y `Producto.Activo` en diccionario y DER. |
+| Unidad 2 — casos UML | Diagramas para Cliente, Personal, Administrador y visión general, con revisión técnica de sus relaciones. |
+| Unidad 2 — frontend | Rutas, componentes, servicios demo, responsive y capturas de tres perfiles, respaldados con commits y PR. |
+| Entrega documental del 26/10/2026 | Informe, README principal y README backend actualizados, con referencias cruzadas. |
 
 ---
 
-## 12. Pendientes priorizados y plan de cierre
+## 12. Continuidad del proyecto y verificaciones futuras
 
-1. **Documentación**: revisar el `README.md` publicado en GitHub, confirmar imágenes/rutas, ortografía y enlaces privados; enlazar desde SIENNA_BACK.
-2. **Arquitectura/BD**: aprobar diagrama de arquitectura propuesto, validar la notación UML, actualizar migraciones reales a DER v2.1 y comprobar restricciones.
+La **documentación de Unidad 2 incluye** maquetado, prototipos, modelo de datos y evidencias de colaboración. Para el desarrollo posterior del MVP, el equipo deberá:
+
+1. Implementar contratos HTTP, autorización y persistencia efectiva con Laravel y MySQL a partir del diseño aprobado; crear migraciones y pruebas correspondientes.
+2. Seleccionar y verificar la integración de una pasarela de pago, sin guardar datos de tarjeta; garantizar que un pedido pagado avance correctamente al flujo pickup.
+3. Completar pruebas E2E, accesibilidad, navegación por teclado y revisión de tablas en anchos móviles reducidos, especialmente en la vista de pedidos.
+4. Mantener consistentes código, DER, diccionario y README cuando se modifiquen reglas de negocio; continuar con PR revisados por otro integrante.
+5. Conservar el comprobante de entrega académica con la fecha real y cualquier observación del profesor.
+
+Estos son **pasos posteriores de desarrollo o comprobación**, no indicios de que falte la documentación base de U2.
+
+---
 
 ## 13. Conclusión de Unidad 2
 
-La segunda unidad de **SiennaWork** representa un avance concreto desde la planeación hacia la construcción de su plataforma de comercio electrónico. El proyecto consolida los requisitos y la propuesta de valor establecidos en la Unidad 1 y los convierte en elementos tangibles: una base de trabajo con **Angular y Laravel**, prototipos navegables para la operación de tienda y la administración, diagramas de casos de uso, un modelo entidad-relación de 21 entidades y un diccionario de datos detallado para orientar el desarrollo posterior.
+La Unidad 2 permitió llevar la propuesta SiennaWork desde el planteamiento y los wireframes de la primera unidad hasta una **implementación demostrativa en Angular** que ofrece navegación por pantallas de Cliente, Personal de tienda y Administrador. El catálogo, las variantes, el carrito, los formularios, el seguimiento pickup y los paneles operativos muestran de forma tangible cómo se organizará la experiencia de compra y administración. Las capturas incorporadas y la adaptación responsive permiten presentar los resultados tanto en escritorio como en pantallas de menor tamaño.
 
-El trabajo coordinado de **Natalia Anile Díaz Alvarado y Juan Miguel Hinojos Gutiérrez (Mike)** permitió organizar los repositorios, establecer una metodología de colaboración con Git/GitHub, integrar la documentación académica y técnica y continuar la construcción del frontend. Destaca la **implementación de la responsividad en Angular realizada por Mike**, que aporta una base de adaptación a distintos tamaños de pantalla y fortalece la experiencia prevista para el cliente. La integración de prototipos, casos de uso y datos ayuda además a mantener consistencia entre lo que el sistema debe ofrecer y la forma en que será desarrollado.
+El trabajo coordinado de **Natalia Anile Díaz Alvarado y Juan Miguel Hinojos Gutiérrez** quedó registrado mediante ramas, commits y cuatro Pull Requests integrados en GitHub. Paralelamente, los prototipos Figma, los cuatro diagramas de casos de uso, el DER y el diccionario de 21 entidades establecen una referencia coherente para el desarrollo posterior. La separación entre los repositorios Angular y Laravel facilita mantener responsabilidades técnicas diferenciadas.
 
-En conjunto, estos resultados constituyen una base sólida para las siguientes etapas de implementación e integración del MVP: catálogo, gestión de inventario, compra en línea y preparación de pedidos para recolección en sucursal. La Unidad 2 deja organizado el trabajo técnico y documental, con criterios y evidencias identificados para dar continuidad al proyecto de forma ordenada y verificable.
+Estos resultados satisfacen el **propósito documental y demostrativo** de la entrega de Unidad 2: presentar la interfaz, su estructura de navegación, el proceso de colaboración y el diseño técnico que apoyará el MVP. El estado del prototipo se explica con precisión: las interacciones actuales utilizan datos de demostración, mientras que los pagos reales, la API y la base de datos persistente serán objeto de etapas siguientes. Esta delimitación permite defender el avance ante el docente sin confundir una interfaz ya maquetada con una plataforma de comercio electrónico puesta en producción.
