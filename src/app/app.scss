@@ -309,3 +309,20 @@
     padding-inline: 12px;
   }
 }
+
+/* Las secciones internas utilizan su propia navegación. */
+:host:has(app-personal) .contenido,
+:host:has(app-administracion) .contenido {
+  max-width: none;
+  width: calc(100% - 96px);
+  margin: 0 auto;
+  padding: 0
+}
+
+@media(max-width:700px) {
+
+  :host:has(app-personal) .contenido,
+  :host:has(app-administracion) .contenido {
+    width: calc(100% - 28px)
+  }
+}
