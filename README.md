@@ -1269,7 +1269,7 @@ SiennaWork **ya cuenta con maquetado funcional de demostración en Angular**, pe
 | **Informe académico final de Unidad 2** | [Consultar informe en PDF](docs/anexos/SiennaWork_Informe_Final_U2.pdf) (portada, índice paginado, 15 criterios y anexos). |
 | **Actividades desarrolladas** | [Hoja de actividades Natalia y Mike](docs/anexos/Actividades_Natalia_Mike.xlsx). |
 | **Guía de trabajo Git/GitHub** | [Word — responsabilidades actuales y PR reales](docs/anexos/Guia_Git_GitHub_Actualizada.docx); contenido sustantivo en §9. |
-| **Figma Cliente definitivo** | [Abrir diseño](https://www.figma.com/design/GFbVn8tpvmo1YfpB0DiyC9/Sin-t%C3%ADtulo--Copia-?node-id=0-1). |
+| **Figma Cliente** | [Abrir diseño](https://www.figma.com/design/GFbVn8tpvmo1YfpB0DiyC9/Sin-t%C3%ADtulo--Copia-?node-id=0-1). |
 | **Figma Personal/Administrador** | [Abrir diseño](https://www.figma.com/design/EOQtYpT5vCKTazwsHzTH8G/SIENNA-Personal-y-Admin?node-id=0-1). |
 | **Frontend Angular** | [Repositorio y código fuente](https://github.com/SIENNA-WEB/SIENNA_FRONT); §6.4 y capturas en `docs/evidencias/`. |
 | **Backend Laravel** | [Repositorio separado](https://github.com/SIENNA-WEB/SIENNA_BACK); README técnico con estado real. |
