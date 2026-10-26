@@ -257,7 +257,7 @@ SiennaWork contempla una plataforma web de comercio electrónico que permita org
 | R-02 Técnico / equipo | Tecnologías nuevas de aprender entre los integrantes del equipo | Casi seguro (5) × Severo (5) = Extremo (25) | Realizar ejercicios pequeños de integración, trabajo en pareja y división de tareas; solicitar apoyo técnico antes de bloquear una dependencia crítica. | Natalia + Mike. Señal: tarea detenida por falta de conocimiento. | 
 | R-03 Externo | Problemas de conexión a internet | Moderado (3) × Menor (2) = Medio (6) | Mantener repositorio y documentos sincronizados; continuar con tareas locales que no dependan de conexión y replanificar integraciones si la falla se prolonga. | Todo el equipo. Señal: imposibilidad de sincronizar o acceder a servicios. | 
 | R-04 Equipo | Ausentismo del equipo | Probable (4) × Insignificante (1) = Medio (4) | Mantener avances y decisiones documentados, compartir el estado de cada tarea y reasignar únicamente actividades que bloqueen dependencias prioritarias. | Natalia. Señal: ausencia que afecta una actividad comprometida. | 
-| R-05 Tiempo | Tareas no concluídas en el tiempo especificado | Probable (4) × Significativo (3) = Alta (12) | Revisar dependencias y capacidad; dividir tareas extensas, priorizar funciones MUST y reprogramar actividades secundarias sin alterar el alcance esencial. | Natalia + Mike. Señal: desviación de una fecha comprometida. | 
+| R-05 Tiempo | Tareas no concluidas en el tiempo especificado | Probable (4) × Significativo (3) = Alta (12) | Revisar dependencias y capacidad; dividir tareas extensas, priorizar funciones MUST y reprogramar actividades secundarias sin alterar el alcance esencial. | Natalia + Mike. Señal: desviación de una fecha comprometida. | 
 | R-06 Equipo | Falta de comunicación | Moderado (3) × Significativo (3) = Medio (9) | Actualizar el tablero, registrar bloqueos y siguiente paso, y asignar un responsable claro para cada actividad antes de iniciar el trabajo. | Natalia. Señal: estados o instrucciones contradictorias. | 
 | R-07 Técnico | Falla del equipo | Poco probable (2) × Insignificante (1) = Muy bajo (2) | Conservar el código en el repositorio y los documentos en almacenamiento compartido; restaurar el entorno en otro equipo disponible si fuera necesario. | Cada integrante. Señal: pérdida de acceso al entorno local. | 
 | R-08 Externo / técnico | Falla en la API de pagos | Raro (1) × Insignificante (1) = Muy bajo (1) | Probar la integración en ambiente de pruebas y evitar confirmar un pedido como pagado cuando el servicio no devuelva un resultado verificable. | Mike + Natalia. Señal: error, timeout o resultado inconcluso de la pasarela. | 
@@ -392,7 +392,7 @@ Archivo complementario: Cronograma de SiennaWork (planeación histórica de Unid
 | Usuarios y acceso | 27/10/2026 | Mike + Natalia | Registro, sesión, perfil, roles y permisos comprobables. |
 | Catálogo e inventario | 07/11/2026 | Mike + Natalia | Catálogo navegable con variantes e inventario consultable. |
 | Personalización | 17/11/2026 | Natalia + Mike | Preferencias e interacciones alimentan las funciones personalizadas del MVP. |
-| Compra y pago | 05/12/2026 | Mike + Natalia + Mike | Carrito, checkout, pago, pedido e inventario mantienen un flujo coherente. |
+| Compra y pago | 05/12/2026 | Natalia y Mike | Carrito, checkout, pago, pedido e inventario mantienen un flujo coherente. |
 | Pedidos y pickup | 11/12/2026 | Mike + Natalia | Pedido puede avanzar por recibido, en preparación, listo para recoger y entregado. |
 | Calidad y regresión | 12/12/2026 | Todo el equipo | Flujos críticos revisados y sin incidencias bloqueantes conocidas. |
 | Cierre y demostración | 15/12/2026 | Todo el equipo | MVP demostrable, documentación disponible y validación final registrada. |
@@ -836,8 +836,8 @@ flowchart LR
     BROWSER[Cliente / Personal / Administrador]
   end
   subgraph FRONT[SIENNA_FRONT - Angular]
-    UI[Interfaz Angular responsiva - implementada por Mike]
-    ROUTER[Rutas y navegación por validar]
+    UI[Maquetado Angular - Natalia y Mike]
+    ROUTER[Rutas y navegación - implementadas]
     HTTP[Cliente HTTP / API]
   end
   subgraph BACK[SIENNA_BACK - Laravel]
@@ -918,7 +918,7 @@ Formato: `PK` clave primaria, `FK` clave foránea, `UNIQUE` valor único, `CHECK
 
 | Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
 |---|---|---|:---:|---|
-| `id_rol` | `INT` | PK | No | Identificador único auto-incremental del rol. |
+| `Id_rol` | `INT` | PK | No | Identificador único auto-incremental del rol. |
 | `Nombre_rol` | `VARCHAR(50)` | - | No | Nombre único del rol (Cliente, Personal de la tienda, Administrador). |
 | `Descripción` | `VARCHAR(255)` | - | No | Detalle o descripción de las funciones del rol. |
 | `Permisos` | `TEXT` | - | No | Lista o configuración en texto de los accesos permitidos. |
@@ -1002,7 +1002,7 @@ Formato: `PK` clave primaria, `FK` clave foránea, `UNIQUE` valor único, `CHECK
 | Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
 |---|---|---|:---:|---|
 | `Id_variante` | `INT` | PK | No | Identificador único de la variante. |
-| `Talla` | `CHAR(3)` | - | No | Talla de ropa correpondiente a la variante. (CH, M, G, XL, XLL) |
+| `Talla` | `CHAR(3)` | - | No | Talla de ropa correspondiente a la variante. (CH, M, G, XL, XLL) |
 | `Color` | `VARCHAR(30)` | - | No | Color específico de la variante. |
 | `Sexo` | `VARCHAR(20)` | - | Sí | Género asignado al artículo (Unisex, Mujer, Hombre). |
 | `Precio` | `DECIMAL(10,2)` | CHECK (Precio>=0) | No | Precio de venta actual para esta variante. |
@@ -1043,7 +1043,7 @@ Formato: `PK` clave primaria, `FK` clave foránea, `UNIQUE` valor único, `CHECK
 | Campo | Tipo de dato | Clave o restricción | Nulo | Descripción |
 |---|---|---|:---:|---|
 | `Id_carrito` | `INT` | PK | No | Identificador único del carrito. |
-| `usuario_id` | `INT` | FK, UNIQUE | No | Referencia al usuario dueño del carrito. (Usuario. |
+| `usuario_id` | `INT` | FK, UNIQUE | No | Referencia al usuario dueño del carrito (Usuario). |
 
 ### 8.2.15 LineaCarrito
 
@@ -1132,7 +1132,7 @@ Formato: `PK` clave primaria, `FK` clave foránea, `UNIQUE` valor único, `CHECK
 - Las imágenes pueden referenciar el producto general y opcionalmente una variante; el servicio deberá verificar que la variante pertenezca a ese producto.
 - **Pendientes de conciliación:** la Unidad 1 menciona `EventoPago`, que **no está en el DER vigente de 21 entidades**; no incorporarlo por inferencia. Los campos de estado de categoría, índices adicionales y normalización de preferencias son propuestas de evolución, no decisiones aprobadas del nuevo DER.
 
-[Diccionario en Word, v2.1 (anexo)](docs/anexos/Diccionario_de_datos_SiennaWork_v2_1.docx).
+[Diccionario en Word, v2.1 (anexo)](docs/anexos/Diccionario_de_Datos.docx).
 
 ---
 
@@ -1147,12 +1147,12 @@ Se mantienen dos repositorios: [SIENNA_FRONT](https://github.com/SIENNA-WEB/SIEN
 ### 9.2 Flujo de trabajo (GitHub Flow adaptado)
 
 1. **Preparación**. Confirmar actividad aprobada, responsable, pruebas y criterio de terminado. Revisar que la rama local parte del `main` actualizado del mismo repositorio.
-2. **Rama de trabajo**. Crear rama aislada `feat/U2-XX-descripcion`, `fix/U2-XX-descripcion` o `docs/U2-XX-descripcion`. El plan admite `feature/` como variante en documentos históricos; usar una convención única acordada por el equipo para nuevos trabajos.
+2. **Rama de trabajo**. Crear rama aislada `feat/u2-XX-descripcion`, `fix/u2-XX-descripcion` o `docs/u2-XX-descripcion`. El plan admite `feature/` como variante en documentos históricos; usar una convención única acordada por el equipo para nuevos trabajos.
 3. **Cambios pequeños**. Realizar commits atómicos con mensaje claro, por ejemplo `feat(front): maquetar catalogo inicial [U2-11]` o `docs: integrar casos de uso de Unidad 2 [U2-16]`.
 4. **Verificación local**. Ejecutar instalación/compilación, revisar capturas de pantallas, coherencia con Figma y ausencia de credenciales. Registrar comandos y resultados reales.
 5. **Publicación**. Enviar rama a `origin`, abrir PR hacia `main` y solicitar revisión a integrante distinto del autor.
 6. **Revisión**. Verificar alcance, legibilidad, pruebas, permisos, documentación, riesgos y coherencia con el otro repositorio; corregir en la misma rama.
-7. **Integración**. Integrar únicamente después de atender observaciones críticas; `Squash and merge` es una opción acordada **cuando esté habilitada**, no evidencia de que se haya usado.
+7. **Integración**. Integrar después de atender observaciones críticas mediante **Merge pull request**, método registrado en el historial de los PR #1–#4. No se presenta `Squash and merge` como método aplicado durante esta unidad.
 8. **Seguimiento**. Comprobar el resultado en `main`, actualizar README/tablero y conservar enlace al PR. Para un bug posterior, usar una rama `fix/` en lugar de editar directamente la principal.
 
 ```mermaid
@@ -1171,16 +1171,16 @@ flowchart LR
 ```bash
 git checkout main
 git pull --ff-only origin main
-git switch -c docs/U2-16-readme
+git switch -c docs/u2-16-readme
 # Editar archivos; revisar contenido y estado
 git status
 git diff --check
 git add README.md docs/
 git commit -m "docs: integrar documentacion de Unidad 2 [U2-16]"
-git push -u origin docs/U2-16-readme
+git push -u origin docs/u2-16-readme
 ```
 
-El PR debe abrirse **en GitHub**, con base `main` y rama `docs/U2-16-readme`. Los comandos son una guía, **no un registro de ejecuciones reales**. Si `git pull --ff-only` no puede avanzar por divergencia, estudiar el historial y coordinar la solución en lugar de forzar.
+El PR debe abrirse **en GitHub**, con base `main` y rama `docs/u2-16-readme`. Los comandos son una guía, **no un registro de ejecuciones reales**. Si `git pull --ff-only` no puede avanzar por divergencia, estudiar el historial y coordinar la solución en lugar de forzar.
 
 ### 9.4 Plantilla mínima de PR
 
@@ -1266,7 +1266,7 @@ SiennaWork **ya cuenta con maquetado funcional de demostración en Angular**, pe
 
 | Material de apoyo | Ubicación / enlace |
 |---|---|
-| **Informe académico final de Unidad 2** | [PDF formal](docs/anexos/Informe_Final_Unidad2.pdf) y [Word editable](docs/anexos/Informe_Final_Unidad2.docx) (portada, índice paginado, 15 criterios y anexos). |
+| **Informe académico final de Unidad 2** | [Consultar informe en PDF](docs/anexos/SiennaWork_Informe_Final_U2.pdf) (portada, índice paginado, 15 criterios y anexos). |
 | **Actividades desarrolladas** | [Hoja de actividades Natalia y Mike](docs/anexos/Actividades_Natalia_Mike.xlsx). |
 | **Guía de trabajo Git/GitHub** | [Word — responsabilidades actuales y PR reales](docs/anexos/Guia_Git_GitHub_Actualizada.docx); contenido sustantivo en §9. |
 | **Figma Cliente definitivo** | [Abrir diseño](https://www.figma.com/design/GFbVn8tpvmo1YfpB0DiyC9/Sin-t%C3%ADtulo--Copia-?node-id=0-1). |
@@ -1276,11 +1276,11 @@ SiennaWork **ya cuenta con maquetado funcional de demostración en Angular**, pe
 | **Arquitectura de capas** | [Fuente Mermaid](docs/diagramas/ARQUITECTURA_SiennaWork.mmd); §7. |
 | **Casos de uso UML** | [General](docs/diagramas/CU_general.png), [Cliente](docs/diagramas/CU_cliente.png), [Personal](docs/diagramas/CU_personal.png) y [Administrador](docs/diagramas/CU_administrador.png). |
 | **DER actualizado** | [Diagrama visual](docs/diagramas/DER_SiennaWork_actualizado.png) y [versión Mermaid de referencia](docs/diagramas/DER_SiennaWork_editable.mmd). |
-| **Diccionario de datos de 21 entidades** | [Word actualizado](docs/anexos/Diccionario_de_datos_SiennaWork_v2_1.docx) y §8.2. |
+| **Diccionario de datos de 21 entidades** | [Consultar diccionario actualizado](docs/anexos/Diccionario_de_Datos.docx) y §8.2. |
 | **PR / revisiones** | [#1](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/1), [#2](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/2), [#3](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/3), [#4](https://github.com/SIENNA-WEB/SIENNA_FRONT/pull/4). |
 | **Acceso del docente** | [Captura](docs/evidencias/github-acceso-docente.png), pertenencia a `SIENNA-WEB` y confirmación del equipo. |
 
-Todos los enlaces relativos suponen que las carpetas `docs/` incluidas en este paquete se suben **junto con `README.md`**. Si se cambia la estructura de los repositorios, actualizar las rutas antes del commit. Por tratarse de repositorios privados, el docente debe consultar los enlaces con su cuenta autorizada.
+Para que funcionen los enlaces relativos, los archivos de `docs/anexos/`, `docs/diagramas/` y `docs/evidencias/` deben existir en la rama `main` exactamente con los nombres indicados. Los archivos publicados a la fecha en `docs/anexos/` incluyen el PDF del informe final, las actividades, la guía Git/GitHub y el diccionario; las imágenes y fuentes de diagramas/evidencias deben subirse también para evitar errores 404. Por tratarse de repositorios privados, el docente debe abrir los enlaces con su cuenta autorizada.
 
 ### 11.1 Evolución documental
 
