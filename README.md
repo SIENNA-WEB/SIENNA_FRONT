@@ -11,7 +11,7 @@
 
 | Componente | Tecnología prevista o indicada | Estado documentado |
 |---|---|---|
-| Interfaz | Angular 22, TypeScript, SCSS | Proyecto creado y ejecución local reportada. Maquetado, rutas y responsive pendientes de validación contra el código actual. |
+| Interfaz | Angular 22, TypeScript, SCSS | Proyecto Angular creado y ejecutado localmente; **diseño responsive implementado por Mike**, según confirmación del equipo. Las evidencias de prueba por resolución y el alcance exacto de cada pantalla se documentarán por separado. |
 | Servidor | Laravel 13, PHP 8.4, Composer | Proyecto y ejecución local reportados. API funcional y reglas de negocio no verificadas. |
 | Persistencia | MySQL | Integración y migraciones no verificadas; el esquema de 21 entidades es **diseño lógico**, no prueba de BD creada. |
 | Pago | Pasarela externa sin proveedor seleccionado | Diseño de flujo definido; **no hay operación real de pago verificada**. |
@@ -37,16 +37,18 @@ npm run build
 
 **Nota:** no se afirma que ya estén funcionales el catálogo, carrito, pagos o integración API; son funcionalidades previstas que requieren código y pruebas. No subir archivos de configuración con secretos.
 
-## Equipo y responsabilidades
+## Equipo responsable y aportaciones realizadas
 
-| Integrante | Función académica original | Situación al cierre documental |
+**Equipo de trabajo de Unidad 2: Natalia Anile Díaz Alvarado y Juan Miguel Hinojos Gutiérrez (Mike).** Esta sección identifica exclusivamente a los dos responsables de la integración y continuidad actual de SiennaWork.
+
+| Integrante | Rol en el proyecto | Trabajo realizado y entregables en esta etapa |
 |---|---|---|
-| Natalia Anile Díaz Alvarado | Scrum Master, liderazgo técnico e integración | Coordinación e integración del informe y desarrollo. |
-| Juan Miguel Hinojos Gutiérrez (Mike) | Product Owner, backend y base de datos | Alcance, modelado y documentación técnica. |
-| Manuel González Ramos | Frontend y análisis (plan inicial de U1/U2) | La participación inicial consta en el plan; no se atribuyen aportaciones posteriores sin evidencia. |
-| Luis Ángel Bravo Ostiguin | Desarrollo y apoyo general (plan inicial de U1/U2) | La participación inicial consta en el plan; no se atribuyen aportaciones posteriores sin evidencia. |
+| **Natalia Anile Díaz Alvarado** | Scrum Master, coordinación técnica, frontend y documentación | Organización del trabajo y seguimiento de la Unidad 2; creación y organización de los repositorios **SIENNA_FRONT** y **SIENNA_BACK**; elaboración de la guía de **Git/GitHub y workflow**; preparación de la estructura inicial de Angular; revisión de prototipos y diagramas; integración documental de las Unidades 1 y 2 y control de cobertura de la rúbrica. |
+| **Juan Miguel Hinojos Gutiérrez (Mike)** | Product Owner, desarrollo Angular, backend y modelado de datos | Definición del alcance y del flujo de compra **pickup**; elaboración y revisión del DER y diccionario de datos; incorporación de la documentación de Unidad 1 en el README; preparación de Laravel; **implementación de la responsividad en Angular**, confirmada por el equipo; apoyo técnico y revisión de la documentación de Unidad 2. |
 
-> La Unidad 1 se planificó para cuatro integrantes. Para el cierre de Unidad 2, Natalia y Mike indicaron que continuaban con el trabajo. No modificar el historial histórico ni presentar como trabajo entregado una tarea reasignada sin evidencia.
+**Alcance de las evidencias:** el modelo DER, el diccionario, los archivos UML, Figma y los README se integran como materiales del proyecto. La responsabilidad de revisarlos e integrarlos no supone atribuir a uno de los dos la autoría original de cada archivo. Las aportaciones de código se respaldarán con los commits reales al publicar la versión final.
+
+**Resultado conjunto:** se dispone de un prototipo navegable de los módulos operativos y administrativos, una base técnica Angular/Laravel, documentación del modelo de datos y un flujo de colaboración para sostener el desarrollo del MVP.
 
 ---
 ## Índice general
@@ -264,7 +266,7 @@ SiennaWork contempla una plataforma web de comercio electrónico que permita org
 | R-08 Externo / técnico | Falla en la API de pagos | Raro (1) × Insignificante (1) = Muy bajo (1) | Probar la integración en ambiente de pruebas y evitar confirmar un pedido como pagado cuando el servicio no devuelva un resultado verificable. | Mike + Natalia. Señal: error, timeout o resultado inconcluso de la pasarela. | 
 | R-09 Tiempo / calidad | Tarea entregada a tiempo pero no en forma | Moderado (3) × Mayor (4) = Alta (12) | Aplicar criterios de aceptación, REVIEW y TESTING / VALIDATION; devolver la tarea a IN PROGRESS cuando no cumpla el Definition of Done. | Revisor asignado. Señal: observaciones de revisión no resueltas. | 
 | R-10 Tiempo | Imprevistos a la hora de realizar las actividades | Moderado (3) × Significativo (3) = Medio (9) | Identificar tareas críticas, conservar margen de recuperación y redistribuir apoyo antes de posponer funciones obligatorias del MVP. | Natalia. Señal: bloqueo inesperado que afecta dependencias. | 
-| R-11 Técnico | Incongruencias entre el Front y el Back | Raro (1) × Menor (2) = Muy bajo (2) | Definir contratos de API, datos de ejemplo y formatos esperados; ejecutar pruebas de integración antes de considerar terminado el módulo. | Natalia + Manuel. Señal: campos o respuestas incompatibles. | 
+| R-11 Técnico | Incongruencias entre el Front y el Back | Raro (1) × Menor (2) = Muy bajo (2) | Definir contratos de API, datos de ejemplo y formatos esperados; ejecutar pruebas de integración antes de considerar terminado el módulo. | Natalia + Mike (seguimiento actual). Señal: campos o respuestas incompatibles. | 
 | R-12 Técnico | Incongruencias entre la BD y el Back | Raro (1) × Menor (2) = Muy bajo (2) | Versionar migraciones, revisar relaciones y ejecutar pruebas de persistencia e integridad antes de integrar cambios al flujo principal. | Mike. Señal: error de esquema, relación o integridad referencial. | 
 
 ## 2.5 Metodología de trabajo y roles
@@ -273,13 +275,13 @@ SiennaWork contempla una plataforma web de comercio electrónico que permita org
 SiennaWork utilizará Scrum como marco principal de organización y un tablero Kanban en Notion como herramienta de seguimiento. Scrum permitirá seleccionar y revisar trabajo por Sprint, mientras que Kanban hará visible el estado de cada actividad y los bloqueos que puedan impedir su avance.
 La metodología se adapta al tamaño del equipo y al contexto académico. No se busca reproducir ceremonias de forma rígida, sino mantener prioridades, dependencias, revisión y criterios de cierre suficientemente claros para coordinar el proyecto.
 
-### 2.5.2 Roles del equipo
+### 2.5.2 Roles vigentes del equipo
 | Integrante | Rol | Responsabilidades principales |
-|:---|:---:|---:|
-| Juan Miguel Hinojos Gutiérrez (Mike) | Product Owner + Developer Backend/BD | Priorizar el Product Backlog; validar valor funcional; aclarar prioridades y criterios; participar en backend, base de datos, entidades, relaciones y reglas técnicas. |
-| Natalia Anile Díaz Alvarado | Scrum Master + Tech Lead + Developer | Coordinar metodología y Sprints; facilitar seguimiento; detectar bloqueos; apoyar decisiones de arquitectura e integración; revisar trabajo técnico y apoyar transversalmente al equipo. |
-| Manuel González Ramos | Developer Frontend + Análisis | Apoyar desarrollo frontend; documentar flujos; elaborar wireframes; colaborar en requisitos funcionales y mantener organizada la documentación funcional. |
-| Luis Ángel Bravo Ostiguin | Developer / apoyo general | Apoyar actividades de análisis, validación, documentación y desarrollo según las necesidades del Sprint y las habilidades requeridas. |
+|:---|:---|---|
+| **Juan Miguel Hinojos Gutiérrez (Mike)** | Product Owner, desarrollador Angular y backend/BD | Priorizar y validar el alcance del MVP; definir reglas de compra pickup; revisar el modelo de datos, Laravel y documentación técnica; desarrollar la adaptación responsive del frontend. |
+| **Natalia Anile Díaz Alvarado** | Scrum Master, líder técnica, frontend e integración | Coordinar actividades, comunicar bloqueos y avances; configurar y mantener la organización de repositorios; documentar el flujo Git; preparar Angular; revisar prototipos y consolidar los entregables de ambas unidades. |
+
+Los responsables aquí indicados corresponden a la **etapa actual de Unidad 2**. El plan y los anexos de Unidad 1 funcionan como línea base de planificación, no como registro de autoría de los aportes de Unidad 2.
 
 ### 2.5.3 Definition of Ready (DoR)
 - La actividad tiene un nombre o identificador claro.
@@ -364,7 +366,7 @@ Anexo A (a partir de la página 42): listado maestro de tareas con identificador
 | Calidad y pruebas | 9 | 44 | Validar seguridad, integridad, usabilidad y flujos mediante pruebas y corrección de incidencias. |
 | Despliegue y cierre | 10 | 38 | Publicar el sistema, cargar contenido, validar, documentar y preparar demostración/entrega. |
 
-La agrupación por fases no implica que cada fase corresponda a un Sprint independiente. Algunas actividades pueden ejecutarse en paralelo cuando sus dependencias y responsables lo permiten. Esta flexibilidad es necesaria para mantener el avance con una dedicación aproximada del 50 % del tiempo disponible del equipo. Los 361 SP son esfuerzo relativo, no horas. La capacidad supuesta del Excel debe contrastarse con la disponibilidad real del equipo antes de comprometer cada Sprint.
+La agrupación por fases no implica que cada fase corresponda a un Sprint independiente. Algunas actividades pueden ejecutarse en paralelo cuando sus dependencias y responsables lo permiten. La organización futura se ajustará a la capacidad real de Natalia y Mike. Los 361 SP son esfuerzo relativo, no horas. La capacidad supuesta del Excel requiere revisión para ajustarse a los dos responsables actuales antes de comprometer cada Sprint.
 
 ## 2.7 Cronograma general
 
@@ -389,19 +391,19 @@ Archivo complementario: Cronograma del Equipo 4 en formato Excel. El documento c
 | Hito | Fecha prevista | Responsables principales | Resultado verificable |
 |:---|:---:|:---:|---:|
 | Planeación de Unidad 1 | 30/09/2026 | Natalia + equipo | Documento, requisitos, metodología, backlog y cronograma integrados y revisados. |
-| Base técnica | 14/10/2026 | Natalia + Mike + Manuel | Angular, Laravel y MySQL configurados y comunicados en entorno de prueba. |
+| Base técnica | 14/10/2026 | Natalia + Mike | Angular, Laravel y MySQL configurados y comunicados en entorno de prueba. |
 | Usuarios y acceso | 27/10/2026 | Mike + Natalia | Registro, sesión, perfil, roles y permisos comprobables. |
-| Catálogo e inventario | 07/11/2026 | Mike + Manuel + Natalia | Catálogo navegable con variantes e inventario consultable. |
-| Personalización | 17/11/2026 | Natalia + Manuel | Preferencias e interacciones alimentan las funciones personalizadas del MVP. |
-| Compra y pago | 05/12/2026 | Mike + Natalia + Manuel | Carrito, checkout, pago, pedido e inventario mantienen un flujo coherente. |
-| Pedidos y pickup | 11/12/2026 | Mike + Manuel | Pedido puede avanzar por recibido, en preparación, listo para recoger y entregado. |
+| Catálogo e inventario | 07/11/2026 | Mike + Natalia | Catálogo navegable con variantes e inventario consultable. |
+| Personalización | 17/11/2026 | Natalia + Mike | Preferencias e interacciones alimentan las funciones personalizadas del MVP. |
+| Compra y pago | 05/12/2026 | Mike + Natalia + Mike | Carrito, checkout, pago, pedido e inventario mantienen un flujo coherente. |
+| Pedidos y pickup | 11/12/2026 | Mike + Natalia | Pedido puede avanzar por recibido, en preparación, listo para recoger y entregado. |
 | Calidad y regresión | 12/12/2026 | Todo el equipo | Flujos críticos revisados y sin incidencias bloqueantes conocidas. |
 | Cierre y demostración | 15/12/2026 | Todo el equipo | MVP demostrable, documentación disponible y validación final registrada. |
 
 <img width="1978" height="1058" alt="Figura 1  Línea base del proyecto por fases a partir del cronograma corregido" src="https://github.com/user-attachments/assets/3dcf80dc-676d-4c13-8c09-0fdb2fa8e7d0" />
 
 ### 2.7.2 Control de coherencia del calendario
-La planeación utiliza como supuesto cuatro integrantes con una dedicación aproximada del 50 % del tiempo disponible. Esta capacidad es una referencia de planificación, no un registro de horas efectivamente trabajadas. Las fases se superponen cuando existen responsables distintos y las dependencias permiten trabajo paralelo.
+La línea base académica de la Unidad 1 utilizó supuestos de capacidad y dedicación del equipo de entonces. Para el seguimiento actual se trabaja con Natalia y Mike; cualquier fecha o carga de trabajo debe recalcularse con la disponibilidad efectiva de ambas personas. Esta capacidad es una referencia de planificación, no un registro de horas efectivamente trabajadas. Las fases se superponen cuando existen responsables distintos y las dependencias permiten trabajo paralelo.
 
 La línea base fue revisada para evitar domingos como fecha de inicio o entrega. Las tareas dependientes se programan después de contar con una base técnica suficiente, mientras que actividades independientes pueden desarrollarse en paralelo. Las actividades que inician y terminan el mismo día representan trabajo planificado dentro de una misma jornada y deberán interpretarse de acuerdo con la fórmula de duración utilizada en el Excel.
 
@@ -441,7 +443,7 @@ La integración externa prevista para el proceso de pago se realizará desde Lar
 ### 3.2.2 Respuesta a requisitos no funcionales
 | Requisito | Respuesta de la arquitectura |
 |:---|---:|
-| RNF-01 Adaptabilidad | Angular implementará las vistas responsive requeridas para escritorio y móvil. |
+| RNF-01 Adaptabilidad | El equipo confirma que Mike ya implementó la responsividad en Angular. Su alcance se acreditará con capturas y pruebas por resolución; las versiones móviles de Figma pueden documentarse por separado. |
 | RNF-04 Integridad de inventario | Laravel consultará y actualizará el inventario persistido en MySQL; Angular mostrará la disponibilidad recibida desde el backend. |
 | RNF-05 Autorización | Laravel controlará el acceso a operaciones restringidas; Angular adaptará la navegación y las opciones visibles al rol. |
 | RNF-06 Seguridad de credenciales | La persistencia no almacenará contraseñas en texto plano; la lógica de autenticación quedará en el backend. |
@@ -713,7 +715,7 @@ La rúbrica de Unidad 2 contempla **nueve** apartados evaluables:
 
 | Criterio | Exigencia | Evidencia incluida en este README | Estado al 26/10/2026 |
 |---|---|---|---|
-| U2-R01 Maquetado fiel y semántico | Pantallas Angular fieles a wireframes, navegación usable, semántica y adaptación | §6.4, §10 y listas de comprobación | **Por verificar** en código; responsive pendiente |
+| U2-R01 Maquetado fiel y semántico | Pantallas Angular fieles a wireframes, navegación usable, semántica y adaptación | §6.4, §10 y listas de comprobación | **En desarrollo y revisión:** la responsividad en Angular fue implementada por Mike; falta adjuntar pruebas/capturas y evaluar semántica y fidelidad en las vistas existentes. |
 | U2-R02 Prototipado/UX | Vistas, recorridos, acciones y coherencia por perfil | §6 y enlaces de Figma | **Parcial**: Personal/Admin revisado; cliente por validar |
 | U2-R03 README integrado U1+U2 | Información sustancial de ambas unidades | §1–§13, imágenes y anexos | **Redactado**; falta subir y comprobar render en GitHub |
 | U2-R04 Justificación Git/GitHub | Razón técnica y utilidad de las herramientas | §9.1 | **Documentado**, adopción por verificar |
@@ -738,7 +740,7 @@ La rúbrica de Unidad 2 contempla **nueve** apartados evaluables:
 
 ---
 
-## 6. Prototipado, perfiles y maquetado previsto
+## 6. Prototipado, perfiles y maquetado Angular
 
 ### 6.1 Fuentes de diseño
 
@@ -791,7 +793,7 @@ flowchart TD
 
 **Estándar de verificación antes de marcar “cumplido”:** usar estructura semántica (`header`, `main`, `nav`, `section`, formularios con `label`, botones reales), comprobar orden de tabulación y foco, indicadores de error/vacío/carga, navegación entre pantallas y ausencia de barras horizontales no intencionales. Revisar en anchos aproximados **390, 768 y 1440 px**; registrar evidencia real. Estos anchos son un **plan de prueba**, no mediciones ya efectuadas.
 
-**Responsividad:** los 26 frames revisados de Personal/Admin son de escritorio. Los wireframes de U1 sí contemplaban móvil, pero **no hay prototipo móvil final ni verificación del Angular responsive aportada**. Mantener este requisito como pendiente. Documentarlo no lo sustituye.
+**Responsividad implementada en Angular:** Mike desarrolló la adaptación responsive del frontend, de acuerdo con la confirmación del equipo. El Figma de Personal/Admin permanece diseñado principalmente en escritorio; **eso no significa que Angular carezca de responsividad**. Las vistas móviles pueden documentarse con capturas del Angular real y, cuando se necesite, complementar el prototipo Figma. Queda pendiente únicamente recopilar evidencia visual/técnica (por ejemplo, 390, 768 y 1440 px) y revisar que la navegación y las funciones principales se mantengan accesibles.
 
 ---
 
@@ -807,7 +809,7 @@ flowchart LR
     BROWSER[Cliente / Personal / Administrador]
   end
   subgraph FRONT[SIENNA_FRONT - Angular]
-    UI[Componentes y vistas responsivas por desarrollar]
+    UI[Interfaz Angular responsiva - implementada por Mike]
     ROUTER[Rutas y navegación por validar]
     HTTP[Cliente HTTP / API]
   end
@@ -1199,7 +1201,7 @@ Un conflicto ocurre cuando Git no puede combinar automáticamente modificaciones
 | Comprobación de compilación y navegación | Capturas + comandos exitosos | No adjunta |
 | Versiones finales de diagramas y README | Enlaces a archivos efectivamente publicados en repositorio | Depende del próximo commit |
 
-**Prohibido simular capturas, commits o participación inexistente.** Si el trabajo se reasignó a Natalia y Mike, documentar la reasignación y adjuntar contribuciones reales, sin conservar atribuciones desactualizadas.
+**Evidencias de equipo:** registrar las contribuciones reales de Natalia y Mike (ramas, commits, revisiones, capturas o entregables). Los resultados de Figma, UML y DER se presentan como recursos integrados y revisados sin adjudicar autoría no acreditada.
 
 ---
 
@@ -1219,7 +1221,7 @@ Un conflicto ocurre cuando Git no puede combinar automáticamente modificaciones
 | Arranque del frontend | `npm start` | Captura de localhost:4200 | Reportada ejecución inicial |
 | Rutas del MVP | Navegar todas las vistas existentes | Capturas de pantalla + URL + resultado | Pendiente |
 | Fidelidad a Figma | Comparar pantalla del prototipo con navegador | Vista y dimensiones documentadas | Pendiente |
-| Responsive | Probar 390/768/1440 px; teclado y scroll | Capturas, hallazgos y correcciones | Pendiente |
+| Responsive Angular | Probar 390/768/1440 px; teclado y scroll | Capturas del trabajo realizado por Mike, hallazgos y correcciones | **Implementado según el equipo; evidencia de pruebas pendiente de adjuntar** |
 | Roles y permisos | Probar actor no autorizado en una ruta restringida | 403 / rechazo real, no solo ocultar menú | Pendiente de backend |
 | Inventario y checkout | Probar SKU agotado y pagos aprobados/rechazados con ambiente de prueba | Respuesta y estado consistentes | Pendiente de backend/pasarela |
 | Base de datos | Revisar migraciones, FK y restricciones contra DER v2.1 | Migración reproducible y validación SQL | Pendiente |
@@ -1261,8 +1263,8 @@ El trabajo de U2 **no se presenta** como sistema de e-commerce desplegado y oper
 
 1. **Documentación**: revisar el `README.md` publicado en GitHub, confirmar imágenes/rutas, ortografía y enlaces privados; enlazar desde SIENNA_BACK.
 2. **Arquitectura/BD**: aprobar diagrama de arquitectura propuesto, validar la notación UML, actualizar migraciones reales a DER v2.1 y comprobar restricciones.
-3. **UX**: terminar revisión de Figma cliente y definir al menos los estados móviles esenciales, sin confundir wireframes con responsive implementado.
-4. **Maquetado**: confrontar Angular real con wireframes; completar navegación, semántica, estado vacío/error/carga y pruebas de escritorio/móvil.
+3. **UX**: concluir la revisión de Figma del cliente; agregar capturas o referencias de la vista móvil del Angular responsive ya desarrollado por Mike.
+4. **Maquetado**: cotejar las pantallas Angular existentes con los wireframes, revisar semántica, navegación, estados vacío/error/carga y registrar pruebas en escritorio/móvil.
 5. **Colaboración**: abrir PR reales, solicitar revisión cruzada, documentar autores y adjuntar capturas/comandos ejecutados.
 6. **Entrega**: auditar nueve criterios específicos y seis generales; guardar comprobante de la fecha efectiva.
 
@@ -1270,4 +1272,8 @@ El trabajo de U2 **no se presenta** como sistema de e-commerce desplegado y oper
 
 ## 13. Conclusión de Unidad 2
 
-SiennaWork cuenta con el problema, alcance y requisitos definidos desde Unidad 1, una propuesta de tres capas, prototipos de Personal y Administrador con navegación configurada, cuatro diagramas UML recibidos, un DER actualizado y un diccionario de 21 entidades con sus reglas de integridad. En paralelo, el equipo dispone de dos repositorios y una guía de colaboración que establece GitHub Flow, revisiones y control de secretos. Para concluir la rúbrica **no basta con documentar**: deben corroborarse el maquetado Angular y su responsividad, la adopción real del flujo de Git, la arquitectura/modelo frente al código, la participación verificable y la entrega académica. Los campos pendientes se conservan explícitos para no confundir diseño, prototipo y software operativo.
+La segunda unidad de **SiennaWork** representa un avance concreto desde la planeación hacia la construcción de su plataforma de comercio electrónico. El proyecto consolida los requisitos y la propuesta de valor establecidos en la Unidad 1 y los convierte en elementos tangibles: una base de trabajo con **Angular y Laravel**, prototipos navegables para la operación de tienda y la administración, diagramas de casos de uso, un modelo entidad-relación de 21 entidades y un diccionario de datos detallado para orientar el desarrollo posterior.
+
+El trabajo coordinado de **Natalia Anile Díaz Alvarado y Juan Miguel Hinojos Gutiérrez (Mike)** permitió organizar los repositorios, establecer una metodología de colaboración con Git/GitHub, integrar la documentación académica y técnica y continuar la construcción del frontend. Destaca la **implementación de la responsividad en Angular realizada por Mike**, que aporta una base de adaptación a distintos tamaños de pantalla y fortalece la experiencia prevista para el cliente. La integración de prototipos, casos de uso y datos ayuda además a mantener consistencia entre lo que el sistema debe ofrecer y la forma en que será desarrollado.
+
+En conjunto, estos resultados constituyen una base sólida para las siguientes etapas de implementación e integración del MVP: catálogo, gestión de inventario, compra en línea y preparación de pedidos para recolección en sucursal. La Unidad 2 deja organizado el trabajo técnico y documental, con criterios y evidencias identificados para dar continuidad al proyecto de forma ordenada y verificable.
