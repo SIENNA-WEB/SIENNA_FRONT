@@ -1,9 +1,15 @@
-import { Component } from '@angular/core';
+
+import { CurrencyPipe } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { CompraDemoService } from '../../services/compra-demo.service';
 
 @Component({
-  imports: [],
   selector: 'app-pedidos',
-  styleUrl: './pedidos.scss',
+  imports: [CurrencyPipe, RouterLink],
   templateUrl: './pedidos.html',
+  styleUrl: './pedidos.scss',
 })
-export class Pedidos {}
+export class Pedidos {
+  readonly compra = inject(CompraDemoService);
+}

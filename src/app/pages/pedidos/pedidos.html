@@ -1,1 +1,94 @@
-<p>pedidos works!</p>
+
+<section class="pedidos-pagina">
+  <header class="encabezado">
+    <p class="etiqueta">SIENNA · MI CUENTA</p>
+    <h1>Mis pedidos</h1>
+    <p>Consulta el estado de tus pedidos de demostración.</p>
+  </header>
+
+  @if (compra.pedidos().length === 0) {
+    <div class="sin-pedidos">
+      <h2>Aún no tienes pedidos</h2>
+      <p>
+        Cuando confirmes una compra de demostración,
+        aparecerá aquí su seguimiento.
+      </p>
+      <a routerLink="/catalogo">EXPLORAR CATÁLOGO</a>
+    </div>
+  } @else {
+    @for (pedido of compra.pedidos(); track pedido.folio) {
+      <article class="pedido">
+        <div class="pedido-cabecera">
+          <div>
+            <p class="etiqueta">PEDIDO DE DEMOSTRACIÓN</p>
+            <h2>{{ pedido.folio }}</h2>
+            <p class="fecha">{{ pedido.fecha }}</p>
+          </div>
+          <span class="estado">{{ pedido.estado }}</span>
+        </div>
+
+        <div class="seguimiento">
+          <h3>Seguimiento para recolección</h3>
+
+          <ol>
+            <li class="actual">
+              <strong>Pedido recibido</strong>
+              <span>Confirmación simulada registrada</span>
+            </li>
+            <li>
+              <strong>En preparación</strong>
+              <span>Pendiente</span>
+            </li>
+            <li>
+              <strong>Listo para recoger</strong>
+              <span>Pendiente</span>
+            </li>
+            <li>
+              <strong>Entregado en sucursal</strong>
+              <span>Pendiente</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="productos">
+          @for (articulo of pedido.articulos; track articulo.clave) {
+            <div class="producto">
+              <img [src]="articulo.imagen" [alt]="articulo.nombre" />
+
+              <div>
+                <strong>{{ articulo.nombre }}</strong>
+                <p>
+                  {{ articulo.color }} · Talla {{ articulo.talla }}
+                  · {{ articulo.cantidad }} unidades
+                </p>
+                <p>
+                  {{
+                    articulo.precio * articulo.cantidad
+                      | currency:'MXN':'symbol-narrow':'1.0-0'
+                  }} MXN
+                </p>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="total">
+          <span>Total del pedido</span>
+          <strong>
+            {{ pedido.total | currency:'MXN':'symbol-narrow':'1.0-0' }}
+            MXN
+          </strong>
+        </div>
+
+        <p class="nota">
+          Pedido ficticio. El seguimiento no representa
+          una preparación real de mercancía.
+        </p>
+      </article>
+    }
+  }
+
+  <a routerLink="/catalogo" class="volver">
+    ← Volver al catálogo
+  </a>
+</section>

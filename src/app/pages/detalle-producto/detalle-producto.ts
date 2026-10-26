@@ -1,10 +1,22 @@
 
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import {
+  Component,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+
+import {
+  ActivatedRoute,
+  Router,
+  RouterLink,
+} from '@angular/router';
+
 import { toSignal } from '@angular/core/rxjs-interop';
 
 import { PRODUCTOS_DEMO } from '../../data/productos-demo';
+import { CompraDemoService } from '../../services/compra-demo.service';
 
 @Component({
   selector: 'app-detalle-producto',
@@ -13,23 +25,37 @@ import { PRODUCTOS_DEMO } from '../../data/productos-demo';
   styleUrl: './detalle-producto.scss',
 })
 export class DetalleProducto {
-  private readonly route = inject(ActivatedRoute);
 
-  private readonly parametros = toSignal(this.route.paramMap, {
-    initialValue: this.route.snapshot.paramMap,
-  });
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+
+  private readonly compra = inject(CompraDemoService);
+
+  private readonly parametros = toSignal(
+    this.route.paramMap,
+    { initialValue: this.route.snapshot.paramMap }
+  );
 
   readonly producto = computed(() => {
     const id = Number(this.parametros().get('id'));
+
     return PRODUCTOS_DEMO.find(p => p.id === id);
   });
 
   readonly colores = computed(() =>
-    [...new Set(this.producto()?.variantes.map(v => v.color) ?? [])]
+    [
+      ...new Set(
+        this.producto()?.variantes.map(v => v.color) ?? []
+      ),
+    ]
   );
 
   readonly tallas = computed(() =>
-    [...new Set(this.producto()?.variantes.map(v => v.talla) ?? [])]
+    [
+      ...new Set(
+        this.producto()?.variantes.map(v => v.talla) ?? []
+      ),
+    ]
   );
 
   readonly colorSeleccionado = signal('');
@@ -37,7 +63,7 @@ export class DetalleProducto {
   readonly cantidad = signal(1);
   readonly mensaje = signal('');
 
-  // GALERÍA DE FOTOGRAFÍAS
+  // GALERÍA
 
   readonly indiceImagen = signal(0);
 
@@ -62,17 +88,21 @@ export class DetalleProducto {
   });
 
   seleccionarImagen(indice: number): void {
-    if (indice >= 0 && indice < this.imagenesVisibles().length) {
+    if (
+      indice >= 0 &&
+      indice < this.imagenesVisibles().length
+    ) {
       this.indiceImagen.set(indice);
     }
   }
 
-  // VARIANTES Y EXISTENCIAS
+  // VARIANTES
 
   readonly variante = computed(() =>
-    this.producto()?.variantes.find(v =>
-      v.color === this.colorSeleccionado() &&
-      v.talla === this.tallaSeleccionada()
+    this.producto()?.variantes.find(
+      v =>
+        v.color === this.colorSeleccionado() &&
+        v.talla === this.tallaSeleccionada()
     )
   );
 
@@ -83,6 +113,7 @@ export class DetalleProducto {
   readonly puedeAgregar = computed(() =>
     !!this.variante() &&
     this.existencia() > 0 &&
+    this.cantidad() >= 1 &&
     this.cantidad() <= this.existencia()
   );
 
@@ -112,14 +143,27 @@ export class DetalleProducto {
     this.mensaje.set('');
   }
 
+  // AGREGAR AL CARRITO
+
   simularAgregado(): void {
-    if (!this.puedeAgregar()) {
+    const producto = this.producto();
+
+    if (!producto || !this.puedeAgregar()) {
       return;
     }
 
-    this.mensaje.set(
-      'Variante y cantidad verificadas. ' +
-      'La integración con el carrito está pendiente.'
+    const error = this.compra.agregarProducto(
+      producto,
+      this.colorSeleccionado(),
+      this.tallaSeleccionada(),
+      this.cantidad()
     );
+
+    if (error) {
+      this.mensaje.set(error);
+      return;
+    }
+
+    void this.router.navigate(['/carrito']);
   }
 }

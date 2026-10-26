@@ -1,1 +1,250 @@
-<p>checkout works!</p>
+
+<section class="checkout-pagina">
+
+  @if (pedidoConfirmado(); as pedido) {
+
+    <div class="confirmacion">
+      <p class="etiqueta">SIENNA · CONFIRMACIÓN</p>
+      <div class="confirmacion-icono">✓</div>
+
+      <h1>Pedido de demostración confirmado</h1>
+
+      <p>
+        Tu compra se registró únicamente en esta sesión
+        de demostración. No se realizó ningún cobro.
+      </p>
+
+      <div class="confirmacion-resumen">
+        <p>Folio de demostración</p>
+        <strong>{{ pedido.folio }}</strong>
+
+        <div class="resumen-fila">
+          <span>Productos</span>
+          <span>{{ pedido.unidades }} unidades</span>
+        </div>
+
+        <div class="resumen-fila">
+          <span>Total simulado</span>
+          <strong>
+            {{ pedido.total | currency:'MXN':'symbol-narrow':'1.0-0' }}
+            MXN
+          </strong>
+        </div>
+
+        <div class="resumen-fila">
+          <span>Estado inicial</span>
+          <span>{{ pedido.estado }}</span>
+        </div>
+
+        <div class="resumen-fila">
+          <span>Entrega</span>
+          <span>Recolección en sucursal</span>
+        </div>
+      </div>
+
+      <a routerLink="/pedidos" class="boton-principal">
+        VER SEGUIMIENTO DEL PEDIDO →
+      </a>
+
+      <a routerLink="/catalogo" class="enlace-volver">
+        Volver al catálogo
+      </a>
+    </div>
+
+  } @else {
+
+    <header class="checkout-encabezado">
+      <a routerLink="/carrito" class="enlace-volver">
+        ← Volver al carrito
+      </a>
+
+      <p class="etiqueta">SIENNA · FINALIZAR COMPRA</p>
+      <h1>Finalizar pedido</h1>
+      <p>
+        Verifica tu información y confirma tu pedido
+        de demostración para recolección en sucursal.
+      </p>
+    </header>
+
+    @if (compra.articulos().length === 0) {
+
+      <div class="carrito-vacio">
+        <h2>Tu carrito está vacío</h2>
+        <p>Agrega prendas antes de continuar.</p>
+        <a routerLink="/catalogo" class="boton-principal">
+          EXPLORAR CATÁLOGO
+        </a>
+      </div>
+
+    } @else {
+
+      <div class="checkout-layout">
+
+        <form
+          class="formulario"
+          [formGroup]="formulario"
+          (ngSubmit)="confirmar()"
+          novalidate>
+
+          <h2>01 · Datos del cliente</h2>
+          <p class="ayuda">
+            Utiliza únicamente información ficticia.
+          </p>
+
+          <div class="campo">
+            <label for="cliente-nombre">
+              Nombre completo
+            </label>
+            <input
+              id="cliente-nombre"
+              type="text"
+              formControlName="nombre"
+              autocomplete="off"
+              placeholder="Cliente de ejemplo"
+            />
+
+            @if (
+              formulario.controls.nombre.touched &&
+              formulario.controls.nombre.invalid
+            ) {
+              <p class="error">
+                Ingresa un nombre de al menos 2 caracteres.
+              </p>
+            }
+          </div>
+
+          <div class="campo">
+            <label for="cliente-correo">
+              Correo electrónico
+            </label>
+            <input
+              id="cliente-correo"
+              type="email"
+              formControlName="correo"
+              autocomplete="off"
+              placeholder="cliente@ejemplo.com"
+            />
+
+            @if (
+              formulario.controls.correo.touched &&
+              formulario.controls.correo.invalid
+            ) {
+              <p class="error">
+                Ingresa un correo válido.
+              </p>
+            }
+          </div>
+
+          <div class="seccion">
+            <h2>02 · Método de entrega</h2>
+
+            <div class="opcion-entrega">
+              <strong>Recolección en sucursal SIENNA</strong>
+              <p>
+                Única sucursal de demostración.
+                La dirección y los horarios están pendientes
+                de definición.
+              </p>
+              <p>No se realizan envíos a domicilio.</p>
+            </div>
+          </div>
+
+          <div class="seccion">
+            <h2>03 · Forma de pago</h2>
+
+            <div class="opcion-entrega">
+              <strong>Pago en línea — simulación académica</strong>
+              <p>
+                No se solicitan datos bancarios ni se procesan
+                pagos reales.
+              </p>
+            </div>
+          </div>
+
+          <label class="aceptacion">
+            <input
+              type="checkbox"
+              formControlName="aceptaDemo"
+            />
+            <span>
+              Entiendo que esta operación es una demostración
+              y no genera un pedido ni un cobro real.
+            </span>
+          </label>
+
+          @if (
+            formulario.controls.aceptaDemo.touched &&
+            formulario.controls.aceptaDemo.invalid
+          ) {
+            <p class="error">
+              Confirma que comprendes el alcance de la demostración.
+            </p>
+          }
+
+          @if (mensaje()) {
+            <p class="error" role="alert">{{ mensaje() }}</p>
+          }
+
+          <button type="submit" class="boton-principal">
+            CONFIRMAR PEDIDO · DEMO
+          </button>
+
+        </form>
+
+        <aside class="resumen">
+          <p class="etiqueta">RESUMEN DE COMPRA</p>
+          <h2>Tu pedido</h2>
+
+          @for (articulo of compra.articulos(); track articulo.clave) {
+            <div class="producto-resumen">
+              <img [src]="articulo.imagen" [alt]="articulo.nombre" />
+
+              <div>
+                <strong>{{ articulo.nombre }}</strong>
+                <p>
+                  {{ articulo.color }} · {{ articulo.talla }}
+                  · Cantidad {{ articulo.cantidad }}
+                </p>
+                <span>
+                  {{
+                    articulo.precio * articulo.cantidad
+                      | currency:'MXN':'symbol-narrow':'1.0-0'
+                  }}
+                  MXN
+                </span>
+              </div>
+            </div>
+          }
+
+          <div class="resumen-fila">
+            <span>Subtotal</span>
+            <span>
+              {{ compra.subtotal() | currency:'MXN':'symbol-narrow':'1.0-0' }}
+              MXN
+            </span>
+          </div>
+
+          <div class="resumen-fila">
+            <span>Cargo por envío</span>
+            <span>$0 MXN</span>
+          </div>
+
+          <div class="resumen-total">
+            <span>Total</span>
+            <strong>
+              {{ compra.total() | currency:'MXN':'symbol-narrow':'1.0-0' }}
+              MXN
+            </strong>
+          </div>
+
+          <p class="ayuda">
+            Importes simulados. No se realizará ningún cargo.
+          </p>
+        </aside>
+
+      </div>
+
+    }
+  }
+
+</section>
