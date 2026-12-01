@@ -96,7 +96,7 @@ export class CompraDemoService {
     const cantidadActual = existente?.cantidad ?? 0;
 
     if (cantidadActual + cantidad > variante.stock) {
-      return `Solo hay ${variante.stock} unidades disponibles.`;
+      return 'La cantidad solicitada supera la disponibilidad de esta variante.';
     }
 
     if (existente) {

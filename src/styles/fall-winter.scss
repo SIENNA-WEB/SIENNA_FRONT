@@ -1,0 +1,223 @@
+app-root {
+  .home .hero-content--provisional {
+    color: var(--sienna-chocolate);
+  }
+  .home .hero-content--provisional h1 {
+    text-shadow: none;
+  }
+  .home .hero-content--provisional .campaign-pending {
+    color: var(--sienna-burgundy);
+  }
+  --sienna-burgundy: #651c32;
+  --sienna-chocolate: #493128;
+  .home .section-kicker {
+    margin: 0 0 9px;
+    color: var(--sienna-burgundy);
+    font:
+      500 11px 'DM Sans',
+      Arial,
+      sans-serif;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+  .home .section-description {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #77716d;
+  }
+  .home .campaign-pending {
+    color: #fff;
+    font-size: 11px;
+    margin: 12px 0 0;
+  }
+  .home .mosaic .tile-link {
+    padding: 9px 12px;
+    border: 1px solid #fff;
+    gap: 18px;
+    font-size: 11px;
+  }
+  .home .tile-subtitle {
+    font-size: 12px;
+    margin: -3px 0 15px;
+    letter-spacing: 0.04em;
+  }
+  .home .mosaic .tile-copy h2 {
+    font-size: clamp(28px, 2.8vw, 40px);
+  }
+  .home .arrivals {
+    background: #fff;
+    padding-top: 42px;
+  }
+  .home .featured {
+    background: #f7f6f4;
+    padding-top: 35px;
+  }
+  .home .trending {
+    background: var(--sienna-burgundy);
+    padding-block: 45px;
+  }
+  .home .trending .section-heading {
+    color: #fff;
+  }
+  .home .trending .section-kicker {
+    color: #e8dcd2;
+  }
+  .home .trending .section-description {
+    color: #e8dcd2;
+    margin-bottom: 0;
+  }
+  .home .trending app-producto-card {
+    background: #fff;
+    padding-bottom: 16px;
+  }
+  .home .trending .product-card__details {
+    padding-inline: 13px;
+  }
+  .home .essentials {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 45px;
+    background: #fff;
+    padding-block: 50px;
+  }
+  .home .essentials .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .home .essentials-intro h2 {
+    margin: 12px 0 20px;
+    color: var(--sienna-chocolate);
+    font:
+      400 clamp(30px, 3vw, 46px)/1.06 'Bodoni Moda',
+      Georgia,
+      serif;
+  }
+  .home .essentials-intro > p:not(.section-kicker) {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #77716d;
+  }
+  .home .essentials-intro > a {
+    display: inline-flex;
+    gap: 25px;
+    padding: 10px 0;
+    margin-top: 15px;
+    border-bottom: 1px solid var(--sienna-chocolate);
+    font-size: 12px;
+    text-decoration: none;
+    color: var(--sienna-chocolate);
+  }
+  .home .pickup {
+    background: var(--sienna-chocolate);
+    color: #fff;
+    --sienna-pickup-copy: #e8dcd2;
+  }
+  .home .pickup .pickup-intro > p,
+  .home .pickup .pickup-intro > span,
+  .home .pickup .pickup-number,
+  .home .pickup li p {
+    color: #e8dcd2;
+  }
+  .home .pickup > a {
+    border-color: #e8dcd2;
+  }
+  .encabezado--home .home-nav-button {
+    font-size: 13px;
+    min-height: 40px;
+  }
+  .encabezado--home .home-nav-button svg,
+  .encabezado--home .boton-icono svg {
+    width: 24px;
+    height: 24px;
+  }
+  .home-menu {
+    background: #fff;
+  }
+  .seasonal-menu-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 25px;
+    grid-column: 1/-1;
+  }
+  .seasonal-menu-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    padding: 10px 14px;
+    border: 1px solid #e8e2dc;
+    color: var(--sienna-burgundy);
+    text-decoration: none;
+    font-size: 12px;
+  }
+  .seasonal-menu-links a:first-child {
+    background: var(--sienna-burgundy);
+    border-color: var(--sienna-burgundy);
+    color: #fff;
+  }
+  .home-menu-photo app-imagen-editorial {
+    height: 100%;
+  }
+  .mega-panel__editorial app-imagen-editorial {
+    height: 180px;
+  }
+  .mega-panel .seasonal-menu-links {
+    margin: 0;
+  }
+  .mega-panel:has(.seasonal-menu-links) {
+    row-gap: 20px;
+  }
+  @media (max-width: 1000px) {
+    .home .essentials {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 25px;
+    }
+  }
+  @media (max-width: 700px) {
+    .home .mosaic .tile-copy h2 {
+      font-size: 25px;
+    }
+    .home .tile-subtitle {
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+    .home .mosaic .tile-copy {
+      bottom: 14px;
+    }
+    .home .mosaic .tile-link {
+      padding: 6px 8px;
+      font-size: 10px;
+    }
+    .home .trending {
+      padding-block: 30px;
+    }
+    .home .essentials {
+      padding-block: 35px;
+    }
+    .home .essentials .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 10px;
+    }
+    .home .essentials-intro h2 {
+      font-size: 36px;
+    }
+    .seasonal-menu-links {
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .seasonal-menu-links a {
+      gap: 10px;
+      padding: 9px 10px;
+      font-size: 11px;
+    }
+    .encabezado--home .home-nav-controls {
+      gap: 12px;
+    }
+    .encabezado--home .home-nav-button svg,
+    .encabezado--home .boton-icono svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+}

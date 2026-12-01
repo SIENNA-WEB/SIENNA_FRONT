@@ -1,0 +1,397 @@
+.home {
+  background: #f7f6f4;
+}
+.campaign-hero {
+  position: relative;
+  height: min(80svh, 840px);
+  min-height: 640px;
+  overflow: hidden;
+  color: #fff;
+  background: #45352f;
+}
+.hero-slide {
+  position: absolute;
+  inset: 34px 0 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.hero-slide.is-active {
+  opacity: 1;
+}
+.hero-slide app-imagen-editorial {
+  height: 100%;
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #1b1b1b99 0%,
+    #1b1b1b12 24%,
+    transparent 40%,
+    transparent 66%,
+    #1b1b1b80 100%
+  );
+  pointer-events: none;
+}
+.hero-content {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  left: 4%;
+  right: 4%;
+  text-align: center;
+}
+.hero-content h1 {
+  margin: 0;
+  font:
+    400 clamp(38px, 4.9vw, 72px)/1.1 'Bodoni Moda',
+    Georgia,
+    serif;
+  letter-spacing: 0.025em;
+  text-wrap: balance;
+  text-shadow: 0 2px 18px #1b1b1b55;
+}
+.hero-subtitle {
+  margin: 9px 0 25px;
+  font:
+    italic 400 clamp(24px, 3vw, 42px)/1.2 'Bodoni Moda',
+    Georgia,
+    serif;
+}
+.hero-cta {
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 42px;
+  min-width: 245px;
+  padding: 16px 24px;
+  background: #fff;
+  color: #202020;
+  border: 1px solid #ded7d1;
+  text-decoration: none;
+  font-size: 13px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.hero-cta:hover {
+  background: #f5f2ee;
+}
+.hero-cta > span {
+  font-size: 20px;
+}
+.campaign-switcher {
+  position: absolute;
+  bottom: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  padding: 7px;
+  border-radius: 40px;
+  background: #f5f2eeed;
+}
+.campaign-switcher button {
+  position: relative;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 30px;
+  color: #202020;
+  background: transparent;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.campaign-switcher button + button::before {
+  content: '';
+  position: absolute;
+  height: 18px;
+  width: 1px;
+  background: #8b7d72;
+  left: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.campaign-switcher button.active {
+  background: #1b1b1b;
+  color: #fff;
+}
+.campaign-switcher button.active::before,
+.campaign-switcher button.active + button::before {
+  opacity: 0;
+}
+/* La fila entra en el hero; los cuatro marcos son siempre verticales. */
+.campaign-mosaics {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: -72px 30px 0;
+}
+.mosaic {
+  aspect-ratio: 3 / 4;
+}
+.secondary-banners {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0 0;
+}
+.secondary-banner {
+  aspect-ratio: 1.25;
+}
+.home-identity {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  margin: 0 0 18px;
+}
+.home-section {
+  padding: 28px 4.3vw 45px;
+}
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 24px;
+}
+.section-heading h2 {
+  margin: 0;
+  font:
+    400 clamp(30px, 3.4vw, 46px)/1.1 'Bodoni Moda',
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.section-heading > a {
+  display: inline-flex;
+  gap: 22px;
+  align-items: center;
+  font-size: 12px;
+  text-decoration: none;
+}
+.section-heading > a > span {
+  font-size: 20px;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 16px;
+}
+.featured {
+  padding-top: 18px;
+}
+.demo-note {
+  font-size: 10px;
+  color: #8b7d72;
+  line-height: 1.7;
+  text-align: center;
+  margin: 35px 0 0;
+}
+.pickup {
+  padding: 45px 5vw 38px;
+  text-align: center;
+  background: #f3e8de;
+}
+.pickup-intro > p {
+  margin: 0 0 12px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #8b7d72;
+}
+.pickup h2 {
+  margin: 0 0 12px;
+  font:
+    400 clamp(30px, 3.4vw, 46px) 'Bodoni Moda',
+    Georgia,
+    serif;
+}
+.pickup-intro > span {
+  font-size: 12px;
+  color: #77716d;
+}
+.pickup ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  margin: 35px 0;
+}
+.pickup li {
+  display: flex;
+  gap: 18px;
+  align-items: start;
+  justify-content: center;
+  padding: 12px 20px;
+  text-align: left;
+}
+.pickup li + li {
+  border-left: 1px solid #d3c8be;
+}
+.pickup-number {
+  font:
+    400 28px 'Bodoni Moda',
+    Georgia,
+    serif;
+  color: #8b7d72;
+}
+.pickup h3 {
+  font-size: 13px;
+  font-weight: 500;
+  margin: 4px 0 7px;
+}
+.pickup li p {
+  font-size: 12px;
+  color: var(--sienna-pickup-copy, #77716d);
+  margin: 0;
+  line-height: 1.7;
+}
+.pickup > a {
+  display: inline-flex;
+  gap: 30px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #202020;
+  text-decoration: none;
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .hero-content {
+    top: 50%;
+  }
+  .pickup li {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .hero-slide {
+    top: 30px;
+  }
+  .campaign-hero {
+    height: 76svh;
+    min-height: 640px;
+    max-height: 670px;
+  }
+  .hero-content {
+    top: 50%;
+    left: 18px;
+    right: 18px;
+  }
+  .hero-content h1 {
+    font-size: clamp(29px, 7.7vw, 45px);
+    letter-spacing: 0.01em;
+  }
+  .hero-subtitle {
+    font-size: 27px;
+    margin: 12px 0 23px;
+  }
+  .hero-cta {
+    min-width: 215px;
+    padding: 13px 19px;
+    font-size: 12px;
+  }
+  .campaign-switcher {
+    bottom: 105px;
+    max-width: calc(100% - 30px);
+    padding: 5px;
+  }
+  .campaign-switcher button {
+    padding: 10px 13px;
+    font-size: 10px;
+  }
+  .campaign-mosaics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: -60px 12px 0;
+    padding: 0;
+  }
+  .mosaic {
+    aspect-ratio: 3 / 4;
+  }
+  .home-section {
+    padding: 25px 12px 30px;
+  }
+  .section-heading {
+    gap: 15px;
+    margin-bottom: 18px;
+  }
+  .section-heading h2 {
+    font-size: 30px;
+  }
+  .section-heading > a {
+    max-width: 120px;
+    gap: 10px;
+    font-size: 10px;
+    line-height: 1.6;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 10px;
+  }
+  .pickup {
+    padding: 35px 22px;
+  }
+  .pickup h2 {
+    font-size: 35px;
+  }
+  .pickup ol {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 25px 0;
+  }
+  .pickup li {
+    justify-content: start;
+    padding: 10px 4px;
+  }
+  .pickup li + li {
+    border: 0;
+  }
+  .pickup-number {
+    min-width: 35px;
+  }
+  .demo-note {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-cta,
+  .campaign-switcher button,
+  .editorial-tile app-imagen-editorial {
+    transition: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .secondary-banners {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 20px;
+  }
+  .secondary-banner {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Contraste de la fotografía panorámica de EVERYDAY LOOKS. */
+.hero-slide[data-slide='everyday-looks']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #21160e59 0%, #21160e29 43%, transparent 76%);
+}
+
+/* Contraste de la campaña navideña COZY CLUB. */
+.hero-slide[data-slide='cozy-club']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #21160e80 0%, #21160e40 48%, transparent 85%);
+}
