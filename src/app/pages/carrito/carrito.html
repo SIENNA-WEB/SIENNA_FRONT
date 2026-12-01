@@ -1,58 +1,33 @@
-
 <section class="carrito-pagina">
-
   <header class="encabezado">
     <p class="etiqueta">SIENNA · TU COMPRA</p>
-    <h1>Mi carrito</h1>
+    <h1>SHOPPING BAG</h1>
+    <p>Bolsa de compra</p>
 
-    <p>
-      Revisa tus prendas y las variantes seleccionadas
-      antes de continuar.
-    </p>
+    <p>Revisa tus prendas y las variantes seleccionadas antes de continuar.</p>
   </header>
 
   @if (compra.articulos().length > 0) {
-
     <div class="carrito-layout">
-
       <!-- PRODUCTOS -->
       <div class="articulos">
-
         <div class="articulos-cabecera">
-          <h2>
-            Productos seleccionados
-          </h2>
+          <h2>Productos seleccionados</h2>
 
-          <span>
-            {{ compra.totalUnidades() }} unidades
-          </span>
+          <span> {{ compra.totalUnidades() }} {{ compra.totalUnidades() === 1 ? 'unidad' : 'unidades' }} </span>
         </div>
 
-        @for (
-          articulo of compra.articulos();
-          track articulo.clave
-        ) {
-
+        @for (articulo of compra.articulos(); track articulo.clave) {
           <article class="articulo">
-
             <!-- IMAGEN -->
-            <a
-              [routerLink]="['/producto', articulo.productoId]"
-              class="imagen-articulo">
-
-              <img
-                [src]="articulo.imagen"
-                [alt]="articulo.nombre"
-              />
-
+            <a [routerLink]="['/producto', articulo.productoId]" class="imagen-articulo">
+              <img [src]="articulo.imagen" [alt]="articulo.nombre" />
             </a>
 
             <!-- DATOS -->
             <div class="datos-articulo">
-
               <h3>
-                <a
-                  [routerLink]="['/producto', articulo.productoId]">
+                <a [routerLink]="['/producto', articulo.productoId]">
                   {{ articulo.nombre }}
                 </a>
               </h3>
@@ -61,22 +36,18 @@
               <p>Talla: {{ articulo.talla }}</p>
 
               <p class="precio-unitario">
-                {{
-                  articulo.precio
-                    | currency:'MXN':'symbol-narrow':'1.0-0'
-                }}
+                {{ articulo.precio | currency: 'MXN' : 'symbol-narrow' : '1.0-0' }}
                 MXN por unidad
               </p>
 
               <div class="acciones-articulo">
-
                 <div class="cantidad">
-
                   <button
                     type="button"
                     aria-label="Disminuir cantidad"
                     [disabled]="articulo.cantidad <= 1"
-                    (click)="modificarCantidad(articulo, -1)">
+                    (click)="modificarCantidad(articulo, -1)"
+                  >
                     −
                   </button>
 
@@ -87,38 +58,27 @@
                   <button
                     type="button"
                     aria-label="Aumentar cantidad"
-                    [disabled]="
-                      articulo.cantidad >=
-                      compra.stockDisponible(articulo)
-                    "
-                    (click)="modificarCantidad(articulo, 1)">
+                    [disabled]="articulo.cantidad >= compra.stockDisponible(articulo)"
+                    (click)="modificarCantidad(articulo, 1)"
+                  >
                     +
                   </button>
-
                 </div>
 
-                <button
-                  type="button"
-                  class="eliminar"
-                  (click)="eliminarArticulo(articulo.clave)">
+                <button type="button" class="eliminar" (click)="eliminarArticulo(articulo.clave)">
                   Eliminar
                 </button>
-
               </div>
-
             </div>
 
             <!-- IMPORTE -->
             <p class="importe">
               {{
-                articulo.precio * articulo.cantidad
-                  | currency:'MXN':'symbol-narrow':'1.0-0'
+                articulo.precio * articulo.cantidad | currency: 'MXN' : 'symbol-narrow' : '1.0-0'
               }}
               MXN
             </p>
-
           </article>
-
         }
 
         @if (mensaje()) {
@@ -127,15 +87,11 @@
           </p>
         }
 
-        <a routerLink="/catalogo" class="seguir-comprando">
-          ← SEGUIR COMPRANDO
-        </a>
-
+        <a routerLink="/catalogo" class="seguir-comprando"> ← SEGUIR COMPRANDO </a>
       </div>
 
       <!-- RESUMEN -->
       <aside class="resumen">
-
         <p class="etiqueta">RESUMEN DE COMPRA</p>
 
         <h2>Tu pedido</h2>
@@ -148,68 +104,39 @@
         <div class="resumen-fila">
           <span>Subtotal</span>
           <span>
-            {{
-              compra.subtotal()
-                | currency:'MXN':'symbol-narrow':'1.0-0'
-            }}
+            {{ compra.subtotal() | currency: 'MXN' : 'symbol-narrow' : '1.0-0' }}
             MXN
           </span>
         </div>
 
         <div class="resumen-fila">
           <span>Recolección en sucursal</span>
-          <span>Sin cargo de envío</span>
+          <span>Sin costo</span>
         </div>
 
         <div class="resumen-total">
           <span>Total</span>
           <strong>
-            {{
-              compra.total()
-                | currency:'MXN':'symbol-narrow':'1.0-0'
-            }}
+            {{ compra.total() | currency: 'MXN' : 'symbol-narrow' : '1.0-0' }}
             MXN
           </strong>
         </div>
 
-        <p class="nota">
-          Compra de demostración académica.
-          No hay pagos ni pedidos reales.
-        </p>
+        <p class="nota">Compra de demostración académica. No hay pagos ni pedidos reales.</p>
 
-        <a
-          routerLink="/checkout"
-          class="continuar">
-          CONTINUAR AL CHECKOUT →
-        </a>
+        <a routerLink="/checkout" class="continuar"> CONTINUAR AL CHECKOUT → </a>
 
-        <p class="nota">
-          La pantalla de checkout se conectará
-          en la siguiente etapa de U2-14.
-        </p>
 
       </aside>
-
     </div>
-
   } @else {
-
     <!-- CARRITO VACÍO -->
     <div class="carrito-vacio">
+      <h2>Tu bolsa está vacía</h2>
 
-      <h2>Tu carrito está vacío</h2>
+      <p>Explora nuestra colección y selecciona las prendas que más te gusten.</p>
 
-      <p>
-        Explora nuestra colección y selecciona
-        las prendas que más te gusten.
-      </p>
-
-      <a routerLink="/catalogo">
-        EXPLORAR CATÁLOGO →
-      </a>
-
+      <a routerLink="/catalogo"> EXPLORAR CATÁLOGO → </a>
     </div>
-
   }
-
 </section>

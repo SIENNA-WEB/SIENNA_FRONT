@@ -1,224 +1,226 @@
-
 @if (producto(); as p) {
-
+  <nav class="product-breadcrumb" aria-label="Ruta de navegación">
+    <a routerLink="/">Inicio</a><span>/</span
+    ><a routerLink="/catalogo" [queryParams]="{ categoria: p.categoria }">{{ p.categoria }}</a
+    ><span>/</span><span>{{ p.nombre }}</span>
+  </nav>
   <section class="detalle">
-
-    <!-- GALERÍA -->
-    <div class="galeria">
-
-      <div class="imagen-principal">
-
-        @if (imagenActiva(); as imagen) {
-          <img
-            [src]="imagen.src"
-            [alt]="imagen.alt"
-          />
-        } @else {
-          <div class="sin-fotografia">
-            Fotografía no disponible
-          </div>
-        }
-
-      </div>
-
+    <div class="galeria" [class.galeria-unica]="imagenesVisibles().length <= 1">
       @if (imagenesVisibles().length > 1) {
-
-        <div class="miniaturas">
-
-          @for (
-            imagen of imagenesVisibles();
-            track imagen.src;
-            let i = $index
-          ) {
-
-            <button
-              type="button"
-              [class.activa]="indiceImagen() === i"
-              [attr.aria-pressed]="indiceImagen() === i"
-              [attr.aria-label]="'Ver fotografía ' + (i + 1)"
-              (click)="seleccionarImagen(i)">
-
-              <img
-                [src]="imagen.src"
-                [alt]="imagen.alt"
-              />
-
-            </button>
-
-          }
-
-        </div>
-
+      <div class="miniaturas" aria-label="Fotografías del producto">
+        @for (imagen of imagenesVisibles(); track imagen.vista; let i = $index) {
+          <button
+            type="button"
+            [class.activa]="indiceImagen() === i"
+            [attr.aria-pressed]="indiceImagen() === i"
+            [attr.aria-label]="
+              'Ver fotografía ' + imagen.nombre
+            "
+            (click)="seleccionarImagen(i)"
+          >
+            <img [src]="imagen.src" [alt]="imagen.alt" /><span>{{ imagen.nombre }}</span>
+          </button>
+        }
+      </div>
       }
-
-      <p class="nota-demo">
-        Fotografías de demostración académica.
-      </p>
-
+      <div class="imagen-principal">
+        @if (imagenActiva(); as imagen) {
+          <img [src]="imagen.src" [alt]="imagen.alt" />
+        } @else {
+          <img src="/imagenes/sin-imagen.svg" [alt]="'Fotografía pendiente de ' + p.nombre" />
+          <p class="photo-pending">Fotografía de este color en preparación</p>
+        }
+        <span class="gallery-label">SIENNA / {{ p.categoria }}</span>
+        @if (imagenesVisibles().length > 1) {
+          <span class="gallery-counter"
+            >{{ indiceImagen() + 1 }} / {{ imagenesVisibles().length }}</span
+          >
+        }
+      </div>
     </div>
-
-    <!-- INFORMACIÓN DEL PRODUCTO -->
     <div class="informacion">
-
-      <a routerLink="/catalogo" class="volver">
-        ← Volver al catálogo
-      </a>
-
-      <p class="categoria">
-        {{ p.categoria }}
-      </p>
-
-      <h1>{{ p.nombre }}</h1>
-
+      <a routerLink="/catalogo" class="volver">← Volver a la colección</a>
+      <p class="categoria">{{ p.categoria }} / COLECCIÓN SIENNA</p>
+      <div class="product-heading">
+        <h1>{{ p.nombre }}</h1>
+        <button
+          type="button"
+          class="favorite-toggle"
+          [attr.aria-pressed]="favorito()"
+          [attr.aria-label]="favorito() ? 'Retirar de favoritos' : 'Guardar en favoritos'"
+          (click)="toggleFavorito()"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="1.2"
+            [attr.fill]="favorito() ? 'currentColor' : 'none'"
+            aria-hidden="true"
+          >
+            <path
+              d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"
+            />
+          </svg>
+        </button>
+      </div>
       <p class="precio">
-        {{
-          p.precio | currency:'MXN':'symbol-narrow':'1.0-0'
-        }}
-        MXN
+        {{ p.precio | currency: 'MXN' : 'symbol-narrow' : '1.0-0' }} <span>MXN</span>
       </p>
 
-      <p class="descripcion">
-        {{ p.descripcion }}
-      </p>
-
-      <!-- COLOR -->
-      <div class="selector">
-        <h2>Color</h2>
-
-        <div class="opciones">
-
+      <div class="selector color-selector">
+        <h2>
+          Color <span>{{ colorSeleccionado() || 'Selecciona un color' }}</span>
+        </h2>
+        <div class="color-options">
           @for (color of colores(); track color) {
-
             <button
               type="button"
               [class.seleccionado]="colorSeleccionado() === color"
+              [style.--swatch]="colorPrenda(color)"
               [attr.aria-pressed]="colorSeleccionado() === color"
-              (click)="seleccionarColor(color)">
-
-              {{ color }}
-
-            </button>
-
+              [attr.aria-label]="'Seleccionar color ' + color"
+              [title]="color"
+              (click)="seleccionarColor(color)"
+            ></button>
           }
-
         </div>
       </div>
-
-      <!-- TALLA -->
-      <div class="selector">
-        <h2>Talla</h2>
-
+      <div class="selector size-selector">
+        <h2>
+          Talla <span>{{ tallaSeleccionada() || 'Elige tu talla' }}</span>
+        </h2>
         <div class="opciones">
-
           @for (talla of tallas(); track talla) {
-
             <button
               type="button"
               [class.seleccionado]="tallaSeleccionada() === talla"
+              [disabled]="!!colorSeleccionado() && !tallaExiste(talla)"
               [attr.aria-pressed]="tallaSeleccionada() === talla"
-              (click)="seleccionarTalla(talla)">
-
+              (click)="seleccionarTalla(talla)"
+            >
               {{ talla }}
-
             </button>
-
           }
-
         </div>
       </div>
-
-      <!-- DISPONIBILIDAD -->
       <div class="disponibilidad" aria-live="polite">
-
         @if (!colorSeleccionado() || !tallaSeleccionada()) {
           Selecciona una talla y un color.
         } @else if (!variante()) {
           Esta combinación de talla y color no existe.
         } @else if (existencia() > 0) {
-          Disponible: {{ existencia() }} unidades de ejemplo.
+          <i aria-hidden="true"></i> Disponible para compra.
         } @else {
           Esta combinación está agotada.
         }
-
       </div>
-
-      <!-- CANTIDAD -->
-      <div class="selector">
-        <h2>Cantidad</h2>
-
-        <div class="cantidad">
-
+      <div class="purchase-actions">
+        <div class="cantidad" role="group" aria-label="Cantidad">
           <button
             type="button"
             aria-label="Disminuir cantidad"
             [disabled]="cantidad() <= 1"
-            (click)="cambiarCantidad(-1)">
-            −
-          </button>
-
-          <span>{{ cantidad() }}</span>
-
-          <button
+            (click)="cambiarCantidad(-1)"
+          >
+            −</button
+          ><span>{{ cantidad() }}</span
+          ><button
             type="button"
             aria-label="Aumentar cantidad"
             [disabled]="!variante() || cantidad() >= existencia()"
-            (click)="cambiarCantidad(1)">
+            (click)="cambiarCantidad(1)"
+          >
             +
           </button>
-
+        </div>
+        <button
+          type="button"
+          class="agregar"
+          [disabled]="!puedeAgregar()"
+          (click)="simularAgregado()"
+        >
+          Añadir a la bolsa <span>↗</span>
+        </button>
+      </div>
+      @if (mensaje()) {
+        <p class="mensaje" role="status">{{ mensaje() }}</p>
+      }
+      @if (p.demo) {
+        <p class="nota-demo">Producto demo · compra y disponibilidad ilustrativas.</p>
+      }
+      <div class="pickup-info">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 10v11h16V10M3 10l2-7h14l2 7H3ZM9 21v-7h6v7M3 10a3 3 0 0 0 4.5 0 3 3 0 0 0 4.5 0 3 3 0 0 0 4.5 0 3 3 0 0 0 4.5 0"
+          />
+        </svg>
+        <div>
+          <h2>Compra online. Recoge en sucursal.</h2>
+          <p>Te esperamos cuando tu pedido esté listo.</p>
         </div>
       </div>
-
-      <!-- CARRITO -->
-      <button
-        type="button"
-        class="agregar"
-        [disabled]="!puedeAgregar()"
-        (click)="simularAgregado()">
-
-        AGREGAR AL CARRITO · DEMO
-
-      </button>
-
-      @if (mensaje()) {
-        <p class="mensaje" role="status">
-          {{ mensaje() }}
-        </p>
-      }
-
-      <!-- MODALIDAD DE ENTREGA -->
-      <div class="informacion-extra">
-
-        <h2>
-          Compra en línea y recolección en sucursal
-        </h2>
-
+      <details class="product-accordion">
+        <summary>Descripción <span>+</span></summary>
+        <p class="descripcion">{{ p.descripcion }}</p>
+      </details>
+      <details class="product-accordion">
+        <summary>Composición <span>+</span></summary>
         <p>
-          Los pedidos de SIENNA se realizan en línea
-          y se recogen en la sucursal establecida.
-          No contamos con envío a domicilio en este prototipo.
+          {{ p.composicion || 'La composición de esta prenda está pendiente de confirmación.' }}
         </p>
-
-      </div>
-
+      </details>
+      <details class="product-accordion">
+        <summary>Guía de tallas <span>+</span></summary>
+        <p>Tallas de esta prenda: {{ p.tallas.join(' / ') }}.</p>
+        <p>
+          {{
+            p.guiaTallas ||
+              'Las medidas específicas aún no están disponibles. Consulta la talla con el personal de sucursal antes de comprar.'
+          }}
+        </p>
+      </details>
+      <details class="product-accordion">
+        <summary>Recolección en sucursal <span>+</span></summary>
+        <p>
+          Completa tu compra en línea y recoge tu pedido en la sucursal establecida. Consulta el
+          estado desde Mis pedidos antes de acudir.
+        </p>
+        <a routerLink="/pedidos">Consultar mis pedidos ↗</a>
+      </details>
     </div>
-
   </section>
-
+  <section class="related-products" aria-labelledby="related-title">
+    <div class="related-heading">
+      <div>
+        <p class="categoria">Productos relacionados</p>
+        <h2 id="related-title">YOU MAY ALSO LIKE</h2>
+      </div>
+      <a routerLink="/catalogo">Ver la colección ↗</a>
+    </div>
+    <div class="related-grid">
+      @for (rel of relacionados(); track rel.id) {
+        <app-producto-card
+          [product]="rel"
+          [image]="rel.imagenes[0]?.src ?? '/imagenes/sin-imagen.svg'"
+          [alt]="rel.imagenes[0]?.alt ?? 'Imagen de ' + rel.nombre"
+          [available]="rel.variantes.some((v) => v.disponible)"
+          [colorNames]="rel.color"
+          [sizeNames]="rel.tallas.join(' / ')"
+        />
+      }
+    </div>
+  </section>
 } @else {
-
   <section class="sin-producto">
-
+    <p class="categoria">SIENNA / COLECCIÓN</p>
     <h1>Producto no encontrado</h1>
-
-    <p>
-      El producto solicitado no existe en nuestro catálogo.
-    </p>
-
-    <a routerLink="/catalogo">
-      Volver al catálogo
-    </a>
-
+    <p>El producto solicitado no existe en nuestro catálogo.</p>
+    <a routerLink="/catalogo">Explorar la colección ↗</a>
   </section>
-
 }

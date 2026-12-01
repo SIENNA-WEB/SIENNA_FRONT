@@ -1,5 +1,8 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap');
+@use './styles/fonts';
+@use './styles/home-navigation';
+@use './styles/fall-winter';
+@use './styles/commercial-navigation';
+@use './styles/commerce-polish';
 
 * {
   box-sizing: border-box;
@@ -13,7 +16,7 @@ body {
   margin: 0;
   background: #ffffff;
   color: #202020;
-  font-family: "DM Sans", Arial, sans-serif;
+  font-family: 'DM Sans', Arial, sans-serif;
 }
 
 button,

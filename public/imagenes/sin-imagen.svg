@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Imagen de producto pendiente">
+  <rect width="800" height="1000" fill="#f5f2ee"/>
+  <text x="400" y="100" text-anchor="middle" fill="#8b7d72" font-family="Arial,sans-serif" font-size="14" letter-spacing="6">SIENNA / COLECCIÓN</text>
+  <text x="400" y="650" text-anchor="middle" fill="#e8e2dc" font-family="Georgia,serif" font-style="italic" font-size="460">S.</text>
+  <path d="M370 798h60" fill="none" stroke="#8b7d72" stroke-width="1"/>
+  <text x="400" y="850" text-anchor="middle" fill="#8b7d72" font-family="Arial,sans-serif" font-size="17" letter-spacing="1">Fotografía en preparación</text>
+</svg>

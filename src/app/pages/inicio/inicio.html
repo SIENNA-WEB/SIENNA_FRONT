@@ -1,0 +1,154 @@
+<div class="home" [attr.data-home]="home().id">
+  <section class="campaign-hero" aria-labelledby="home-title">
+    @for (c of campaigns; track c.id; let i = $index) {
+      <div
+        class="hero-slide"
+        [class.is-active]="activeCampaign() === i"
+        [attr.aria-hidden]="activeCampaign() !== i"
+        [attr.data-slide]="c.id"
+      >
+        <app-imagen-editorial
+          [image]="c.hero"
+          [priority]="true"
+          (loaded)="imagenHeroCargada(c.id, $event)"
+        />
+      </div>
+    }
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div
+      class="hero-content"
+      [class.hero-content--provisional]="provisionalCampaign()"
+      id="campaign-content"
+      role="tabpanel"
+      [attr.aria-labelledby]="'campaign-tab-' + activeCampaign()"
+    >
+      @if (home().categoria) {
+        <p class="home-identity">{{ home().identidad }}</p>
+      }
+      <h1 id="home-title">{{ campaign().titulo }}</h1>
+      <p class="hero-subtitle">{{ campaign().subtitulo }}</p>
+      <a class="hero-cta" routerLink="/catalogo" [queryParams]="campaign().query"
+        >{{ campaign().cta }} <span aria-hidden="true">→</span></a
+      >
+      @if (campaign().pendiente) {
+        <p class="campaign-pending">{{ campaign().pendiente }}</p>
+      }
+    </div>
+    <div
+      class="campaign-switcher"
+      role="tablist"
+      aria-label="Campañas SIENNA"
+      (keydown)="navegarCampanias($event)"
+    >
+      @for (c of campaigns; track c.id; let i = $index) {
+        <button
+          type="button"
+          role="tab"
+          [id]="'campaign-tab-' + i"
+          [attr.data-campaign-index]="i"
+          [attr.aria-selected]="activeCampaign() === i"
+          aria-controls="campaign-content"
+          [attr.tabindex]="activeCampaign() === i ? 0 : -1"
+          [class.active]="activeCampaign() === i"
+          (click)="seleccionarCampania(i)"
+        >
+          {{ c.etiqueta }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <nav class="campaign-mosaics" aria-label="Explorar la campaña">
+    @for (tile of campaign().mosaicos; track tile.imagen.src) {
+      <app-editorial-enlace class="mosaic" [tile]="tile" />
+    }
+  </nav>
+
+  <section class="secondary-banners" aria-label="Selecciones editoriales">
+    @for (tile of home().banners; track tile.imagen.src) {
+      <app-editorial-enlace class="secondary-banner" [tile]="tile" />
+    }
+  </section>
+
+  <section class="home-section arrivals" aria-labelledby="arrivals-title">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">Novedades</p>
+        <h2 id="arrivals-title">NEW IN</h2>
+      </div>
+      <a routerLink="/catalogo" [queryParams]="catalogQuery()"
+        >Ver novedades <span aria-hidden="true">→</span></a
+      >
+    </div>
+    <div class="product-grid">
+      @for (p of novedades; track p.id) {
+        <app-producto-card
+          [product]="p"
+          [image]="image(p)"
+          [alt]="imageAlt(p)"
+          [available]="available(p)"
+          [colorNames]="colors(p)"
+          [sizeNames]="sizes(p)"
+        />
+      }
+    </div>
+  </section>
+  <section class="home-section featured" aria-labelledby="featured-title">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">Productos destacados</p>
+        <h2 id="featured-title">MUST HAVE</h2>
+      </div>
+      <a routerLink="/catalogo" [queryParams]="catalogQuery()"
+        >Ver la selección <span aria-hidden="true">→</span></a
+      >
+    </div>
+    <div class="product-grid">
+      @for (p of destacados; track p.id) {
+        <app-producto-card
+          [product]="p"
+          [image]="image(p)"
+          [alt]="imageAlt(p)"
+          [available]="available(p)"
+          [colorNames]="colors(p)"
+          [sizeNames]="sizes(p)"
+        />
+      }
+    </div>
+    <p class="demo-note">
+      Catálogo de demostración · precios ilustrativos y fotografías editoriales provisionales.
+    </p>
+  </section>
+
+  <section class="pickup" aria-labelledby="pickup-title">
+    <div class="pickup-intro">
+      <p>LA EXPERIENCIA SIENNA</p>
+      <h2 id="pickup-title">Tu estilo, a un paso.</h2>
+      <span>Compra en línea y recoge en nuestra única sucursal.</span>
+    </div>
+    <ol>
+      <li>
+        <span class="pickup-number">01</span>
+        <div>
+          <h3>Elige en línea</h3>
+          <p>Encuentra tu prenda, talla y color.</p>
+        </div>
+      </li>
+      <li>
+        <span class="pickup-number">02</span>
+        <div>
+          <h3>Paga en línea</h3>
+          <p>Completa tu compra desde donde estés.</p>
+        </div>
+      </li>
+      <li>
+        <span class="pickup-number">03</span>
+        <div>
+          <h3>Recoge en sucursal</h3>
+          <p>Consulta tu pedido y recoge cuando esté listo.</p>
+        </div>
+      </li>
+    </ol>
+    <a routerLink="/pedidos">Consultar mis pedidos <span aria-hidden="true">→</span></a>
+  </section>
+</div>
