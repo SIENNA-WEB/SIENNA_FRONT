@@ -1,20 +1,5 @@
 export type CategoriaProducto = 'Mujer' | 'Hombre' | 'Infantil';
-export type SubcategoriaProducto =
-  | 'vestidos'
-  | 'blusas'
-  | 'pantalones'
-  | 'faldas'
-  | 'camisas'
-  | 'tops'
-  | 'punto'
-  | 'shorts'
-  | 'playeras'
-  | 'sobrecamisas'
-  | 'polos'
-  | 'sudaderas'
-  | 'bermudas'
-  | 'conjuntos';
-
+export type SubcategoriaProducto = string;
 export interface SubcategoriaCatalogo {
   id: SubcategoriaProducto;
   nombre: string;

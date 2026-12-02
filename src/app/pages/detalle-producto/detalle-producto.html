@@ -64,7 +64,7 @@
         </button>
       </div>
       <p class="precio">
-        {{ p.precio | currency: 'MXN' : 'symbol-narrow' : '1.0-0' }} <span>MXN</span>
+        {{ (variante()?.precio ?? p.precio) | currency: 'MXN' : 'symbol-narrow' : '1.0-0' }} <span>MXN</span>
       </p>
 
       <div class="selector color-selector">

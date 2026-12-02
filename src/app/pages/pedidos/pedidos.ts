@@ -11,5 +11,7 @@ import { CompraDemoService } from '../../services/compra-demo.service';
   styleUrl: './pedidos.scss',
 })
 export class Pedidos {
+  readonly estados = ['Recibido','En preparación','Listo para recoger','Entregado'];
+  paso(estado:string){return this.estados.indexOf(estado);}
   readonly compra = inject(CompraDemoService);
 }

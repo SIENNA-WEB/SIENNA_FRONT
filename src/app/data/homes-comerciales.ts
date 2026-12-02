@@ -321,7 +321,7 @@ export const HOMES_COMERCIALES: Record<HomeId, HomeComercial> = {
 };
 
 /** Selección editorial local, sin fechas, ventas ni popularidad inventadas. */
-export function seleccionHome(home: HomeComercial) {
-  const pool = PRODUCTOS_DEMO.filter((p) => p.categoria === home.categoria);
+export function seleccionHome(home: HomeComercial, productos = PRODUCTOS_DEMO) {
+  const pool = productos.filter((p) => p.categoria === home.categoria);
   return { novedades: pool.slice(0, 4), destacados: pool.slice(4, 12) };
 }

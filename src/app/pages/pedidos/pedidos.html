@@ -31,22 +31,12 @@
           <h3>Seguimiento para recolección</h3>
 
           <ol>
-            <li class="actual">
-              <strong>Pedido recibido</strong>
-              <span>Confirmación simulada registrada</span>
-            </li>
-            <li>
-              <strong>En preparación</strong>
-              <span>Pendiente</span>
-            </li>
-            <li>
-              <strong>Listo para recoger</strong>
-              <span>Pendiente</span>
-            </li>
-            <li>
-              <strong>Entregado en sucursal</strong>
-              <span>Pendiente</span>
-            </li>
+            @for (estado of estados; track estado; let i = $index) {
+              <li [class.actual]="paso(pedido.estado)>=i">
+                <strong>{{estado==='Entregado'?'Entregado en sucursal':estado}}</strong>
+                <span>{{paso(pedido.estado)>i?'Completado':paso(pedido.estado)===i?'Estado actual':'Pendiente'}}</span>
+              </li>
+            }
           </ol>
         </div>
 

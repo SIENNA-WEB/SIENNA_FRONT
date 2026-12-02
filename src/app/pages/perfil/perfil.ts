@@ -1,10 +1,10 @@
+import { CatalogoGestionDemoService } from '../../services/catalogo-gestion-demo.service';
 
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import {
-  PRODUCTOS_DEMO,
   ProductoDemo,
 } from '../../data/productos-demo';
 
@@ -17,6 +17,7 @@ type Categoria = ProductoDemo['categoria'];
   styleUrl: './perfil.scss',
 })
 export class Perfil {
+  private readonly catalogoGestion = inject(CatalogoGestionDemoService);
   // Datos ficticios. No existe una sesión autenticada.
   readonly nombre = signal('Cliente de ejemplo');
   readonly correo = signal('cliente@ejemplo.com');
@@ -38,19 +39,19 @@ export class Perfil {
   readonly favoritosIds = signal<number[]>([1]);
 
   readonly favoritos = computed(() =>
-    PRODUCTOS_DEMO.filter(producto =>
+    this.catalogoGestion.publicados().filter(producto =>
       this.favoritosIds().includes(producto.id)
     )
   );
 
   // Historial ficticio para demostrar la interfaz.
-  readonly vistosRecientemente = PRODUCTOS_DEMO.slice(0, 2);
+  readonly vistosRecientemente = this.catalogoGestion.publicados().slice(0, 2);
 
   // Recomendación sencilla, sin inteligencia artificial.
   readonly recomendaciones = computed(() => {
     const categorias = this.categoriasSeleccionadas();
 
-    return PRODUCTOS_DEMO.filter(producto =>
+    return this.catalogoGestion.publicados().filter(producto =>
       categorias.includes(producto.categoria)
     ).slice(0, 4);
   });

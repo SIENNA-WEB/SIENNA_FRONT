@@ -1,3 +1,4 @@
+import { CatalogoGestionDemoService } from '../../services/catalogo-gestion-demo.service';
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 
@@ -5,7 +6,6 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { toSignal } from '@angular/core/rxjs-interop';
 
-import { PRODUCTOS_DEMO } from '../../data/productos-demo';
 import { CompraDemoService } from '../../services/compra-demo.service';
 import { ProductoCard } from '../../components/producto-card/producto-card';
 import { colorPrenda } from '../../utils/color-producto';
@@ -18,6 +18,7 @@ import { FavoritosDemoService } from '../../services/favoritos-demo.service';
   styleUrl: './detalle-producto.scss',
 })
 export class DetalleProducto {
+  private readonly catalogoGestion = inject(CatalogoGestionDemoService);
   readonly colorPrenda = colorPrenda;
 
   private readonly route = inject(ActivatedRoute);
@@ -33,7 +34,7 @@ export class DetalleProducto {
   readonly producto = computed(() => {
     const id = Number(this.parametros().get('id'));
 
-    return PRODUCTOS_DEMO.find((p) => p.id === id);
+    return this.catalogoGestion.publicados().find((p) => p.id === id);
   });
 
   readonly colores = computed(() => [
@@ -102,7 +103,7 @@ export class DetalleProducto {
   readonly relacionados = computed(() => {
     const producto = this.producto();
     return producto
-      ? PRODUCTOS_DEMO.filter((p) => p.id !== producto.id && p.categoria === producto.categoria)
+      ? this.catalogoGestion.publicados().filter((p) => p.id !== producto.id && p.categoria === producto.categoria)
           .sort(
             (a, b) =>
               Number(b.subcategoria === producto.subcategoria) -
