@@ -1,3 +1,4 @@
+import { ESTILOS, OCASIONES, type Estilo, type Ocasion, type TipoPrenda } from '../../data/style-studio';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -7,6 +8,8 @@ import { CatalogoGestionDemoService, ProductoEdicion, ProductoGestion } from '..
 
 @Component({selector:'app-gestion-catalogo', imports:[FormsModule,RouterLink], templateUrl:'./gestion-catalogo.html', styleUrl:'./gestion-catalogo.scss'})
 export class GestionCatalogo {
+  readonly estilosStyle=ESTILOS;readonly ocasionesStyle=OCASIONES;
+  readonly tiposStyle:{id:TipoPrenda;nombre:string}[]=[{id:'superior',nombre:'Prenda superior'},{id:'inferior',nombre:'Prenda inferior'},{id:'capa',nombre:'Capa exterior'},{id:'completa',nombre:'Vestido o conjunto completo'},{id:'otra',nombre:'No recomendar en outfits'}];
   readonly modo = input<'productos'|'inventario'>('productos');
   readonly store = inject(CatalogoGestionDemoService);
   get categorias(){return this.store.categorias();}
@@ -34,9 +37,11 @@ export class GestionCatalogo {
   readonly inventario = computed(() => this.store.variantes().filter(({producto:p,variante:v}) => (!this.filtro() || p.categoria === this.filtro()) && (!this.subfiltro()||p.subcategoria===this.subfiltro()) && (!this.estado()||(this.estado()==='agotado'?v.stock===0:this.estado()==='bajo'?v.stock>0&&v.stock<6:v.stock>=6)) && `${p.nombre} ${v.id} ${v.color} ${v.talla}`.toLowerCase().includes(this.q().trim().toLowerCase())));
   get subcategorias() {return this.categorias.find(c => c.nombre === this.borrador.categoria)?.subcategorias ?? [];}
   get colores() {return [...new Set(this.borrador.variantes.map(v=>v.color.trim()).filter(Boolean))];}
-  vacio(): ProductoEdicion {return {nombre:'',descripcion:'',categoria:'Mujer',subcategoria:this.categorias[0].subcategorias[0].id,precio:0,color:'',tallas:[],variantes:[],imagenes:[],activo:false};}
-  abrir(p?: ProductoGestion) {this.revision++; this.cargando.set(false); this.id.set(p?.id ?? null); this.borrador = p ? {...p, tallas:[...p.tallas], variantes:p.variantes.map(v=>({...v})), imagenes:p.imagenes.map(i=>({...i}))} : this.vacio(); this.colorFoto=this.colores[0]??''; this.vistaFoto='frontal'; this.error.set(''); this.aviso.set(''); this.editando.set(true); if(!p)this.agregarVariante();}
+  vacio(): ProductoEdicion {return {nombre:'',descripcion:'',categoria:'Mujer',subcategoria:this.categorias[0].subcategorias[0].id,precio:0,color:'',tallas:[],variantes:[],imagenes:[],recomendacion:{estilos:[],ocasiones:[]},activo:false};}
+  abrir(p?: ProductoGestion) {this.revision++; this.cargando.set(false); this.id.set(p?.id ?? null); this.borrador = p ? {...p, recomendacion:{...p.recomendacion,estilos:[...(p.recomendacion?.estilos??[])],ocasiones:[...(p.recomendacion?.ocasiones??[])]}, tallas:[...p.tallas], variantes:p.variantes.map(v=>({...v})), imagenes:p.imagenes.map(i=>({...i}))} : this.vacio(); this.colorFoto=this.colores[0]??''; this.vistaFoto='frontal'; this.error.set(''); this.aviso.set(''); this.editando.set(true); if(!p)this.agregarVariante();}
   cerrar() {this.revision++; this.cargando.set(false); this.editando.set(false); this.error.set('');}
+  alternarEstilo(e:Estilo){const r=this.borrador.recomendacion??(this.borrador.recomendacion={});r.estilos=r.estilos?.includes(e)?r.estilos.filter(x=>x!==e):[...(r.estilos??[]),e];}
+  alternarOcasion(o:Ocasion){const r=this.borrador.recomendacion??(this.borrador.recomendacion={});r.ocasiones=r.ocasiones?.includes(o)?r.ocasiones.filter(x=>x!==o):[...(r.ocasiones??[]),o];}
   cambiarCategoria(c: CategoriaProducto) {this.borrador.categoria=c; this.borrador.subcategoria=this.subcategorias[0].id;}
   agregarVariante() {const v: VarianteDemo = {id:`local-${Date.now()}-${++this.secuencia}`,talla:'',color:'',precio:this.borrador.precio || 0,stock:0,disponible:false}; this.borrador.variantes.push(v);}
   quitarVariante(index:number) {this.borrador.variantes.splice(index,1);}

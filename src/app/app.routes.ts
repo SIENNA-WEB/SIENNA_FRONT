@@ -10,6 +10,10 @@ export const routes: Routes = [
   })),
 
   {
+    path: 'style-studio',
+    loadComponent: () => import('./pages/style-studio/style-studio').then(m => m.StyleStudio),
+  },
+  {
     path: 'catalogo',
     loadComponent: () => import('./pages/catalogo/catalogo').then((m) => m.Catalogo),
   },
@@ -18,6 +22,8 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/detalle-producto/detalle-producto').then((m) => m.DetalleProducto),
   },
+  { path: 'cuenta-conectada', loadComponent: () => import('./pages/cuenta-conectada/cuenta-conectada').then(m=>m.CuentaConectada) },
+  { path: 'pago-conectado', loadComponent: () => import('./pages/pago-conectado/pago-conectado').then(m=>m.PagoConectado) },
   {
     path: 'login',
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),

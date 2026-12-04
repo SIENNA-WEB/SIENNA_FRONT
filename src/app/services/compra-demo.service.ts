@@ -137,6 +137,17 @@ export class CompraDemoService {
     return null;
   }
 
+  /** Alta conjunta: valida cada pieza con las mismas reglas del carrito y revierte el lote ante un error. */
+  agregarLote(piezas: { producto: ProductoDemo; color: string; talla: string; cantidad: number }[]): string | null {
+    if (!piezas.length) return 'Selecciona al menos una prenda.';
+    const anterior = this.articulos();
+    for (const p of piezas) {
+      const error = this.agregarProducto(p.producto, p.color, p.talla, p.cantidad);
+      if (error) { this.articulosState.set(anterior); return error; }
+    }
+    return null;
+  }
+
   cambiarCantidad(
     clave: string,
     nuevaCantidad: number

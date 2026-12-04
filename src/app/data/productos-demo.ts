@@ -1,3 +1,4 @@
+import type { EtiquetasStyle } from './style-studio';
 import type { CategoriaProducto, SubcategoriaProducto } from './catalogo-taxonomia';
 export type { CategoriaProducto } from './catalogo-taxonomia';
 
@@ -24,6 +25,7 @@ export interface ProductoDemo {
   categoria: CategoriaProducto;
   subcategoria: SubcategoriaProducto;
   composicion?: string;
+  recomendacion?: EtiquetasStyle;
   guiaTallas?: string;
   precio: number;
   color: string;

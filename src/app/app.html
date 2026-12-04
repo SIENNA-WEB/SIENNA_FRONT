@@ -170,6 +170,7 @@
           >{{ home.nombre.toUpperCase() }}</a
         >
       }
+      <a class="studio-nav-link" routerLink="/style-studio" [class.active]="homeActiva('/style-studio')" [attr.aria-current]="homeActiva('/style-studio') ? 'page' : null" (click)="cerrarPaneles()"><span aria-hidden="true">✦</span> STYLE STUDIO</a>
     </nav>
   }
 
@@ -216,7 +217,7 @@
           </a>
           <p>{{ menuEditorial().descripcion }}</p>
         </div>
-        <nav class="editorial-menu__account" aria-label="Accesos adicionales"><a routerLink="/catalogo" (click)="cerrarPaneles()">Toda la colección</a><a routerLink="/pedidos" (click)="cerrarPaneles()">Mis pedidos</a></nav>
+        <nav class="editorial-menu__account" aria-label="Accesos adicionales"><a routerLink="/catalogo" (click)="cerrarPaneles()">Toda la colección</a><a routerLink="/style-studio" (click)="cerrarPaneles()">Style Studio ✦</a><a routerLink="/pedidos" (click)="cerrarPaneles()">Mis pedidos</a></nav>
       </div>
     </section>
   }
@@ -410,7 +411,7 @@
     </div>
     <div class="footer-column">
       <h2>Tu cuenta</h2>
-      <a routerLink="/login">Iniciar sesión</a><a routerLink="/perfil">Mi perfil</a
+      <a routerLink="/login">Iniciar sesión</a><a routerLink="/perfil">Mi perfil</a><a routerLink="/style-studio">Style Studio</a>
       ><a routerLink="/pedidos">Mis pedidos</a><a routerLink="/carrito">Bolsa</a>
     </div>
     <div class="footer-note">

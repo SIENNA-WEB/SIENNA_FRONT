@@ -195,6 +195,9 @@
       </details>
     </div>
   </section>
+  @if(complementos().length){
+    <section class="complete-look" aria-labelledby="complete-look-title"><div class="complete-look-copy"><p class="categoria">THE SIENNA STYLE EDIT</p><h2 id="complete-look-title">Complete the look.</h2><p>Combina esta prenda con piezas de otras categorías de tu colección.</p><a routerLink="/style-studio" [queryParams]="{producto:p.id,color:colorSeleccionado() || p.color,talla:tallaSeleccionada()}">PERSONALIZAR MI LOOK →</a></div><div class="complete-look-grid">@for(c of complementos();track c.id){<a [routerLink]="['/producto',c.id]"><img [src]="c.imagenes[0]?.src || '/imagenes/sin-imagen.svg'" [alt]="c.nombre" loading="lazy"><span>{{c.nombre}}</span></a>}</div></section>
+  }
   <section class="related-products" aria-labelledby="related-title">
     <div class="related-heading">
       <div>

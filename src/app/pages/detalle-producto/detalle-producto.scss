@@ -514,3 +514,5 @@ h1 {
 .galeria.galeria-unica {
   grid-template-columns: minmax(0, 1fr);
 }
+
+.complete-look{margin:36px 0 0;background:#f5f1ed;padding:clamp(20px,4vw,48px);display:grid;grid-template-columns:minmax(180px,.8fr) 1.5fr;gap:24px;align-items:center}.complete-look h2{font:400 clamp(30px,4vw,52px)/1.05 'Bodoni Moda',Georgia,serif;margin:8px 0}.complete-look-copy>p:not(.categoria){font-size:13px;line-height:1.7}.complete-look-copy>a{font-size:11px;letter-spacing:.1em;text-underline-offset:5px}.complete-look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.complete-look-grid a{text-decoration:none;font-size:12px}.complete-look-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;margin-bottom:8px}@media(max-width:650px){.complete-look{grid-template-columns:1fr;gap:16px}}

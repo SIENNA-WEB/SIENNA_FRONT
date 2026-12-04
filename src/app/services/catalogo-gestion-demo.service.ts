@@ -1,3 +1,4 @@
+import { ESTILOS, OCASIONES, TIPOS_PRENDA } from '../data/style-studio';
 import { Injectable, computed, signal } from '@angular/core';
 import { PRODUCTOS_DEMO, ProductoDemo, VarianteDemo } from '../data/productos-demo';
 import { CATEGORIAS_CATALOGO, CategoriaProducto } from '../data/catalogo-taxonomia';
@@ -29,6 +30,7 @@ export class CatalogoGestionDemoService {
   }
   private nextId = Math.max(0, ...PRODUCTOS_DEMO.map(p => p.id)) + 1;
   guardar(id: number | null, datos: ProductoEdicion): string | null {
+    if(datos.recomendacion && ((datos.recomendacion.tipo!==undefined&&!TIPOS_PRENDA.includes(datos.recomendacion.tipo)) || datos.recomendacion.estilos?.some(e=>!ESTILOS.includes(e)) || datos.recomendacion.ocasiones?.some(o=>!OCASIONES.includes(o)))) return 'Revisa las etiquetas de Style Studio.';
     if (!datos.nombre.trim() || !datos.descripcion.trim()) return 'Completa nombre y descripción.';
     if (!this.categorias().some(c => c.nombre === datos.categoria && c.subcategorias.some(s => s.id === datos.subcategoria))) return 'Selecciona una categoría y subcategoría válidas.';
     if (!datos.variantes.length) return 'Registra al menos una variante.';
@@ -48,7 +50,7 @@ export class CatalogoGestionDemoService {
     if(anterior?.variantes.some(v=>datos.variantes.some(x=>x.id===v.id&&(x.stock!==v.stock||x.color.trim()!==v.color||x.talla.trim()!==v.talla))))return 'Las existencias y la identidad de una variante registrada no se editan desde productos. Usa inventario o crea una nueva variante.';
     const nuevoId = id ?? this.nextId++;
     const variantes: VarianteDemo[] = datos.variantes.map(v => ({ ...v, talla: v.talla.trim(), color: v.color.trim(), disponible: v.stock > 0 }));
-    const producto: ProductoGestion = { ...datos, id: nuevoId, demo: true, nombre: datos.nombre.trim(), descripcion: datos.descripcion.trim(), variantes, tallas: [...new Set(variantes.map(v => v.talla))], color: variantes[0].color, precio: Math.min(...variantes.map(v => v.precio)), imagenes: datos.imagenes.map(i => ({ ...i })) };
+    const producto: ProductoGestion = { ...datos, recomendacion: datos.recomendacion ? {...datos.recomendacion, estilos:[...new Set(datos.recomendacion.estilos??[])], ocasiones:[...new Set(datos.recomendacion.ocasiones??[])]} : undefined, id: nuevoId, demo: true, nombre: datos.nombre.trim(), descripcion: datos.descripcion.trim(), variantes, tallas: [...new Set(variantes.map(v => v.talla))], color: variantes[0].color, precio: Math.min(...variantes.map(v => v.precio)), imagenes: datos.imagenes.map(i => ({ ...i })) };
     this.estado.update(xs => id === null ? [...xs, producto] : xs.map(p => p.id === id ? producto : p));
     for(const v of variantes.filter(v=>!anterior?.variantes.some(x=>x.id===v.id)&&v.stock>0))this.registrar(producto.nombre,v.id,0,v.stock,'Alta de variante','Administrador demo');
     return null;

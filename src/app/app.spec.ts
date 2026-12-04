@@ -33,8 +33,8 @@ describe('App', () => {
     const router = TestBed.inject(Router);
     await router.navigateByUrl('/');
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelectorAll('.commercial-navigation a')).toHaveLength(3);
-    expect([...fixture.nativeElement.querySelectorAll('.commercial-navigation a') as NodeListOf<HTMLAnchorElement>].map((a) => a.textContent?.trim())).toEqual(['MUJER', 'HOMBRE', 'INFANTIL']);
+    expect(fixture.nativeElement.querySelectorAll('.commercial-navigation a')).toHaveLength(4);
+    expect([...fixture.nativeElement.querySelectorAll('.commercial-navigation a') as NodeListOf<HTMLAnchorElement>].map((a) => a.textContent?.trim())).toEqual(['MUJER', 'HOMBRE', 'INFANTIL', '✦ STYLE STUDIO']);
     for (const ruta of ['/mujer', '/hombre', '/infantil']) {
       const link = fixture.nativeElement.querySelector(
         '.commercial-navigation a[href="' + ruta + '"]',

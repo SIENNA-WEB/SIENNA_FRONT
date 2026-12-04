@@ -8,14 +8,15 @@
 
     <p class="etiqueta">SIENNA · MI CUENTA</p>
     <h1>Mi perfil</h1>
+    <p><a routerLink="/cuenta-conectada">Seguridad de cuenta y dispositivos (integración) →</a></p>
+
 
     <p class="intro">
       Un espacio para tus datos, preferencias y prendas favoritas.
     </p>
 
     <p class="aviso-demo">
-      Vista de demostración académica. No existe una sesión
-      real ni se guardan datos permanentemente.
+      Vista de demostración académica. No existe una sesión autenticada. Las preferencias de estilo se conservan localmente durante la sesión de esta pestaña.
       Utiliza únicamente información ficticia.
     </p>
   </header>
@@ -71,58 +72,9 @@
         <h2>Mis preferencias</h2>
       </div>
 
-      <div class="grupo-preferencia">
-        <h3>Talla preferida</h3>
-
-        <div class="opciones">
-          @for (talla of tallas; track talla) {
-            <button
-              type="button"
-              [class.activa]="tallaPreferida() === talla"
-              [attr.aria-pressed]="tallaPreferida() === talla"
-              (click)="seleccionarTalla(talla)">
-              {{ talla }}
-            </button>
-          }
-        </div>
-      </div>
-
-      <div class="grupo-preferencia">
-        <h3>Color preferido</h3>
-
-        <div class="opciones">
-          @for (color of colores; track color) {
-            <button
-              type="button"
-              [class.activa]="colorPreferido() === color"
-              [attr.aria-pressed]="colorPreferido() === color"
-              (click)="seleccionarColor(color)">
-              {{ color }}
-            </button>
-          }
-        </div>
-      </div>
-
-      <div class="grupo-preferencia">
-        <h3>Categorías de interés</h3>
-
-        <div class="opciones">
-          @for (categoria of categorias; track categoria) {
-            <button
-              type="button"
-              [class.activa]="categoriasSeleccionadas().includes(categoria)"
-              [attr.aria-pressed]="categoriasSeleccionadas().includes(categoria)"
-              (click)="alternarCategoria(categoria)">
-              {{ categoria }}
-            </button>
-          }
-        </div>
-      </div>
-
-      <p class="nota">
-        Estas preferencias son simuladas. La selección de
-        categorías modifica los productos de la sección «Para ti».
-      </p>
+      @if(preferencias();as p){<div class="grupo-preferencia"><h3>{{p.categoria}} · {{p.estilos.join(' / ')}}</h3><p>Tallas: {{p.tallaSuperior}} / {{p.tallaInferior}}</p><p>Colores: {{p.colores.join(', ') || 'Sin preferencia'}}</p><p>{{p.ocasion}} · Presupuesto {{p.presupuesto | currency:'MXN':'symbol-narrow':'1.0-0'}} MXN</p></div>} @else {<p class="nota">Cuéntanos qué te gusta vestir para recibir recomendaciones en tu talla.</p>}
+      <a routerLink="/style-studio" class="boton-principal" style="display:inline-block;text-decoration:none;margin-top:18px">{{preferencias()?'EDITAR MI ESTILO':'DESCUBRIR MI ESTILO'}} →</a>
+      <p class="nota">{{studio.guardados().length}} looks guardados · Preferencias locales de esta pestaña.</p>
     </section>
 
   </div>
@@ -160,8 +112,8 @@
 
             <a [routerLink]="['/producto', producto.id]">
               <img
-                [src]="producto.imagenes[0].src"
-                [alt]="producto.imagenes[0].alt"
+                [src]="producto.imagenes[0]?.src || '/imagenes/sin-imagen.svg'"
+                [alt]="producto.imagenes[0]?.alt || producto.nombre"
                 loading="lazy"
               />
             </a>
@@ -201,13 +153,13 @@
     </div>
 
     <div class="productos-grid">
-      @for (producto of vistosRecientemente; track producto.id) {
+      @for (producto of vistosRecientemente(); track producto.id) {
         <article class="producto-card">
 
           <a [routerLink]="['/producto', producto.id]">
             <img
-              [src]="producto.imagenes[0].src"
-              [alt]="producto.imagenes[0].alt"
+              [src]="producto.imagenes[0]?.src || '/imagenes/sin-imagen.svg'"
+              [alt]="producto.imagenes[0]?.alt || producto.nombre"
               loading="lazy"
             />
           </a>
@@ -224,8 +176,7 @@
     </div>
 
     <p class="nota">
-      Esta sección muestra productos de ejemplo;
-      todavía no registra visitas reales.
+      Las prendas que consultes en esta pestaña aparecerán aquí.
     </p>
   </section>
 
@@ -239,7 +190,7 @@
     </div>
 
     <p class="nota">
-      Selección de demostración basada en tus categorías de interés.
+      Selección basada en tus preferencias de Style Studio y las variantes disponibles.
     </p>
 
     @if (recomendaciones().length > 0) {
@@ -250,8 +201,8 @@
 
             <a [routerLink]="['/producto', producto.id]">
               <img
-                [src]="producto.imagenes[0].src"
-                [alt]="producto.imagenes[0].alt"
+                [src]="producto.imagenes[0]?.src || '/imagenes/sin-imagen.svg'"
+                [alt]="producto.imagenes[0]?.alt || producto.nombre"
                 loading="lazy"
               />
             </a>
@@ -280,7 +231,7 @@
       </div>
     } @else {
       <p class="vacio">
-        Selecciona alguna categoría de interés para ver productos.
+        Completa Style Studio o ajusta tus preferencias para descubrir productos disponibles.
       </p>
     }
   </section>

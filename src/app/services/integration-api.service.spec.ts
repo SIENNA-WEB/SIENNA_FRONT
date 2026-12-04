@@ -1,0 +1,30 @@
+import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { IntegrationApi, urlCheckoutSegura } from './integration-api.service';
+
+describe('Integración Laravel: sesión y checkout seguro',()=>{
+  let api:IntegrationApi; let http:HttpTestingController;
+  beforeEach(()=>{TestBed.configureTestingModule({providers:[provideHttpClient(),provideHttpClientTesting()]});api=TestBed.inject(IntegrationApi);http=TestBed.inject(HttpTestingController);});
+  afterEach(()=>http.verify());
+  async function login(role='customer'){
+    const p=api.entrar('cliente@example.com','password-prueba');
+    http.expectOne('/api/v1/auth/login').flush({token:'token-prueba'});
+    await new Promise<void>(resolve=>setTimeout(resolve,0));
+    const me=http.expectOne('/api/v1/auth/me');expect(me.request.headers.get('Authorization')).toBe('Bearer token-prueba');
+    me.flush({id:1,name:'Cliente',email:'cliente@example.com',role});await p;
+  }
+  it('no abre sesión cuando solo existe un challenge MFA',async()=>{
+    const p=api.entrar('cliente@example.com','password-prueba');http.expectOne('/api/v1/auth/login').flush({mfa_required:true,challenge_id:'c1',token:'no-usar'});await p;
+    expect(api.cuenta()).toBeNull();expect(api.mfaPendiente()).toBe(true);await expect(api.carrito()).rejects.toThrow();
+    const v=api.verificarMfa('123456');const r=http.expectOne('/api/v1/auth/mfa/verify');expect(r.request.body).toEqual({challenge_id:'c1',code:'123456'});r.flush({token:'token-final'});await new Promise<void>(resolve=>setTimeout(resolve,0));http.expectOne('/api/v1/auth/me').flush({id:1,name:'Cliente',email:'cliente@example.com',role:'customer'});await v;expect(api.esCliente()).toBe(true);expect(api.mfaPendiente()).toBe(false);
+  });
+  it('no consulta configuración MFA sin autenticación',async()=>{await expect(api.mfaEstado()).rejects.toThrow();http.expectNone('/api/v1/auth/mfa/status');});
+  it('solicita alta MFA con contraseña y valida el código únicamente en Laravel',async()=>{await login();const p=api.mfaIniciar('prueba');const r=http.expectOne('/api/v1/auth/mfa/setup');expect(r.request.body).toEqual({password:'prueba'});expect(r.request.headers.get('Authorization')).toBe('Bearer token-prueba');r.flush({qr_png_base64:'iVBORw0KGgoAAAA'});await p;const c=api.mfaConfirmar('123456');const v=http.expectOne('/api/v1/auth/mfa/confirm');expect(v.request.body).toEqual({code:'123456'});v.flush({enabled:true,recovery_codes:['test-code']});expect((await c).enabled).toBe(true);});
+  it('envía código de recuperación sin emitir sesión local por adelantado',async()=>{const p=api.entrar('cliente@example.com','password-prueba');http.expectOne('/api/v1/auth/login').flush({mfa_required:true,challenge_id:'c1'});await p;const v=api.verificarMfa('recovery-test',true);const r=http.expectOne('/api/v1/auth/mfa/verify');expect(r.request.body).toEqual({challenge_id:'c1',recovery_code:'recovery-test'});expect(api.cuenta()).toBeNull();r.flush({message:'Invalid'},{status:422,statusText:'Unprocessable Entity'});await expect(v).rejects.toBeDefined();expect(api.cuenta()).toBeNull();});
+  it('no admite cuenta de empleado en checkout',async()=>{await login('employee');await expect(api.preparar()).rejects.toThrow();http.expectNone('/api/v1/orders/prepare');});
+  it('envía preparación pickup sin importes ni artículos demo',async()=>{await login();const p=api.preparar();const r=http.expectOne('/api/v1/orders/prepare');expect(r.request.body).toEqual({delivery_method:'pickup'});r.flush({order_ref:'P-1',pending:true});expect((await p).order_ref).toBe('P-1');});
+  it('consulta el estado oficial y elimina sesión al recibir 401',async()=>{await login();const p=api.estado('P-1');http.expectOne('/api/v1/orders/P-1/status').flush({message:'Unauthenticated'},{status:401,statusText:'Unauthorized'});await expect(p).rejects.toBeDefined();expect(api.cuenta()).toBeNull();});
+  it('consulta estado sin enviar indicación de pago confirmado',async()=>{await login();const p=api.estado('P-1');const r=http.expectOne('/api/v1/orders/P-1/status');expect(r.request.method).toBe('GET');r.flush({status:'pending',payment_status:'pending'});expect((await p).payment_status).toBe('pending');});
+  it('rechaza redirecciones a dominios ajenos o HTTP',()=>{expect(urlCheckoutSegura('https://sienna.myshopify.com/checkouts/a')).toContain('myshopify.com');for(const u of ['http://sienna.myshopify.com/a','https://myshopify.com.evil.example/a','https://evil.example/?checkout=shop.app','javascript:alert(1)','https://x@shop.app/a'])expect(()=>urlCheckoutSegura(u)).toThrow();});
+});
