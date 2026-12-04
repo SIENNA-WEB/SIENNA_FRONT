@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { AccesoDemoService } from './services/acceso-demo.service';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { App } from './app';
@@ -7,9 +9,10 @@ import { CatalogoGestionDemoService } from './services/catalogo-gestion-demo.ser
 
 describe('Backoffice: navegación y datos de demostración', () => {
   beforeEach(async () => {
-    await TestBed.configureTestingModule({imports:[App],providers:[provideRouter(routes)]}).compileComponents();
+    await TestBed.configureTestingModule({imports:[App],providers:[provideRouter(routes),provideHttpClient()]}).compileComponents();
   });
   async function abrir(ruta: string) {
+    TestBed.inject(AccesoDemoService).entrar(ruta.startsWith('/administracion')?'admin':'employee');
     const fixture = TestBed.createComponent(App);
     const router = TestBed.inject(Router);
     await router.navigateByUrl(ruta);

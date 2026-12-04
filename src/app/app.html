@@ -379,7 +379,7 @@
       </nav>
       <div class="bo-side-bottom">
         <a class="bo-account" [routerLink]="esAdmin() ? '/administracion/perfil' : '/personal/perfil'" title="Mi perfil"><span class="bo-avatar">{{esAdmin() ? 'AD' : 'ST'}}</span><span class="bo-nav-label"><b>{{esAdmin() ? 'Administrador' : 'Personal de tienda'}}</b><small>Cuenta demo</small></span></a>
-        <a class="bo-exit" routerLink="/login" title="Salir de la demostración"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-4-4 4 4-4 4"/></svg><span class="bo-nav-label">Salir del panel</span></a>
+        <button type="button" class="bo-exit" (click)="salirPanel()" [disabled]="cerrandoPanel()" title="Salir del panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 4H4v16h6M9 12h12m-4-4 4 4-4 4"/></svg><span class="bo-nav-label">Salir del panel</span></button>
       </div>
     </aside>
   }

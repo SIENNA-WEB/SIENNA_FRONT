@@ -1,3 +1,5 @@
+import { AccesoDemoService } from './services/acceso-demo.service';
+import { IntegrationApi } from './services/integration-api.service';
 import { CatalogoGestionDemoService } from './services/catalogo-gestion-demo.service';
 import { CurrencyPipe } from '@angular/common';
 import { afterNextRender, type AfterRenderRef, Component, computed, ElementRef, HostListener, inject, Injector, signal } from '@angular/core';
@@ -45,6 +47,17 @@ export class App {
   }
   esOperativo(): boolean {
     return this.esPersonal() || this.esAdmin();
+  }
+  readonly cerrandoPanel = signal(false);
+  async salirPanel(): Promise<void> {
+    if(this.cerrandoPanel()) return;
+    this.cerrandoPanel.set(true);
+    this.injector.get(AccesoDemoService).salir();
+    const api=this.injector.get(IntegrationApi);
+    let fallo=false;
+    try { if(api.cuenta()) await api.salir(); } catch { fallo=true; }
+    finally { this.cerrandoPanel.set(false); }
+    await this.router.navigate(['/cuenta-conectada'], {queryParams: fallo ? {salida:'no-confirmada'} : {}});
   }
   readonly backofficeCompacto = signal(false);
   alternarBackoffice(): void { this.backofficeCompacto.update(v => !v); }

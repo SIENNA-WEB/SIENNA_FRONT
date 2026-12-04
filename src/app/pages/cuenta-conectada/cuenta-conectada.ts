@@ -1,12 +1,23 @@
 import { Component, inject, signal } from '@angular/core';
 import { MfaConfiguracion } from './mfa-configuracion';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { AccesoDemoService, RolOperativo } from '../../services/acceso-demo.service';
+import { destinoRol, RolCuenta } from '../../guards/acceso.guard';
 import { IntegrationApi, SesionApi, mensajeApi } from '../../services/integration-api.service';
 
 @Component({selector:'app-cuenta-conectada',imports:[FormsModule,RouterLink,MfaConfiguracion],templateUrl:'./cuenta-conectada.html',styleUrl:'../pago-conectado/integracion.scss'})
 export class CuentaConectada {
   readonly api=inject(IntegrationApi);
+  readonly demo=inject(AccesoDemoService);
+  private readonly router=inject(Router);
+  private readonly route=inject(ActivatedRoute);
+  actualPassword=''; nuevaPassword=''; confirmarNueva='';
+  readonly falloSalida=this.route.snapshot.queryParamMap.get('salida')==='no-confirmada';
+  destinoCuenta(){const u=this.api.cuenta(); return u?destinoRol(this.typeofRole(u.role) as RolCuenta):'/perfil';}
+  private async redirigirAcceso(){if(this.api.cuenta() && this.route.snapshot.queryParamMap.has('acceso')){const r=this.typeofRole(this.api.cuenta()!.role);const destino=this.route.snapshot.queryParamMap.get('acceso');await this.router.navigateByUrl(destino==='customer'&&r==='customer'?'/pago-conectado':this.destinoCuenta());}}
+  async entrarDemo(rol:RolOperativo){if(this.busy()||this.api.cuenta()||this.api.mfaPendiente())return;if(this.demo.entrar(rol))await this.router.navigateByUrl(destinoRol(rol));}
+  cambiarPassword(){return this.ejecutar(async()=>{try{if(!this.actualPassword||this.nuevaPassword.length<8||this.nuevaPassword!==this.confirmarNueva)throw new Error('Confirma la contraseña actual y la nueva (mínimo ocho caracteres).');await this.api.cambiarPassword(this.actualPassword,this.nuevaPassword);this.api.limpiar();this.sesiones.set([]);this.sesionesCargadas.set(false);this.modo.set('login');this.mensaje.set('Contraseña actualizada según Laravel. Inicia sesión nuevamente.');}finally{this.actualPassword='';this.nuevaPassword='';this.confirmarNueva='';}});}
   readonly modo=signal<'login'|'registro'|'recuperar'|'reset'>('login');
   readonly busy=signal(false); readonly mensaje=signal(''); readonly error=signal('');
   readonly sesiones=signal<SesionApi[]>([]); readonly sesionesCargadas=signal(false);
@@ -14,10 +25,10 @@ export class CuentaConectada {
   nombre=''; email=''; password=''; confirmar=''; codigo=''; token='';
   metodo:'email'|'sms'|'voice'='email';
   readonly otpSolicitado=signal(false);
-  cambiar(m:'login'|'registro'|'recuperar'|'reset') {if(this.busy())return;this.api.limpiar();this.modo.set(m);this.password='';this.confirmar='';this.codigo='';this.usarRecuperacion=false;this.token='';this.otpSolicitado.set(false);this.error.set('');this.mensaje.set('');}
-  private async ejecutar(action:()=>Promise<void>) {if(this.busy())return;this.busy.set(true);this.error.set('');this.mensaje.set('');try{await action();}catch(e){this.error.set(mensajeApi(e));}finally{this.busy.set(false);}}
-  entrar(){return this.ejecutar(async()=>{try{await this.api.entrar(this.email.trim(),this.password);}finally{this.password='';}});}
-  verificar(){return this.ejecutar(async()=>{if(this.usarRecuperacion?!this.codigo.trim():!/^\d{6}$/.test(this.codigo))throw new Error('Ingresa un código válido.');try{await this.api.verificarMfa(this.codigo.trim(),this.usarRecuperacion);}finally{this.codigo='';}});}
+  cambiar(m:'login'|'registro'|'recuperar'|'reset') {if(this.busy())return;this.api.limpiar();this.demo.salir();this.modo.set(m);this.password='';this.confirmar='';this.codigo='';this.usarRecuperacion=false;this.token='';this.otpSolicitado.set(false);this.error.set('');this.mensaje.set('');}
+  private async ejecutar(action:()=>Promise<void>) {if(this.busy())return;this.busy.set(true);this.error.set('');this.mensaje.set('');try{await action();}catch(e){this.error.set(mensajeApi(e));}finally{if(!this.api.cuenta()){this.sesiones.set([]);this.sesionesCargadas.set(false);this.actualPassword='';this.nuevaPassword='';this.confirmarNueva='';}this.busy.set(false);}}
+  entrar(){return this.ejecutar(async()=>{try{this.sesiones.set([]);this.sesionesCargadas.set(false);this.demo.salir();await this.api.entrar(this.email.trim(),this.password);await this.redirigirAcceso();}finally{this.password='';}});}
+  verificar(){return this.ejecutar(async()=>{if(this.usarRecuperacion?!this.codigo.trim():!/^\d{6}$/.test(this.codigo))throw new Error('Ingresa un código válido.');try{await this.api.verificarMfa(this.codigo.trim(),this.usarRecuperacion);await this.redirigirAcceso();}finally{this.codigo='';}});}
   registrar(){return this.ejecutar(async()=>{if(this.password.length<8||this.password!==this.confirmar)throw new Error('Usa al menos ocho caracteres y confirma la contraseña.');try{await this.api.registrar(this.nombre.trim(),this.email.trim(),this.password);this.modo.set('login');this.mensaje.set('Solicitud de registro aceptada por el servidor. Inicia sesión.');}finally{this.password='';this.confirmar='';}});}
   solicitar(){return this.ejecutar(async()=>{if(this.metodo==='email'){await this.api.recuperar(this.email.trim());this.mensaje.set('Si existe una cuenta compatible, recibirás instrucciones.');}else{await this.api.otpEnviar(this.email.trim(),this.metodo);this.otpSolicitado.set(true);this.mensaje.set('Si el método está habilitado, recibirás un código.');}});}
   verificarOtp(){return this.ejecutar(async()=>{if(this.metodo==='email'||!/^\d{6}$/.test(this.codigo))throw new Error('Ingresa un código de seis dígitos.');const r=await this.api.otpVerificar(this.email.trim(),this.metodo,this.codigo);this.codigo='';if(!r.reset_token)throw new Error('El servidor no devolvió un token de recuperación.');this.token=r.reset_token;this.modo.set('reset');});}

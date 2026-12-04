@@ -27,7 +27,7 @@
     </div>
 
     <!-- FORMULARIO -->
-    <p><a routerLink="/cuenta-conectada" class="volver">Acceso conectado a Laravel / Recuperación de contraseña →</a></p>
+    <p><a routerLink="/cuenta-conectada" [queryParams]="{acceso: 'login'}" class="volver">Acceso conectado a Laravel / Recuperación de contraseña →</a></p>
 
     <form
       [formGroup]="formulario"

@@ -17,6 +17,9 @@ export interface EstadoPagoApi { status: string; payment_status: string; }
 export class IntegrationApi {
   private readonly http = inject(HttpClient);
   private token = '';
+  private generation = 0;
+  private readonly expirada = signal(false);
+  readonly sesionExpirada = this.expirada.asReadonly();
   private challenge = '';
   private readonly account = signal<CuentaApi|null>(null);
   readonly cuenta = this.account.asReadonly();
@@ -25,11 +28,15 @@ export class IntegrationApi {
   readonly base = '/api/v1';
   private request<T>(method:string, path:string, body?:unknown, auth=false): Promise<T> {
     if (auth && !this.token) return Promise.reject(new Error('Inicia sesión en la cuenta conectada.'));
+    const generation = this.generation;
     let headers = new HttpHeaders({'Accept':'application/json'});
     if (auth) headers = headers.set('Authorization',`Bearer ${this.token}`);
     const req: Observable<T> = this.http.request<T>(method, this.base + path,{body,headers});
-    return firstValueFrom(req.pipe(timeout(15000))).catch(e=>{
-      if(auth && e instanceof HttpErrorResponse && e.status===401) this.limpiar();
+    return firstValueFrom(req.pipe(timeout(15000))).then(result => {
+      if (generation !== this.generation) throw new Error('La sesión cambió durante la solicitud.');
+      return result;
+    }).catch(e=>{
+      if(auth && generation === this.generation && e instanceof HttpErrorResponse && [401,419].includes(e.status)) { this.limpiar(); this.expirada.set(true); }
       throw e;
     });
   }
@@ -51,11 +58,12 @@ export class IntegrationApi {
   private async establecer(r:AccesoApi) {
     if(r.mfa_required || typeof r.token!=='string' || !r.token.trim()) throw new Error('El servidor no emitió una sesión válida.');
     this.token=r.token;
+    const generation = this.generation;
     try {
       const u=await this.request<CuentaApi>('GET','/auth/me',undefined,true);
       if(!u || typeof u.id!=='number' || !u.email || !['customer','employee','admin'].includes(typeof u.role==='string'?u.role:u.role?.name)) throw new Error('Respuesta de perfil incompatible con el contrato.');
       this.account.set(u); this.challenge=''; this.mfaPendiente.set(false);
-    } catch(e) { this.limpiar(); throw e; }
+    } catch(e) { if (generation === this.generation) this.limpiar(); throw e; }
   }
   registrar(name:string,email:string,password:string) { return this.request<unknown>('POST','/auth/register',{name,email,password,password_confirmation:password}); }
   mfaEstado() { return this.request<MfaEstadoApi>('GET','/auth/mfa/status',undefined,true); }
@@ -65,8 +73,9 @@ export class IntegrationApi {
   mfaRegenerar(password:string,code:string) { return this.request<{recovery_codes:string[]}>('POST','/auth/mfa/recovery-codes',{password,code},true); }
   sesiones() { return this.request<{sessions:SesionApi[]}>('GET','/auth/sessions',undefined,true); }
   revocar(id:string|number) { return this.request<void>('DELETE',`/auth/sessions/${encodeURIComponent(String(id))}`,undefined,true); }
-  async salir() { try { if(this.token) await this.request<void>('POST','/auth/logout',{},true); } finally { this.limpiar(); } }
-  limpiar() { this.token=''; this.challenge=''; this.account.set(null); this.mfaPendiente.set(false); }
+  async salir() { const generation = this.generation; try { if(this.token) await this.request<void>('POST','/auth/logout',{},true); } finally { if (generation === this.generation) this.limpiar(); } }
+  limpiar() { this.generation++; this.expirada.set(false); this.token=''; this.challenge=''; this.account.set(null); this.mfaPendiente.set(false); }
+  cambiarPassword(currentPassword:string,password:string) { return this.request<unknown>('PUT','/auth/password',{current_password:currentPassword,password,password_confirmation:password},true); }
   recuperar(email:string) { return this.request<unknown>('POST','/auth/forgot-password',{email}); }
   reset(email:string,token:string,password:string) { return this.request<unknown>('POST','/auth/reset-password',{email,token,password,password_confirmation:password}); }
   otpEnviar(email:string,channel:'sms'|'voice') { return this.request<unknown>('POST','/auth/otp/send',{email,channel}); }

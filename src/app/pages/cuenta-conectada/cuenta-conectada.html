@@ -3,16 +3,21 @@
   <header class="int-heading"><p>SIENNA / ACCOUNT SECURITY</p><h1>Tu cuenta segura.</h1><span>Integración Laravel · entorno de pruebas</span></header>
   <div class="int-grid">
     <main class="int-card">
+      @if(api.sesionExpirada()){<p class="int-error" role="alert">La sesión ya no es válida. Inicia sesión nuevamente.</p>}
+      @if(falloSalida){<p class="int-error" role="alert">El acceso local se cerró, pero no se pudo confirmar el cierre en Laravel.</p>}
       @if(api.cuenta();as usuario){
         <h2>Sesión autenticada</h2><p>{{usuario.name}} · {{usuario.email}}</p><p>Rol recibido: {{typeofRole(usuario.role)}}</p>
         <div class="int-actions"><button type="button" (click)="cargarSesiones()" [disabled]="busy()">Consultar dispositivos</button><button type="button" class="secondary" (click)="salir()" [disabled]="busy()">Cerrar sesión</button></div>
         @if(sesionesCargadas()) {<h3>Sesiones activas</h3>@for(s of sesiones();track s.id){<div class="int-session"><div><strong>{{s.device || 'Dispositivo sin identificar'}}</strong><small>{{s.last_active_at || 'Fecha no informada'}} {{s.current ? ' · Actual' : ''}}</small></div><button class="secondary" type="button" (click)="cerrarSesion(s)" [disabled]="busy()">Revocar</button></div>}@empty{<p>No hay sesiones para mostrar.</p>}}
+        <a [routerLink]="destinoCuenta()">Ir a mi panel →</a>
         <app-mfa-configuracion/>
+        <details><summary>Cambiar contraseña</summary><form #cp="ngForm" (ngSubmit)="cambiarPassword()"><label for="actual-pass">Contraseña actual</label><input id="actual-pass" name="actual" type="password" [(ngModel)]="actualPassword" required autocomplete="current-password"><label for="nueva-pass">Contraseña nueva</label><input id="nueva-pass" name="nueva" type="password" [(ngModel)]="nuevaPassword" required minlength="8" autocomplete="new-password"><label for="repite-pass">Confirmar contraseña nueva</label><input id="repite-pass" name="repite" type="password" [(ngModel)]="confirmarNueva" required autocomplete="new-password"><button [disabled]="busy()||cp.invalid">Actualizar contraseña</button></form><small>Requiere que Laravel implemente el endpoint de cambio de contraseña.</small></details>
         @if(api.esCliente()){<a routerLink="/pago-conectado">Ir al checkout conectado →</a>}
       } @else if(api.mfaPendiente()){
         <h2>Verificación de seguridad</h2><p>Ingresa el código de tu autenticador. No se abrirá una sesión hasta que Laravel lo valide.</p>
         <form (ngSubmit)="verificar()"><label for="mfa">{{usarRecuperacion?'Código de recuperación':'Código de Google Authenticator (6 dígitos)'}}</label><input id="mfa" name="mfa" [(ngModel)]="codigo" [attr.inputmode]="usarRecuperacion?'text':'numeric'" autocomplete="one-time-code" [attr.maxlength]="usarRecuperacion?128:6" required><button [disabled]="busy() || (usarRecuperacion?!codigo.trim():codigo.length!==6)">Verificar código</button><button class="text-link" type="button" [disabled]="busy()" (click)="usarRecuperacion=!usarRecuperacion;codigo=''">{{usarRecuperacion?'Usar autenticador':'Usar código de recuperación'}}</button><button class="secondary" type="button" (click)="cambiar('login')" [disabled]="busy()">Cancelar</button></form>
       } @else {
+        @if(demo.disponible){<section aria-label="Demostración académica"><h2>Explorar paneles demo</h2><p>Datos ficticios · no crea una sesión real. Solo en desarrollo.</p><div class="int-actions"><button type="button" class="secondary" (click)="entrarDemo('admin')" [disabled]="busy()">Administrador demo</button><button type="button" class="secondary" (click)="entrarDemo('employee')" [disabled]="busy()">Personal demo</button></div></section>}
         <div class="int-tabs"><button class="secondary" type="button" (click)="cambiar('login')" [disabled]="busy()" [class.active]="modo()==='login'">Acceder</button><button class="secondary" type="button" (click)="cambiar('registro')" [disabled]="busy()" [class.active]="modo()==='registro'">Registrarme</button></div>
         @if(modo()==='login'||modo()==='registro'){
           <h2>{{modo()==='login'?'Iniciar sesión':'Crear cuenta'}}</h2>

@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { requiereRol } from './guards/acceso.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'mujer' },
@@ -23,7 +24,7 @@ export const routes: Routes = [
       import('./pages/detalle-producto/detalle-producto').then((m) => m.DetalleProducto),
   },
   { path: 'cuenta-conectada', loadComponent: () => import('./pages/cuenta-conectada/cuenta-conectada').then(m=>m.CuentaConectada) },
-  { path: 'pago-conectado', loadComponent: () => import('./pages/pago-conectado/pago-conectado').then(m=>m.PagoConectado) },
+  { path: 'pago-conectado', canActivate: [requiereRol('customer')], loadComponent: () => import('./pages/pago-conectado/pago-conectado').then(m=>m.PagoConectado) },
   {
     path: 'login',
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),
@@ -49,37 +50,52 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/pedidos/pedidos').then((m) => m.Pedidos),
   },
   {
+    canActivate: [requiereRol('employee', true)],
+    runGuardsAndResolvers: 'always',
     path: 'personal',
     loadComponent: () => import('./pages/personal/personal').then((m) => m.Personal),
   },
   {
+    canActivate: [requiereRol('admin', true)],
+    runGuardsAndResolvers: 'always',
     path: 'administracion',
     loadComponent: () =>
       import('./pages/administracion/administracion').then((m) => m.Administracion),
   },
   {
+    canActivate: [requiereRol('employee', true)],
+    runGuardsAndResolvers: 'always',
     path: 'personal/:seccion/:id',
     loadComponent: () => import('./pages/personal/personal').then((m) => m.Personal),
   },
   {
+    canActivate: [requiereRol('employee', true)],
+    runGuardsAndResolvers: 'always',
     path: 'personal/:seccion',
     loadComponent: () => import('./pages/personal/personal').then((m) => m.Personal),
   },
   {
+    canActivate: [requiereRol('admin', true)],
+    runGuardsAndResolvers: 'always',
     path: 'administracion/:seccion/:id/:accion',
     loadComponent: () =>
       import('./pages/administracion/administracion').then((m) => m.Administracion),
   },
   {
+    canActivate: [requiereRol('admin', true)],
+    runGuardsAndResolvers: 'always',
     path: 'administracion/:seccion/:id',
     loadComponent: () =>
       import('./pages/administracion/administracion').then((m) => m.Administracion),
   },
   {
+    canActivate: [requiereRol('admin', true)],
+    runGuardsAndResolvers: 'always',
     path: 'administracion/:seccion',
     loadComponent: () =>
       import('./pages/administracion/administracion').then((m) => m.Administracion),
   },
 
+  { path: 'acceso-denegado', loadComponent: () => import('./pages/acceso-denegado/acceso-denegado').then(m => m.AccesoDenegado) },
   { path: '**', redirectTo: 'catalogo' },
 ];
