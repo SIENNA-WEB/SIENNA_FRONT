@@ -7,10 +7,11 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ComercioConectadoService } from '../../services/comercio-conectado.service';
 import { CatalogoComercialService, imagenLaravel } from '../../services/catalogo-comercial.service';
 import { BolsaInvitadoService } from '../../services/bolsa-invitado.service';
-import { ItemCarritoApi } from '../../services/integration-api.service';
+import { IntegrationApi, nombreCompleto, ItemCarritoApi } from '../../services/integration-api.service';
 @Component({selector:'app-bolsa-conectada',imports:[CurrencyPipe,RouterLink],templateUrl:'./bolsa-conectada.html',styleUrl:'../carrito/carrito.scss'})
 export class BolsaConectada {
   readonly accesoModal=inject(AccesoModalService);
+  readonly api=inject(IntegrationApi); readonly nombreCompleto=nombreCompleto;
   readonly comercio=inject(ComercioConectadoService); readonly invitado=inject(BolsaInvitadoService); readonly catalogo=inject(CatalogoComercialService);
   readonly finalizarPendiente=toSignal(inject(ActivatedRoute).queryParamMap.pipe(map(q=>q.get('finalizar')==='pendiente')),{initialValue:false});
   private intentoAutomatico=false;

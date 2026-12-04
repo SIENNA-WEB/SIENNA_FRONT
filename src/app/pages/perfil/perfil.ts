@@ -1,6 +1,7 @@
 import { CatalogoComercialService } from '../../services/catalogo-comercial.service';
 import { ComercioConectadoService } from '../../services/comercio-conectado.service';
-import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
+import { HistorialPedidosService, estadoPedido } from '../../services/historial-pedidos.service';
+import { CurrencyPipe, DatePipe, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TIENDA_REAL } from '../../services/modo-tienda';
@@ -14,12 +15,14 @@ import { IntegrationApi, mensajeApi, nombreCompleto } from '../../services/integ
 import { imagenPieza } from '../../data/style-studio';
 import { colorPrenda } from '../../utils/color-producto';
 
-@Component({ selector: 'app-perfil', imports: [CurrencyPipe, NgTemplateOutlet, RouterLink, FormsModule], templateUrl: './perfil.html', styleUrl: './perfil.scss' })
+@Component({ selector: 'app-perfil', imports: [CurrencyPipe, DatePipe, NgTemplateOutlet, RouterLink, FormsModule], providers: [HistorialPedidosService], templateUrl: './perfil.html', styleUrl: './perfil.scss' })
 export class Perfil {
   readonly catalogoReal=inject(CatalogoComercialService);
   readonly comercio=inject(ComercioConectadoService);
   readonly favoritosReales=computed(()=>this.catalogoReal.conectado()?this.catalogoReal.publicados().filter(p=>!p.demo&&this.comercio.contiene(p)):[]);
   readonly tiendaReal=inject(TIENDA_REAL);
+  readonly historial=this.tiendaReal?inject(HistorialPedidosService):null;
+  readonly estadoPedido=estadoPedido;
   private readonly catalogo = inject(CatalogoGestionDemoService);
   private readonly favoritosService = inject(FavoritosDemoService);
   readonly studio = inject(StyleStudioService);

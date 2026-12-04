@@ -1,5 +1,6 @@
 import { Component, inject, signal, input, output, OnInit } from '@angular/core';
 import { MfaConfiguracion } from './mfa-configuracion';
+import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AccesoDemoService, RolOperativo } from '../../services/acceso-demo.service';
@@ -7,7 +8,7 @@ import { TIENDA_REAL } from '../../services/modo-tienda';
 import { destinoRol, RolCuenta, retornoComercial } from '../../guards/acceso.guard';
 import { IntegrationApi, SesionApi, mensajeApi, nombreCompleto } from '../../services/integration-api.service';
 
-@Component({selector:'app-cuenta-conectada',imports:[FormsModule,RouterLink,MfaConfiguracion],templateUrl:'./cuenta-conectada.html',styleUrl:'../pago-conectado/integracion.scss'})
+@Component({selector:'app-cuenta-conectada',imports:[FormsModule,RouterLink,MfaConfiguracion,DatePipe],templateUrl:'./cuenta-conectada.html',styleUrl:'../pago-conectado/integracion.scss'})
 export class CuentaConectada implements OnInit {
   readonly modalVolver=input<string|null>(null);
   readonly modalModo=input<'login'|'registro'>('login');
@@ -50,7 +51,8 @@ export class CuentaConectada implements OnInit {
   solicitar(){return this.ejecutar(async()=>{if(this.metodo==='email'){await this.api.recuperar(this.email.trim());this.mensaje.set('Si existe una cuenta compatible, recibirás instrucciones.');}else{await this.api.otpEnviar(this.email.trim(),this.metodo);this.otpSolicitado.set(true);this.mensaje.set('Si el método está habilitado, recibirás un código.');}});}
   verificarOtp(){return this.ejecutar(async()=>{if(this.metodo==='email'||!/^\d{6}$/.test(this.codigo))throw new Error('Ingresa un código de seis dígitos.');const r=await this.api.otpVerificar(this.email.trim(),this.metodo,this.codigo);this.codigo='';if(!r.reset_token)throw new Error('El servidor no devolvió un token de recuperación.');this.token=r.reset_token;this.modo.set('reset');});}
   reset(){return this.ejecutar(async()=>{if(this.password.length<8||this.password!==this.confirmar)throw new Error('Las contraseñas deben coincidir y tener al menos ocho caracteres.');try{await this.api.reset(this.email.trim(),this.token,this.password);this.modo.set('login');this.token='';this.mensaje.set('Contraseña actualizada según respuesta del servidor.');}finally{this.password='';this.confirmar='';}});}
-  cargarSesiones(){return this.ejecutar(async()=>{const r=await this.api.sesiones();if(!Array.isArray(r.sessions))throw new Error('Formato de sesiones incompatible.');this.sesiones.set(r.sessions);this.sesionesCargadas.set(true);});}
+  cargarSesiones(){return this.ejecutar(async()=>{const r=await this.api.sesiones();if(!Array.isArray(r.items))throw new Error('Formato de sesiones incompatible.');this.sesiones.set(r.items);this.sesionesCargadas.set(true);});}
+  cerrarOtras(){return this.ejecutar(async()=>{await this.api.revocarOtras();this.sesiones.update(x=>x.filter(s=>s.current));this.mensaje.set('Las demás sesiones se revocaron en Laravel.');});}
   cerrarSesion(s:SesionApi){return this.ejecutar(async()=>{await this.api.revocar(s.id);if(s.current){this.api.limpiar();this.sesiones.set([]);this.sesionesCargadas.set(false);}else{this.sesiones.update(x=>x.filter(a=>a.id!==s.id));}this.mensaje.set('Sesión revocada por el servidor.');});}
   salir(){return this.ejecutar(async()=>{try{await this.api.salir();this.mensaje.set('Sesión cerrada.');}finally{this.sesiones.set([]);this.sesionesCargadas.set(false);}});}
   typeofRole(role:string|{name:string}) {return typeof role==='string'?role:role.name;}

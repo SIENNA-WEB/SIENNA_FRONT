@@ -1,4 +1,4 @@
-import { Injectable, inject, signal, computed } from '@angular/core';
+import { Injectable, InjectionToken, inject, signal, computed } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom, Observable, timeout } from 'rxjs';
 
@@ -9,17 +9,47 @@ export interface AccesoApi { token?: string; mfa_required?: boolean; challenge_i
 export interface MfaEstadoApi { enabled: boolean; pending?: boolean; }
 export interface MfaAltaApi { qr_png_base64: string; }
 export interface MfaConfirmacionApi { enabled: boolean; recovery_codes?: string[]; }
-export interface SesionApi { id: string | number; device?: string; last_active_at?: string; current?: boolean; }
+export interface SesionApi { id: number; device_name: string; last_used_at: string|null; created_at: string|null; expires_at: string|null; current: boolean; }
+export interface PedidoItemApi { variant_id:number; product_id:number; name:string; sku:string; size:string; color:string; quantity:number; unit_price:number; subtotal:number; }
+export interface PedidoApi { id:number; order_ref:string; status:string; total:number; currency:string; ordered_at:string|null; expires_at:string|null; items:PedidoItemApi[]; }
+export interface PaginaPedidosApi { items:PedidoApi[]; meta:{current_page:number;last_page:number;per_page:number;total:number}; }
 export interface FavoritoApi { id:number; product_id:number; }
 export interface ItemCarritoApi { id:number; variant_id:number; product_id:number; name:string; sku:string; size:string; color:string; quantity:number; unit_price:number; subtotal:number; stock:number; available:boolean; images?:{url:string;variant_id:number|null;is_primary:boolean}[]; }
 export interface CarritoApi { id:number; items:ItemCarritoApi[]; totals:{items_count:number;subtotal:number;total:number;currency:string}; }
 export interface EstadoPagoApi { status: string; payment_status: string; }
 
-// Contrato propuesto en la planeación. Confirmar payloads con Laravel antes de producción.
-// Sin almacenamiento de tokens, sin secretos Shopify y sin mezcla con los servicios demo.
+// Persistencia temporal inyectable: solo la aplicación real la activa.
+export const ALMACEN_SESION = new InjectionToken<Storage|null>('Almacén temporal de sesión');
+export const CLAVE_SESION = 'sienna-sesion-v642';
+export function almacenSesionNavegador():Storage|null {try{return sessionStorage;}catch{return null;}}
+export function nombreDispositivo(ua:string):string {
+  const navegador=/Edg(?:e|A|iOS)?\//i.test(ua)?'Edge':/OPR\//i.test(ua)?'Opera':/Firefox|FxiOS/i.test(ua)?'Firefox':/Chrome|CriOS/i.test(ua)?'Chrome':/Safari/i.test(ua)?'Safari':'Navegador web';
+  const sistema=/Android/i.test(ua)?'Android':/iPhone|iPad|iPod/i.test(ua)?'iOS':/Windows/i.test(ua)?'Windows':/Macintosh|Mac OS/i.test(ua)?'macOS':/Linux/i.test(ua)?'Linux':'';
+  return sistema?`${navegador} · ${sistema}`:navegador;
+}
+// No guardar contraseñas, perfiles, roles ni códigos MFA en el navegador.
+// Bearer temporal por pestaña durante integración; migrar a cookie HttpOnly para producción.
 @Injectable({providedIn:'root'})
 export class IntegrationApi {
   private readonly http = inject(HttpClient);
+  private readonly almacen = inject(ALMACEN_SESION,{optional:true});
+  readonly errorRestauracion = signal('');
+  private guardarToken(token:string) {try{this.almacen?.setItem(CLAVE_SESION,token);}catch{/* La sesión sigue en memoria. */}}
+  private borrarToken() {try{this.almacen?.removeItem(CLAVE_SESION);}catch{/* Almacén no disponible. */}}
+  async restaurarSesion():Promise<void> {
+    if(this.account()||this.token||this.mfaPendiente())return;
+    let token:string|null=null;
+    try{token=this.almacen?.getItem(CLAVE_SESION)??null;}catch{return;}
+    if(!token)return;
+    if(!token.trim()||token.length>2048||/[\r\n]/.test(token)){this.borrarToken();return;}
+    const generation=this.generation;
+    try{await this.establecer({token});}
+    catch(e){
+      if(this.generation===generation||this.generation===generation+1&&!this.account()&&!this.token){
+        this.errorRestauracion.set(e instanceof HttpErrorResponse&&[401,419].includes(e.status)?'La sesión anterior expiró o fue revocada. Inicia sesión nuevamente.':'No fue posible recuperar tu sesión. Inicia sesión nuevamente.');
+      }
+    }
+  }
   private token = '';
   private generation = 0;
   private readonly expirada = signal(false);
@@ -47,7 +77,7 @@ export class IntegrationApi {
   health() { return this.request<{status:string}>('GET','/health'); }
   async entrar(email:string,password:string) {
     this.limpiar();
-    const r=await this.request<AccesoApi>('POST','/auth/login',{email,password});
+    const r=await this.request<AccesoApi>('POST','/auth/login',{email,password,device_name:nombreDispositivo(typeof navigator==='undefined'?'':navigator.userAgent)});
     if(r.mfa_required===true) {
       if(!r.challenge_id) throw new Error('Respuesta MFA incompleta. Verifica el contrato API.');
       this.challenge=r.challenge_id; this.mfaPendiente.set(true); return;
@@ -65,8 +95,8 @@ export class IntegrationApi {
     const generation = this.generation;
     try {
       const u=await this.request<CuentaApi>('GET','/auth/me',undefined,true);
-      if(!u || typeof u.id!=='number' || !u.email || !['customer','employee','admin'].includes(typeof u.role==='string'?u.role:u.role?.name)) throw new Error('Respuesta de perfil incompatible con el contrato.');
-      this.account.set(u); this.challenge=''; this.mfaPendiente.set(false);
+      if(!u || typeof u.id!=='number' || !u.email || u.active===false || !['customer','employee','admin'].includes(typeof u.role==='string'?u.role:u.role?.name)) throw new Error('Respuesta de perfil incompatible con el contrato.');
+      this.account.set(u); this.challenge=''; this.mfaPendiente.set(false); this.guardarToken(this.token); this.errorRestauracion.set('');
     } catch(e) { if (generation === this.generation) this.limpiar(); throw e; }
   }
   registrar(datos:RegistroApi) {
@@ -83,10 +113,11 @@ export class IntegrationApi {
   mfaConfirmar(code:string) { return this.request<MfaConfirmacionApi>('POST','/auth/mfa/confirm',{code},true); }
   mfaDesactivar(password:string,code:string) { return this.request<MfaEstadoApi>('POST','/auth/mfa/disable',{password,code},true); }
   mfaRegenerar(password:string,code:string) { return this.request<{recovery_codes:string[]}>('POST','/auth/mfa/recovery-codes',{password,code},true); }
-  sesiones() { return this.request<{sessions:SesionApi[]}>('GET','/auth/sessions',undefined,true); }
+  sesiones() { return this.request<{items:SesionApi[]}>('GET','/auth/sessions',undefined,true); }
+  revocarOtras() { return this.request<void>('DELETE','/auth/sessions/others',undefined,true); }
   revocar(id:string|number) { return this.request<void>('DELETE',`/auth/sessions/${encodeURIComponent(String(id))}`,undefined,true); }
   async salir() { const generation = this.generation; try { if(this.token) await this.request<void>('POST','/auth/logout',{},true); } finally { if (generation === this.generation) this.limpiar(); } }
-  limpiar() { this.generation++; this.expirada.set(false); this.token=''; this.challenge=''; this.account.set(null); this.mfaPendiente.set(false); }
+  limpiar() { this.generation++; this.borrarToken(); this.errorRestauracion.set(''); this.expirada.set(false); this.token=''; this.challenge=''; this.account.set(null); this.mfaPendiente.set(false); }
   cambiarPassword(currentPassword:string,password:string) { return this.request<unknown>('PUT','/auth/password',{current_password:currentPassword,password,password_confirmation:password},true); }
   recuperar(email:string) { return this.request<unknown>('POST','/auth/forgot-password',{email}); }
   reset(email:string,token:string,password:string) { return this.request<unknown>('POST','/auth/reset-password',{email,token,password,password_confirmation:password}); }
@@ -100,6 +131,8 @@ export class IntegrationApi {
   agregarArticulo(variant_id:number,qty:number) {return this.compraCliente(()=>this.request<CarritoApi>('POST','/cart/items',{variant_id,qty},true));}
   modificarArticulo(id:number,qty:number) {return this.compraCliente(()=>this.request<CarritoApi>('PATCH',`/cart/items/${id}`,{qty},true));}
   quitarArticulo(id:number) {return this.compraCliente(()=>this.request<void>('DELETE',`/cart/items/${id}`,undefined,true));}
+  pedidos(page=1) { return this.compraCliente(()=>this.request<PaginaPedidosApi>('GET',`/my/orders?page=${page}`,undefined,true)); }
+  pedido(id:number) { return this.compraCliente(()=>this.request<PedidoApi>('GET',`/my/orders/${id}`,undefined,true)); }
   preparar() { return this.compraCliente(()=>this.request<{order_ref:string; pending:boolean}>('POST','/orders/prepare',{delivery_method:'pickup'},true)); }
   checkout(ref:string) { return this.compraCliente(()=>this.request<{checkoutUrl:string}>('POST',`/orders/${encodeURIComponent(ref)}/checkout`,{},true)); }
   estado(ref:string) { return this.compraCliente(()=>this.request<EstadoPagoApi>('GET',`/orders/${encodeURIComponent(ref)}/status`,undefined,true)); }
@@ -129,6 +162,7 @@ export function mensajeApi(e:unknown):string {
         const detalles=Object.entries(campos).flatMap(([key,label])=>Array.isArray(errors?.[key])?[label+': '+errors[key].filter((v:unknown)=>typeof v==='string').slice(0,1).join('')]:[]);
         return detalles.length?detalles.join(' · '):'El servidor rechazó los datos. Revisa los campos.';
       }
+      case 501: return 'Esta función todavía no está habilitada en Laravel.';
       case 429: return 'Demasiados intentos. Inténtalo más tarde.';
       default: return 'El servidor no pudo completar la operación.';
     }

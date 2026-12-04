@@ -1,7 +1,8 @@
 import { TIENDA_REAL } from '../../services/modo-tienda';
 import { SUCURSAL_DEMO } from '../../data/sucursal-demo';
 
-import { CurrencyPipe } from '@angular/common';
+import { HistorialPedidosService, estadoPedido } from '../../services/historial-pedidos.service';
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -9,12 +10,15 @@ import { CompraDemoService } from '../../services/compra-demo.service';
 
 @Component({
   selector: 'app-pedidos',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, DatePipe, RouterLink],
+  providers: [HistorialPedidosService],
   templateUrl: './pedidos.html',
   styleUrl: './pedidos.scss',
 })
 export class Pedidos {
   readonly tiendaReal=inject(TIENDA_REAL);
+  readonly historial=this.tiendaReal?inject(HistorialPedidosService):null;
+  readonly estadoPedido=estadoPedido;
   private readonly ruta = inject(ActivatedRoute);
   private readonly parametros = toSignal(this.ruta.queryParamMap, {
     initialValue: this.ruta.snapshot.queryParamMap,

@@ -5,12 +5,12 @@
   }
   <div class="int-grid">
     <div class="int-card">
-      @if(api.sesionExpirada()){<p class="int-error" role="alert">La sesión ya no es válida. Inicia sesión nuevamente.</p>}
+      @if(api.errorRestauracion()){<p class="int-error" role="alert">{{api.errorRestauracion()}}</p>} @else if(api.sesionExpirada()){<p class="int-error" role="alert">La sesión ya no es válida. Inicia sesión nuevamente.</p>}
       @if(falloSalida){<p class="int-error" role="alert">El acceso local se cerró, pero no se pudo confirmar el cierre en Laravel.</p>}
       @if(api.cuenta();as usuario){
-        <h2>Sesión autenticada</h2><p><small>Autenticación básica conectada. MFA, gestión de dispositivos y cambio de contraseña están pendientes de integración.</small></p><p>{{nombreCompleto(usuario)}} · {{usuario.email}}</p><p>Rol recibido: {{typeofRole(usuario.role)}}</p>
+        <h2>Sesión autenticada</h2><p><small>Autenticación básica conectada. Las sesiones se consultan y revocan desde Laravel. MFA y cambio de contraseña siguen pendientes.</small></p><p>{{nombreCompleto(usuario)}} · {{usuario.email}}</p><p>Rol recibido: {{typeofRole(usuario.role)}}</p>
         <div class="int-actions"><button type="button" (click)="cargarSesiones()" [disabled]="busy()">Consultar dispositivos</button><button type="button" class="secondary" (click)="salir()" [disabled]="busy()">Cerrar sesión</button></div>
-        @if(sesionesCargadas()) {<h3>Sesiones activas</h3>@for(s of sesiones();track s.id){<div class="int-session"><div><strong>{{s.device || 'Dispositivo sin identificar'}}</strong><small>{{s.last_active_at || 'Fecha no informada'}} {{s.current ? ' · Actual' : ''}}</small></div><button class="secondary" type="button" (click)="cerrarSesion(s)" [disabled]="busy()">Revocar</button></div>}@empty{<p>No hay sesiones para mostrar.</p>}}
+        @if(sesionesCargadas()) {<h3>Sesiones activas</h3>@for(s of sesiones();track s.id){<div class="int-session"><div><strong>{{s.device_name || 'Dispositivo sin identificar'}}</strong><small>{{(s.last_used_at || s.created_at | date:'dd/MM/yyyy HH:mm') || 'Fecha no informada'}} {{s.current ? ' · Actual' : ''}}</small>@if(s.expires_at){<small>Vence: {{s.expires_at | date:'dd/MM/yyyy HH:mm'}}</small>}</div><button class="secondary" type="button" (click)="cerrarSesion(s)" [disabled]="busy()">Revocar</button></div>}@empty{<p>No hay sesiones para mostrar.</p>}@if(sesiones().length>1){<button type="button" class="secondary" (click)="cerrarOtras()" [disabled]="busy()">Cerrar todas las demás sesiones</button>}}
         <a [routerLink]="destinoCuenta()">Ir a mi panel →</a>
         <app-mfa-configuracion/>
         <details><summary>Cambiar contraseña</summary><form #cp="ngForm" (ngSubmit)="cambiarPassword()"><label for="actual-pass">Contraseña actual</label><input id="actual-pass" name="actual" type="password" [(ngModel)]="actualPassword" required autocomplete="current-password"><label for="nueva-pass">Contraseña nueva</label><input id="nueva-pass" name="nueva" type="password" [(ngModel)]="nuevaPassword" required minlength="8" autocomplete="new-password"><label for="repite-pass">Confirmar contraseña nueva</label><input id="repite-pass" name="repite" type="password" [(ngModel)]="confirmarNueva" required autocomplete="new-password"><button [disabled]="busy()||cp.invalid">Actualizar contraseña</button></form><small>Requiere que Laravel implemente el endpoint de cambio de contraseña.</small></details>
@@ -49,6 +49,6 @@
       @if(error()){<p class="int-error" role="alert">{{error()}}</p>}
       @if(mensaje()){<p class="int-message" role="status">{{mensaje()}}</p>}
     </div>
-    @if(!modalVolver()){<aside class="int-aside"><p>THE SIENNA CLUB</p><h2>Privacidad y control.</h2><p>Contraseñas y sesiones verificadas por el servidor. El token se mantiene únicamente en memoria de esta pestaña. Tus favoritos y bolsa están asociados a tu cuenta.</p><p>Usa exclusivamente cuentas de prueba hasta que la integración esté validada.</p><button class="secondary" type="button" (click)="salud()" [disabled]="busy()">Comprobar conexión Laravel</button></aside>}
+    @if(!modalVolver()){<aside class="int-aside"><p>THE SIENNA CLUB</p><h2>Privacidad y control.</h2><p>Contraseñas y sesiones verificadas por el servidor. Tu sesión se conserva temporalmente en esta pestaña y se comprueba con el servidor al recargar. Tus favoritos y bolsa están asociados a tu cuenta.</p><p>Usa exclusivamente cuentas de prueba hasta que la integración esté validada.</p><button class="secondary" type="button" (click)="salud()" [disabled]="busy()">Comprobar conexión Laravel</button></aside>}
   </div>
 </section>
