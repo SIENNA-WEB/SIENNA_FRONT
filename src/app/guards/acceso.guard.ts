@@ -27,7 +27,7 @@ export function requiereRol(rol: RolCuenta, permitirDemo = false): CanActivateFn
 
 /** Solo destinos internos conocidos; no aceptar URLs externas ni acciones automáticas. */
 export function retornoComercial(valor:string|null):string|null {
-  return valor && (/^\/(perfil|catalogo|bolsa-conectada|checkout|pedidos)$/.test(valor)||/^\/producto\/[1-9]\d*$/.test(valor)) ? valor : null;
+  return valor && (/^\/(perfil|catalogo|bolsa-conectada|checkout|pago-conectado|pedidos)$/.test(valor)||/^\/producto\/[1-9]\d*$/.test(valor)) ? valor : null;
 }
 export function flujoCliente(destino:string, redireccion?:string):CanActivateFn {
   return ()=>{

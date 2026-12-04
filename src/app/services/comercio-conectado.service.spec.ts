@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { signal } from '@angular/core';
-import { ComercioConectadoService, validarCarrito, leerFavoritosInvitado } from './comercio-conectado.service';
+import { carritoListoParaPago, ComercioConectadoService, validarCarrito, leerFavoritosInvitado } from './comercio-conectado.service';
 import { IntegrationApi, CuentaApi, CarritoApi } from './integration-api.service';
 import { CatalogoComercialService, adaptarCatalogo } from './catalogo-comercial.service';
 import { PRODUCTOS_DEMO } from '../data/productos-demo';
@@ -29,4 +29,11 @@ describe('Comercio conectado V6.3.2',()=>{
  it('conserva favoritos pendientes si falla la incorporación',async()=>{cuenta.set(null);await s.alternarFavorito(producto);cuenta.set(cliente);api.agregarFavorito.mockRejectedValueOnce(new Error('error'));expect(await s.incorporarFavoritosInvitado()).toBe(false);expect(s.favoritosInvitado()).toEqual([producto.id]);});
  it('descarta almacenamiento inválido y duplicados',()=>{expect(leerFavoritosInvitado('[1,1,0,-1,"2",null,3]')).toEqual([1,3]);expect(leerFavoritosInvitado('mal')).toEqual([]);});
  it('rechaza respuesta incompatible del servidor',()=>expect(()=>validarCarrito({...carrito,totals:{...carrito.totals,currency:'USD'}})).toThrow());
+ it('habilita el pago solo cuando hay artículos con existencias confirmadas',()=>{
+  expect(carritoListoParaPago(carrito)).toBe(true);
+  expect(carritoListoParaPago({...carrito,items:[]})).toBe(false);
+  expect(carritoListoParaPago({...carrito,items:[{...carrito.items[0],available:false}]})).toBe(false);
+  expect(carritoListoParaPago({...carrito,items:[{...carrito.items[0],quantity:3}]})).toBe(false);
+  expect(carritoListoParaPago(null)).toBe(false);
+ });
 });

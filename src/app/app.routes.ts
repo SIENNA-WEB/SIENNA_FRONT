@@ -25,7 +25,7 @@ export const routes: Routes = [
   },
   { path: 'cuenta-conectada', loadComponent: () => import('./pages/cuenta-conectada/cuenta-conectada').then(m=>m.CuentaConectada) },
   { path: 'bolsa-conectada', canActivate: [bolsaPublica()], loadComponent: () => import('./pages/bolsa-conectada/bolsa-conectada').then(m=>m.BolsaConectada) },
-  { path: 'pago-conectado', canActivate: [flujoCliente('/checkout','/bolsa-conectada?finalizar=pendiente'), requiereRol('customer')], loadComponent: () => import('./pages/pago-conectado/pago-conectado').then(m=>m.PagoConectado) },
+  { path: 'pago-conectado', canActivate: [flujoCliente('/pago-conectado'), requiereRol('customer')], loadComponent: () => import('./pages/pago-conectado/pago-conectado').then(m=>m.PagoConectado) },
   {
     path: 'login',
     canActivate: [accesoComercial()],

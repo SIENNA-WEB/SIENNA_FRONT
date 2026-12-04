@@ -4,7 +4,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { CurrencyPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { ComercioConectadoService } from '../../services/comercio-conectado.service';
+import { carritoListoParaPago, ComercioConectadoService } from '../../services/comercio-conectado.service';
 import { CatalogoComercialService, imagenLaravel } from '../../services/catalogo-comercial.service';
 import { BolsaInvitadoService } from '../../services/bolsa-invitado.service';
 import { IntegrationApi, nombreCompleto, ItemCarritoApi } from '../../services/integration-api.service';
@@ -13,6 +13,7 @@ export class BolsaConectada {
   readonly accesoModal=inject(AccesoModalService);
   readonly api=inject(IntegrationApi); readonly nombreCompleto=nombreCompleto;
   readonly comercio=inject(ComercioConectadoService); readonly invitado=inject(BolsaInvitadoService); readonly catalogo=inject(CatalogoComercialService);
+  readonly carritoListoParaPago=carritoListoParaPago;
   readonly finalizarPendiente=toSignal(inject(ActivatedRoute).queryParamMap.pipe(map(q=>q.get('finalizar')==='pendiente')),{initialValue:false});
   private intentoAutomatico=false;
   constructor(){

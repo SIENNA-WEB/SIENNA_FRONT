@@ -10,6 +10,9 @@ export function validarCarrito(c:CarritoApi):CarritoApi {
   if(!c||!idValido(c.id)||!Array.isArray(c.items)||!c.totals||c.totals.currency!=='MXN'||!Number.isFinite(c.totals.total)||c.totals.total<0||!Number.isFinite(c.totals.subtotal)||c.totals.subtotal<0||!Number.isSafeInteger(c.totals.items_count)||c.totals.items_count<0||c.items.some(i=>!idValido(i.variant_id)||i.id!==i.variant_id||!idValido(i.product_id)||!Number.isSafeInteger(i.quantity)||i.quantity<1||!Number.isFinite(i.unit_price)||i.unit_price<0||!Number.isFinite(i.subtotal)||i.subtotal<0||!Number.isSafeInteger(i.stock)||i.stock<0||typeof i.available!=='boolean')||new Set(c.items.map(i=>i.id)).size!==c.items.length)throw new Error('Formato de carrito incompatible. Actualiza antes de continuar.');
   return c;
 }
+export function carritoListoParaPago(c:CarritoApi|null):boolean {
+  return !!c&&c.items.length>0&&c.items.every(i=>i.available&&i.quantity<=i.stock);
+}
 const CLAVE_FAVORITOS='sienna-favoritos-invitado-v1';
 export function leerFavoritosInvitado(raw:string|null):number[]{
   try{const v=JSON.parse(raw||'[]');return Array.isArray(v)?[...new Set<number>(v.filter((x:unknown)=>typeof x==='number'&&Number.isSafeInteger(x)&&x>0))].slice(0,100):[];}catch{return [];}
