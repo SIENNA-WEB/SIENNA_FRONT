@@ -46,6 +46,7 @@
         <button
           type="button"
           class="favorite-toggle"
+          [disabled]="!p.demo"
           [attr.aria-pressed]="favorito()"
           [attr.aria-label]="favorito() ? 'Retirar de favoritos' : 'Guardar en favoritos'"
           (click)="toggleFavorito()"
@@ -148,6 +149,8 @@
       }
       @if (p.demo) {
         <p class="nota-demo">Producto demo · compra y disponibilidad ilustrativas.</p>
+      } @else {
+        <p class="nota-demo">Datos de Laravel · Consulta real. Compra y favoritos conectados aún no habilitados.</p>
       }
       <div class="pickup-info">
         <svg
@@ -224,8 +227,7 @@
 } @else {
   <section class="sin-producto">
     <p class="categoria">SIENNA / COLECCIÓN</p>
-    <h1>Producto no encontrado</h1>
-    <p>El producto solicitado no existe en nuestro catálogo.</p>
+    @if(catalogoGestion.loading()){<h1>Cargando producto…</h1>} @else if(catalogoGestion.error()){<h1>Catálogo no disponible</h1><p role="alert">{{catalogoGestion.error()}}</p>} @else {<h1>Producto no encontrado</h1><p>El producto solicitado no existe en nuestro catálogo.</p>}
     <a routerLink="/catalogo">Explorar la colección ↗</a>
   </section>
 }

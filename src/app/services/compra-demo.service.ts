@@ -79,6 +79,7 @@ export class CompraDemoService {
     talla: string,
     cantidad: number
   ): string | null {
+    if (!producto.demo) return 'Usa el carrito conectado cuando esté disponible.';
     if (!Number.isInteger(cantidad) || cantidad < 1) {
       return 'La cantidad no es válida.';
     }

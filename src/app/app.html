@@ -391,6 +391,12 @@
         <div class="bo-top-right"><span class="bo-demo"><i></i> Entorno demo</span><a [routerLink]="esAdmin() ? '/administracion/perfil' : '/personal/perfil'" class="bo-avatar" aria-label="Mi perfil">{{esAdmin() ? 'AD' : 'ST'}}</a></div>
       </div>
     }
+    @if(!esOperativo() && catalogoGestion.conectado()){
+      <div class="sienna-return-nav" style="padding:12px 20px; background:#f4f0eb;" role="status">
+        <span>Catálogo Laravel · Solo consulta. Carrito, favoritos y Style Studio siguen en demo.</span>
+        <button type="button" class="sienna-return" (click)="catalogoGestion.desactivar()">Volver a catálogo demo</button>
+      </div>
+    }
     <router-outlet />
   </main>
 </div>

@@ -1,4 +1,5 @@
 <article class="product-card">
+  @if(product().demo){
   <button
     type="button"
     class="card-favorite"
@@ -21,6 +22,7 @@
       />
     </svg>
   </button>
+  }
   <a
     class="product-card__image"
     [class.has-back]="!!back()"

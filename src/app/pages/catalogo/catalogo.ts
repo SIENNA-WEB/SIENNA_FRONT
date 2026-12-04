@@ -1,4 +1,4 @@
-import { CatalogoGestionDemoService } from '../../services/catalogo-gestion-demo.service';
+import { CatalogoComercialService } from '../../services/catalogo-comercial.service';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -16,7 +16,7 @@ import { COLECCIONES_EDITORIALES, ColeccionEditorialId } from '../../data/colecc
   styleUrl: './catalogo.scss',
 })
 export class Catalogo {
-  private readonly catalogoGestion = inject(CatalogoGestionDemoService);
+  readonly catalogoGestion = inject(CatalogoComercialService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly params = toSignal(this.route.queryParamMap, {
@@ -25,8 +25,8 @@ export class Catalogo {
   get categorias(){return this.catalogoGestion.categorias();}
   readonly productos = this.catalogoGestion.publicados;
   readonly filtrosAbiertos = signal(false);
-  readonly loading = signal(false);
-  readonly error = signal('');
+  readonly loading = this.catalogoGestion.loading;
+  readonly error = this.catalogoGestion.error;
   readonly perPage = signal(12);
 
   // Una sola fuente de estado para URL directa, recarga, pestañas y menú.

@@ -1,4 +1,4 @@
-import { CatalogoGestionDemoService } from '../../services/catalogo-gestion-demo.service';
+import { CatalogoComercialService } from '../../services/catalogo-comercial.service';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -15,7 +15,7 @@ import { EditorialEnlace } from '../../components/editorial-enlace/editorial-enl
   styleUrl: './inicio.scss',
 })
 export class Inicio {
-  private readonly catalogoGestion = inject(CatalogoGestionDemoService);
+  private readonly catalogoGestion = inject(CatalogoComercialService);
   private readonly route = inject(ActivatedRoute);
   private readonly routeData = toSignal(this.route.data, {
     initialValue: this.route.snapshot.data,

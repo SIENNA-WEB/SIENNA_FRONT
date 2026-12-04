@@ -21,6 +21,15 @@
       </h1>
       <p>Tu estilo, a tu manera.</p>
     </div>
+    <div class="sienna-return-nav" aria-label="Fuente del catálogo">
+      @if(catalogoGestion.conectado()){
+        <span>Catálogo conectado · Laravel / MySQL</span>
+        <button type="button" class="sienna-return" [disabled]="loading()" (click)="catalogoGestion.recargar()">Actualizar</button>
+        <button type="button" class="sienna-return" (click)="catalogoGestion.desactivar()">Volver a demo</button>
+      } @else {
+        <button type="button" class="sienna-return" (click)="catalogoGestion.activar()">Consultar catálogo conectado →</button>
+      }
+    </div>
   </header>
   <nav class="categorias" aria-label="Categorías de productos">
     <button

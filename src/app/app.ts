@@ -1,6 +1,6 @@
 import { AccesoDemoService } from './services/acceso-demo.service';
 import { IntegrationApi } from './services/integration-api.service';
-import { CatalogoGestionDemoService } from './services/catalogo-gestion-demo.service';
+import { CatalogoComercialService } from './services/catalogo-comercial.service';
 import { CurrencyPipe } from '@angular/common';
 import { afterNextRender, type AfterRenderRef, Component, computed, ElementRef, HostListener, inject, Injector, signal } from '@angular/core';
 import { filter } from 'rxjs';
@@ -19,7 +19,7 @@ import { NAVEGACION_HOMES } from './data/homes-comerciales';
   styleUrl: './app.scss',
 })
 export class App {
-  private readonly catalogoGestion = inject(CatalogoGestionDemoService);
+  readonly catalogoGestion = inject(CatalogoComercialService);
   private readonly router = inject(Router);
   private readonly element: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly favoritos = inject(FavoritosDemoService);
@@ -107,7 +107,7 @@ export class App {
     () => this.esInicio() && !this.desplazado() && !this.panelAbierto(),
   );
   readonly favoritosProductos = computed(() =>
-    this.catalogoGestion.publicados().filter((p) => this.favoritos.contiene(p.id)),
+    this.catalogoGestion.publicados().filter((p) => p.demo && this.favoritos.contiene(p.id)),
   );
   readonly seasonalLinks = [
     { label: 'NEW IN', query: { coleccion: 'new-in' } },

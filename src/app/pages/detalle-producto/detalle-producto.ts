@@ -1,6 +1,6 @@
 import { SUCURSAL_DEMO } from '../../data/sucursal-demo';
 import { StyleStudioService } from '../../services/style-studio.service';
-import { CatalogoGestionDemoService } from '../../services/catalogo-gestion-demo.service';
+import { CatalogoComercialService } from '../../services/catalogo-comercial.service';
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, effect, inject, linkedSignal } from '@angular/core';
 
@@ -21,7 +21,7 @@ import { FavoritosDemoService } from '../../services/favoritos-demo.service';
 })
 export class DetalleProducto {
   readonly sucursalDemo = SUCURSAL_DEMO;
-  private readonly catalogoGestion = inject(CatalogoGestionDemoService);
+  readonly catalogoGestion = inject(CatalogoComercialService);
   readonly colorPrenda = colorPrenda;
   private readonly studio=inject(StyleStudioService);
 
@@ -41,8 +41,8 @@ export class DetalleProducto {
     return this.catalogoGestion.publicados().find((p) => p.id === id);
   });
 
-  constructor(){effect(()=>{const p=this.producto();if(p)this.studio.registrarVista(p.id);});}
-  readonly complementos=computed(()=>{const p=this.producto();return p?this.studio.complementos(p,this.colorSeleccionado()||p.color):[];});
+  constructor(){effect(()=>{const p=this.producto();if(p?.demo)this.studio.registrarVista(p.id);});}
+  readonly complementos=computed(()=>{const p=this.producto();return p?.demo?this.studio.complementos(p,this.colorSeleccionado()||p.color):[];});
 
   readonly colores = computed(() => [
     ...new Set(this.producto()?.variantes.map((v) => v.color) ?? []),
@@ -63,7 +63,7 @@ export class DetalleProducto {
   readonly tallaSeleccionada = linkedSignal(() => { this.parametros(); return ''; });
   readonly cantidad = linkedSignal(() => { this.parametros(); return 1; });
   readonly mensaje = linkedSignal(() => { this.parametros(); return ''; });
-  readonly favorito = computed(() => this.favoritos.contiene(this.producto()?.id ?? -1));
+  readonly favorito = computed(() => !!this.producto()?.demo && this.favoritos.contiene(this.producto()?.id ?? -1));
 
   // GALERÍA
 
@@ -136,7 +136,7 @@ export class DetalleProducto {
 
   readonly puedeAgregar = computed(
     () =>
-      !!this.variante() &&
+      !!this.producto()?.demo && !!this.variante() &&
       this.existencia() > 0 &&
       this.cantidad() >= 1 &&
       this.cantidad() <= this.existencia(),
@@ -167,7 +167,7 @@ export class DetalleProducto {
 
   toggleFavorito(): void {
     const id = this.producto()?.id;
-    if (id) this.favoritos.toggle(id);
+    if (id && this.producto()?.demo) this.favoritos.toggle(id);
   }
 
   // AGREGAR AL CARRITO
