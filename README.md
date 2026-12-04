@@ -36,6 +36,8 @@ Abrir `http://localhost:4200` y visitar, por ejemplo, `/catalogo`, `/producto/1`
 npm run build
 ```
 
+En compilaciones de producción, los estilos de componente generan una advertencia al superar 4 kB y bloquean la compilación al superar 10 kB.
+
 El prototipo permite demostrar pantallas e interacciones con información ficticia. El flujo de pago, las cuentas persistentes y las reglas transaccionales definitivas se desarrollarán mediante Laravel/MySQL en una fase posterior. **No se deben utilizar credenciales o información personal reales en el entorno demo.**
 
 ## Equipo responsable y aportaciones realizadas
