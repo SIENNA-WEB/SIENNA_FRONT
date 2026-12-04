@@ -52,8 +52,8 @@ export const COLECCIONES_EDITORIALES: Record<ColeccionEditorialId, ColeccionEdit
   },
 };
 
-export function productosColeccion(id: ColeccionEditorialId) {
+export function productosColeccion(id: ColeccionEditorialId, productos = PRODUCTOS_DEMO) {
   return COLECCIONES_EDITORIALES[id].productoIds
-    .map((productoId) => PRODUCTOS_DEMO.find((p) => p.id === productoId))
+    .map((productoId) => productos.find((p) => p.id === productoId))
     .filter((p): p is (typeof PRODUCTOS_DEMO)[number] => !!p);
 }

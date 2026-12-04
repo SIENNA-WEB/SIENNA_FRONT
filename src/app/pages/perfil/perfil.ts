@@ -1,118 +1,65 @@
-
-import { CurrencyPipe } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
+import { CatalogoComercialService } from '../../services/catalogo-comercial.service';
+import { ComercioConectadoService } from '../../services/comercio-conectado.service';
+import { HistorialPedidosService, estadoPedido } from '../../services/historial-pedidos.service';
+import { CurrencyPipe, DatePipe, NgTemplateOutlet } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { TIENDA_REAL } from '../../services/modo-tienda';
 import { RouterLink } from '@angular/router';
+import { CatalogoGestionDemoService } from '../../services/catalogo-gestion-demo.service';
+import { StyleStudioService } from '../../services/style-studio.service';
+import { FavoritosDemoService } from '../../services/favoritos-demo.service';
+import { CompraDemoService } from '../../services/compra-demo.service';
+import { PerfilDemoService } from '../../services/perfil-demo.service';
+import { IntegrationApi, mensajeApi, nombreCompleto } from '../../services/integration-api.service';
+import { imagenPieza } from '../../data/style-studio';
+import { colorPrenda } from '../../utils/color-producto';
 
-import {
-  PRODUCTOS_DEMO,
-  ProductoDemo,
-} from '../../data/productos-demo';
-
-type Categoria = ProductoDemo['categoria'];
-
-@Component({
-  selector: 'app-perfil',
-  imports: [CurrencyPipe, RouterLink],
-  templateUrl: './perfil.html',
-  styleUrl: './perfil.scss',
-})
+@Component({ selector: 'app-perfil', imports: [CurrencyPipe, DatePipe, NgTemplateOutlet, RouterLink, FormsModule], providers: [HistorialPedidosService], templateUrl: './perfil.html', styleUrl: './perfil.scss' })
 export class Perfil {
-  // Datos ficticios. No existe una sesión autenticada.
-  readonly nombre = signal('Cliente de ejemplo');
-  readonly correo = signal('cliente@ejemplo.com');
+  readonly catalogoReal=inject(CatalogoComercialService);
+  readonly comercio=inject(ComercioConectadoService);
+  readonly favoritosReales=computed(()=>this.catalogoReal.conectado()?this.catalogoReal.publicados().filter(p=>!p.demo&&this.comercio.contiene(p)):[]);
+  readonly tiendaReal=inject(TIENDA_REAL);
+  readonly historial=this.tiendaReal?inject(HistorialPedidosService):null;
+  readonly estadoPedido=estadoPedido;
+  private readonly catalogo = inject(CatalogoGestionDemoService);
+  private readonly favoritosService = inject(FavoritosDemoService);
+  readonly studio = inject(StyleStudioService);
+  readonly compra = inject(CompraDemoService);
+  readonly api = inject(IntegrationApi);
+  readonly perfil = inject(PerfilDemoService);
+  readonly datos = this.perfil.datos;
+  readonly cuenta = this.api.cuenta;
+  readonly preferencias = this.studio.preferencias;
+  readonly editando = signal(false);
   readonly mensaje = signal('');
-
-  readonly tallas = ['CH', 'M', 'G', 'XG'];
-  readonly colores = ['Beige', 'Negro', 'Blanco', 'Azul'];
-
-  readonly categorias: Categoria[] = [
-    'Mujer',
-    'Hombre',
-    'Infantil',
-  ];
-
-  readonly tallaPreferida = signal('M');
-  readonly colorPreferido = signal('Beige');
-  readonly categoriasSeleccionadas = signal<Categoria[]>(['Mujer']);
-
-  readonly favoritosIds = signal<number[]>([1]);
-
-  readonly favoritos = computed(() =>
-    PRODUCTOS_DEMO.filter(producto =>
-      this.favoritosIds().includes(producto.id)
-    )
-  );
-
-  // Historial ficticio para demostrar la interfaz.
-  readonly vistosRecientemente = PRODUCTOS_DEMO.slice(0, 2);
-
-  // Recomendación sencilla, sin inteligencia artificial.
-  readonly recomendaciones = computed(() => {
-    const categorias = this.categoriasSeleccionadas();
-
-    return PRODUCTOS_DEMO.filter(producto =>
-      categorias.includes(producto.categoria)
-    ).slice(0, 4);
-  });
-
-  actualizarNombre(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.nombre.set(input.value);
-    this.mensaje.set('');
-  }
-
-  actualizarCorreo(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.correo.set(input.value);
-    this.mensaje.set('');
-  }
-
-  guardarDatos(event: Event): void {
-    event.preventDefault();
-
-    const nombre = this.nombre().trim();
-    const correo = this.correo().trim();
-
-    const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
-
-    if (!nombre || !correoValido) {
-      this.mensaje.set(
-        'Ingresa un nombre y un correo electrónico válido.'
-      );
-      return;
-    }
-
-    this.mensaje.set(
-      'Cambios aplicados únicamente en esta demostración. ' +
-      'No se guardaron en una cuenta ni en una base de datos.'
-    );
-  }
-
-  seleccionarTalla(talla: string): void {
-    this.tallaPreferida.set(talla);
-  }
-
-  seleccionarColor(color: string): void {
-    this.colorPreferido.set(color);
-  }
-
-  alternarCategoria(categoria: Categoria): void {
-    this.categoriasSeleccionadas.update(actuales =>
-      actuales.includes(categoria)
-        ? actuales.filter(valor => valor !== categoria)
-        : [...actuales, categoria]
-    );
-  }
-
-  esFavorito(id: number): boolean {
-    return this.favoritosIds().includes(id);
-  }
-
-  alternarFavorito(id: number): void {
-    this.favoritosIds.update(actuales =>
-      actuales.includes(id)
-        ? actuales.filter(valor => valor !== id)
-        : [...actuales, id]
-    );
+  readonly error = signal('');
+  readonly cerrando = signal(false);
+  readonly todosFavoritos = signal(false);
+  readonly todasRecomendaciones = signal(false);
+  borrador = { ...this.datos() };
+  readonly favoritos = computed(() => this.catalogo.publicados().filter(p => this.favoritosService.contiene(p.id)));
+  readonly vistosRecientemente = computed(() => this.studio.vistos().map(id => this.catalogo.publicados().find(p => p.id === id)).filter(p => p !== undefined));
+  readonly recomendaciones = computed(() => this.studio.paraTi());
+  readonly recientes = computed(() => this.compra.pedidos().slice(0, 3));
+  readonly looks = computed(() => this.studio.guardados().map(l => ({ ...l, nombre: this.studio.nombreGuardado(l), piezasVigentes: this.studio.resolver(l.piezas) })));
+  readonly nombreVisible = computed(() => {const cuenta=this.cuenta();return cuenta?nombreCompleto(cuenta):this.datos().nombre;});
+  readonly iniciales = computed(() => this.nombreVisible().trim().split(/\s+/).slice(0, 2).map(s => s[0]?.toUpperCase() || '').join(''));
+  readonly imagenPieza = imagenPieza;
+  readonly colorPrenda = colorPrenda;
+  editarDatos() { if (this.cuenta()) return; this.borrador = { ...this.datos() }; this.editando.set(true); this.mensaje.set(''); this.error.set(''); }
+  cancelar() { this.editando.set(false); this.error.set(''); this.borrador = { ...this.datos() }; }
+  guardarDatos() { if (this.cuenta() || !this.editando()) return; const error = this.perfil.guardar(this.borrador); this.error.set(error || ''); if (!error) { this.editando.set(false); this.mensaje.set('Datos de demostración actualizados en esta sesión.'); } }
+  esFavorito(id: number) { return this.favoritosService.contiene(id); }
+  alternarFavorito(id: number) { if (!this.cuenta()) this.favoritosService.toggle(id); }
+  quitarLook(id: string) { if (!this.cuenta()) this.studio.quitarGuardado(id); }
+  ir(id: string) { if (typeof document !== 'undefined') document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  async salir() {
+    if (!this.cuenta() || this.cerrando()) return;
+    this.cerrando.set(true); this.mensaje.set(''); this.error.set('');
+    try { await this.api.salir(); this.mensaje.set('Sesión conectada cerrada.'); }
+    catch (e) { this.error.set('Se cerró el acceso local, pero no se pudo confirmar la revocación del servidor. ' + mensajeApi(e)); }
+    finally { this.cerrando.set(false); }
   }
 }

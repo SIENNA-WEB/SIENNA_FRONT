@@ -1,7 +1,8 @@
+import { CatalogoComercialService } from '../../services/catalogo-comercial.service';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { PRODUCTOS_DEMO, ProductoDemo } from '../../data/productos-demo';
+import { ProductoDemo } from '../../data/productos-demo';
 import { CATEGORIAS_CATALOGO } from '../../data/catalogo-taxonomia';
 import { ProductoCard } from '../../components/producto-card/producto-card';
 import { ImagenEditorial } from '../../components/imagen-editorial/imagen-editorial';
@@ -15,16 +16,17 @@ import { COLECCIONES_EDITORIALES, ColeccionEditorialId } from '../../data/colecc
   styleUrl: './catalogo.scss',
 })
 export class Catalogo {
+  readonly catalogoGestion = inject(CatalogoComercialService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly params = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
   });
-  readonly categorias = CATEGORIAS_CATALOGO;
-  readonly productos = PRODUCTOS_DEMO;
+  get categorias(){return this.catalogoGestion.categorias();}
+  readonly productos = this.catalogoGestion.publicados;
   readonly filtrosAbiertos = signal(false);
-  readonly loading = signal(false);
-  readonly error = signal('');
+  readonly loading = this.catalogoGestion.loading;
+  readonly error = this.catalogoGestion.error;
   readonly perPage = signal(12);
 
   // Una sola fuente de estado para URL directa, recarga, pestañas y menú.
@@ -69,7 +71,7 @@ export class Catalogo {
   readonly filtered = computed(() => {
     if (!this.seleccionValida()) return [];
     const q = this.busqueda().trim().toLocaleLowerCase('es-MX');
-    return this.productos.filter(
+    return this.productos().filter(
       (p) =>
         (!this.categoria() || p.categoria === this.categoria()) &&
         (!this.subcategoria() || p.subcategoria === this.subcategoria()) &&
@@ -99,7 +101,7 @@ export class Catalogo {
     this.filtered().slice((this.page() - 1) * this.perPage(), this.page() * this.perPage()),
   );
   readonly scopeProducts = computed(() =>
-    this.productos.filter(
+    this.productos().filter(
       (p) =>
         (!this.categoria() || p.categoria === this.categoria()) &&
         (!this.subcategoria() || p.subcategoria === this.subcategoria()) &&

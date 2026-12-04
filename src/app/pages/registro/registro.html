@@ -18,6 +18,8 @@
       </p>
     </div>
 
+    <p><a routerLink="/cuenta-conectada" [queryParams]="{modo: 'registro', acceso: 'login'}" class="volver">Crear cuenta real en Laravel →</a></p>
+    <p class="descripcion">El formulario inferior conserva la demostración académica.</p>
     <form
       [formGroup]="formulario"
       (ngSubmit)="registrar()"

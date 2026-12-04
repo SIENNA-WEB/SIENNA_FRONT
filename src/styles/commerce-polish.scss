@@ -148,3 +148,5 @@ app-root app-checkout .opcion-entrega { background: #faf8f5; border-left: 3px so
  app-root app-carrito .resumen-fila { gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { app-root .home-menu-photo img { transition: none; } }
+
+app-root .favorito-compra{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 16px;padding-bottom:12px;border-bottom:1px solid #e8e1da}app-root .favorito-compra label,app-root .favorito-compra select{grid-column:1/-1}app-root .favorito-compra select{min-width:0;background:#fff;color:#292321;border:1px solid #d9d0c8;padding:8px;font:inherit}app-root .favorito-compra label{font-size:12px;color:#70645d}

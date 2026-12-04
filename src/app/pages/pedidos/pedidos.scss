@@ -190,7 +190,7 @@
 
 @media (max-width: 600px) {
   .pedidos-pagina {
-    padding: 25px 0 60px;
+    padding: 25px 15px 60px;
   }
 
   .pedido {
@@ -205,3 +205,5 @@
     font-size: 40px;
   }
 }
+
+.real-ref{overflow-wrap:anywhere;font-size:clamp(17px,2.5vw,25px)!important}.real-pages{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0}.real-detail{background:#faf8f5;margin-top:20px}.real-detail .producto{justify-content:space-between}.pedido>.sienna-return{margin-top:16px}

@@ -42,7 +42,13 @@
         </div>
       </div>
 
-      <a routerLink="/pedidos" class="boton-principal">
+      <div class="confirmacion-resumen">
+        <strong>{{ sucursalDemo.nombre }}</strong>
+        <p>{{ sucursalDemo.direccion }}</p>
+        <p>{{ sucursalDemo.horario }}</p>
+        <p>Ubicación de referencia académica. Espera la confirmación de que tu pedido está listo.</p>
+      </div>
+      <a routerLink="/pedidos" [queryParams]="{ origen: 'compra' }" class="boton-principal">
         VER SEGUIMIENTO DEL PEDIDO →
       </a>
 
@@ -59,6 +65,8 @@
       </a>
 
       <p class="etiqueta">CHECKOUT · SIENNA</p>
+      <p><a routerLink="/pago-conectado" class="enlace-volver">Checkout conectado a Shopify (pruebas) →</a></p>
+
       <h1>Finalizar pedido</h1>
       <p>
         Verifica tu información y confirma tu pedido
@@ -140,11 +148,9 @@
 
             <div class="opcion-entrega">
               <strong>Recolección en sucursal SIENNA</strong>
-              <p>
-                Única sucursal de demostración.
-                La dirección y los horarios están pendientes
-                de definición.
-              </p>
+              <p><strong>{{ sucursalDemo.nombre }}</strong><br>{{ sucursalDemo.direccion }}</p>
+              <p><strong>Horario:</strong> {{ sucursalDemo.horario }}</p>
+              <p>Ubicación de referencia para la demostración académica. Espera a que el pedido esté listo antes de acudir.</p>
               <p>No se realizan envíos a domicilio.</p>
             </div>
           </div>

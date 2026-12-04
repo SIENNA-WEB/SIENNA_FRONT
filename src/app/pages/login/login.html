@@ -27,6 +27,8 @@
     </div>
 
     <!-- FORMULARIO -->
+    <p><a routerLink="/cuenta-conectada" [queryParams]="{acceso: 'login'}" class="volver">Acceso conectado a Laravel / Recuperación de contraseña →</a></p>
+
     <form
       [formGroup]="formulario"
       (ngSubmit)="enviar()"

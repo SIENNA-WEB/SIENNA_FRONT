@@ -1,3 +1,4 @@
+import { CatalogoComercialService } from '../../services/catalogo-comercial.service';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -14,6 +15,7 @@ import { EditorialEnlace } from '../../components/editorial-enlace/editorial-enl
   styleUrl: './inicio.scss',
 })
 export class Inicio {
+  private readonly catalogoGestion = inject(CatalogoComercialService);
   private readonly route = inject(ActivatedRoute);
   private readonly routeData = toSignal(this.route.data, {
     initialValue: this.route.snapshot.data,
@@ -35,7 +37,7 @@ export class Inicio {
   imagenHeroCargada(id: string, provisional: boolean): void {
     this.provisionalHeroes.update((current) => ({ ...current, [id]: provisional }));
   }
-  private readonly productos = computed(() => seleccionHome(this.home()));
+  private readonly productos = computed(() => seleccionHome(this.home(), this.catalogoGestion.publicados()));
   get novedades() {
     return this.productos().novedades;
   }

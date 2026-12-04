@@ -1,7 +1,9 @@
+import { SUCURSAL_DEMO } from '../data/sucursal-demo';
+import { OperacionDemoService, EstadoPedido } from './operacion-demo.service';
+import { CatalogoGestionDemoService } from './catalogo-gestion-demo.service';
 
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import {
-  PRODUCTOS_DEMO,
   ProductoDemo,
 } from '../data/productos-demo';
 
@@ -24,13 +26,15 @@ export interface PedidoDemo {
   articulos: ArticuloCarrito[];
   unidades: number;
   total: number;
-  estado: 'Recibido';
+  estado: EstadoPedido;
 }
 
 @Injectable({
   providedIn: 'root',
 })
 export class CompraDemoService {
+  private readonly operacion = inject(OperacionDemoService);
+  private readonly catalogoGestion = inject(CatalogoGestionDemoService);
   private readonly articulosState =
     signal<ArticuloCarrito[]>([]);
 
@@ -38,7 +42,7 @@ export class CompraDemoService {
     signal<PedidoDemo[]>([]);
 
   readonly articulos = this.articulosState.asReadonly();
-  readonly pedidos = this.pedidosState.asReadonly();
+  readonly pedidos = computed(()=>this.pedidosState().map(p=>({...p,estado:this.operacion.pedidos().find(o=>o.folio===p.folio)?.estado??p.estado})));
 
   readonly totalUnidades = computed(() =>
     this.articulos().reduce(
@@ -58,7 +62,7 @@ export class CompraDemoService {
   readonly total = computed(() => this.subtotal());
 
   stockDisponible(articulo: ArticuloCarrito): number {
-    const producto = PRODUCTOS_DEMO.find(
+    const producto = this.catalogoGestion.publicados().find(
       p => p.id === articulo.productoId
     );
 
@@ -75,11 +79,13 @@ export class CompraDemoService {
     talla: string,
     cantidad: number
   ): string | null {
+    if (!producto.demo) return 'Usa el carrito conectado cuando esté disponible.';
     if (!Number.isInteger(cantidad) || cantidad < 1) {
       return 'La cantidad no es válida.';
     }
 
-    const variante = producto.variantes.find(
+    const vigente=this.catalogoGestion.publicados().find(p=>p.id===producto.id);
+    const variante = vigente?.variantes.find(
       v => v.color === color && v.talla === talla
     );
 
@@ -122,7 +128,7 @@ export class CompraDemoService {
         clave,
         productoId: producto.id,
         nombre: producto.nombre,
-        precio: producto.precio,
+        precio: variante.precio,
         imagen,
         color,
         talla,
@@ -130,6 +136,17 @@ export class CompraDemoService {
       },
     ]);
 
+    return null;
+  }
+
+  /** Alta conjunta: valida cada pieza con las mismas reglas del carrito y revierte el lote ante un error. */
+  agregarLote(piezas: { producto: ProductoDemo; color: string; talla: string; cantidad: number }[]): string | null {
+    if (!piezas.length) return 'Selecciona al menos una prenda.';
+    const anterior = this.articulos();
+    for (const p of piezas) {
+      const error = this.agregarProducto(p.producto, p.color, p.talla, p.cantidad);
+      if (error) { this.articulosState.set(anterior); return error; }
+    }
     return null;
   }
 
@@ -208,14 +225,17 @@ export class CompraDemoService {
       };
     }
 
-    const numero = this.pedidos().length + 1;
+    const actualizados=articulos.map(a=>{const p=this.catalogoGestion.publicados().find(p=>p.id===a.productoId)!;const v=p.variantes.find(v=>v.color===a.color&&v.talla===a.talla)!;return {...a,precio:v.precio,nombre:p.nombre};});
+    if(actualizados.some((a,i)=>a.precio!==articulos[i].precio)){this.articulosState.set(actualizados);return {pedido:null,error:'El precio cambió. Revisa el total actualizado y vuelve a confirmar.'};}
+    const operacion=this.operacion.registrarCompra({cliente:nombre.trim(),correo:correo.trim(),fecha:new Date().toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'numeric'}),total:this.total(),articulos:actualizados.map(a=>`${a.cantidad} × ${a.nombre} (${a.talla} / ${a.color})`).join(' · '),sucursal:SUCURSAL_DEMO.nombre});
+    for(const a of actualizados){const v=this.catalogoGestion.publicados().find(p=>p.id===a.productoId)!.variantes.find(v=>v.color===a.color&&v.talla===a.talla)!;this.catalogoGestion.ajustar(a.productoId,v.id,-a.cantidad,`Compra ${operacion.folio}`,'Checkout demo');}
 
     const pedido: PedidoDemo = {
-      folio: `SIENNA-DEMO-${String(numero).padStart(3, '0')}`,
+      folio: operacion.folio!,
       fecha: new Date().toLocaleString('es-MX'),
       clienteNombre: nombre.trim(),
       clienteCorreo: correo.trim(),
-      articulos: articulos.map(a => ({ ...a })),
+      articulos: actualizados,
       unidades: this.totalUnidades(),
       total: this.total(),
       estado: 'Recibido',

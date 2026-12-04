@@ -58,6 +58,11 @@
     </div>
   </section>
 
+  <section class="studio-entry studio-entry-feature" aria-labelledby="studio-entry-title">
+    <div class="studio-entry-copy"><p>SIENNA / PERSONAL STYLING</p><h2 id="studio-entry-title">Your style.<br><em>Your rules.</em></h2><span>Descubre combinaciones de nuestra colección según tus gustos, tallas y presupuesto.</span><a routerLink="/style-studio" [queryParams]="catalogQuery()">CREAR MI LOOK <span aria-hidden="true">↗</span></a></div>
+    <div class="studio-entry-pictures"><img [src]="home().categoria==='Hombre'?'/imagenes/home/hombre-mobile.webp':home().categoria==='Infantil'?'/imagenes/home/infantil-mobile.webp':'/imagenes/home/hero-essential-mobile.webp'" alt="Inspiración de la colección" loading="lazy"><img src="/imagenes/home/mosaico-new-in.webp" alt="Selección editorial SIENNA" loading="lazy"><span>THE PERSONAL EDIT / 01</span></div>
+  </section>
+
   <nav class="campaign-mosaics" aria-label="Explorar la campaña">
     @for (tile of campaign().mosaicos; track tile.imagen.src) {
       <app-editorial-enlace class="mosaic" [tile]="tile" />

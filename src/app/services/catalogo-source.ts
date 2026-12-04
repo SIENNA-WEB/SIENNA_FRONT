@@ -1,7 +1,8 @@
+import { CatalogoGestionDemoService } from './catalogo-gestion-demo.service';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, of, map } from 'rxjs';
-import { CategoriaProducto, PRODUCTOS_DEMO, ProductoDemo } from '../data/productos-demo';
+import { CategoriaProducto, ProductoDemo } from '../data/productos-demo';
 
 export interface CatalogoQuery { q?: string; categoria_id?: string; categoria?: CategoriaProducto; talla?: string; color?: string; precio_min?: number; precio_max?: number; pagina?: number; por_pagina?: number; }
 export interface CatalogoPage<T> { data: T[]; meta: { pagina: number; por_pagina: number; total: number }; }
@@ -12,13 +13,14 @@ export interface CatalogoApiCard { id: number; nombre: string; imagen: string; p
 /** Fuente intercambiable: demo explícita por defecto; HTTP solo cuando se configure su URL. */
 @Injectable({ providedIn: 'root' })
 export class CatalogoSource {
+  private readonly catalogoGestion = inject(CatalogoGestionDemoService);
   private readonly http = inject(HttpClient);
   private readonly baseUrl = (globalThis as typeof globalThis & { SIENNA_API_URL?: string }).SIENNA_API_URL;
   readonly isDemo = !this.baseUrl;
 
   list(query: CatalogoQuery): Observable<CatalogoPage<ProductoDemo | CatalogoApiCard>> {
     if (!this.baseUrl) {
-      let products = PRODUCTOS_DEMO.filter(p => (!query.q || `${p.nombre} ${p.categoria} ${p.color}`.toLocaleLowerCase('es-MX').includes(query.q.toLocaleLowerCase('es-MX')))
+      let products = this.catalogoGestion.publicados().filter(p => (!query.q || `${p.nombre} ${p.categoria} ${p.color}`.toLocaleLowerCase('es-MX').includes(query.q.toLocaleLowerCase('es-MX')))
         && (!query.talla || p.variantes.some(v => v.talla === query.talla))
         && (!query.color || p.variantes.some(v => v.color === query.color))
         && (query.precio_min === undefined || p.precio >= query.precio_min)
@@ -33,7 +35,7 @@ export class CatalogoSource {
   }
 
   detail(id: string): Observable<ProductoDemo | CatalogoApiProduct | undefined> {
-    if (!this.baseUrl) return of(PRODUCTOS_DEMO.find(p => String(p.id) === id));
+    if (!this.baseUrl) return of(this.catalogoGestion.publicados().find(p => String(p.id) === id));
     if (!/^\d+$/.test(id)) return of(undefined);
     return this.http.get<{ data: CatalogoApiProduct }>(`${this.baseUrl}/api/v1/productos/${id}`).pipe(map(response => response.data));
   }

@@ -59,3 +59,8 @@ app-root {
     }
   }
 }
+
+app-root .commercial-navigation .studio-nav-link{font-weight:700;letter-spacing:.07em;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+app-root .commercial-navigation .studio-nav-link span{font-size:15px}
+app-root .commercial-navigation .studio-nav-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:600px){app-root .commercial-navigation{gap:clamp(8px,3vw,20px);padding-inline:8px}app-root .commercial-navigation a{font-size:clamp(9px,2.65vw,12px);white-space:nowrap}app-root .commercial-navigation .studio-nav-link{letter-spacing:0;gap:3px}}

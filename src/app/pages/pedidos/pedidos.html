@@ -1,5 +1,27 @@
+@if(tiendaReal){
+<section class="pedidos-pagina">
+  <nav class="sienna-return-nav"><a class="sienna-return" [routerLink]="retorno().ruta">← {{retorno().texto}}</a></nav>
+  <header class="encabezado"><p class="etiqueta">SIENNA · MI CUENTA</p><h1>Mis pedidos</h1><p>Consulta el estado de tus compras y su recolección en sucursal.</p></header>
+  @if(historial;as h){
+    @if(h.busy()){<p role="status">Consultando tus pedidos…</p>}
+    @else if(h.error()){<div class="sin-pedidos"><p role="alert">{{h.error()}}</p><button class="sienna-return" type="button" (click)="h.cargar()">Reintentar</button></div>}
+    @else if(h.pagina();as p){
+      @if(!p.items.length){<div class="sin-pedidos"><h2>Aún no tienes pedidos</h2><p>Cuando exista un pedido asociado a tu cuenta, aparecerá aquí.</p><a routerLink="/catalogo">EXPLORAR CATÁLOGO →</a></div>}
+      @for(o of p.items;track o.id){<article class="pedido"><div class="pedido-cabecera"><div><p class="etiqueta">PEDIDO · {{o.id}}</p><h2 class="real-ref">{{o.order_ref}}</h2><p class="fecha">{{o.ordered_at | date:'medium'}}</p></div><span class="estado">{{estadoPedido(o.status)}}</span></div><div class="total"><span>{{o.items.length}} variante(s)</span><strong>{{o.total | currency:o.currency:'symbol-narrow'}} {{o.currency}}</strong></div><button class="sienna-return" type="button" [disabled]="h.detalleBusy()" (click)="h.abrir(o.id)">Consultar detalle →</button></article>}
+      @if(p.meta.last_page>1){<nav class="real-pages" aria-label="Paginación"><button class="sienna-return" type="button" [disabled]="p.meta.current_page<=1" (click)="h.cargar(p.meta.current_page-1)">← Anterior</button><span>Página {{p.meta.current_page}} de {{p.meta.last_page}}</span><button class="sienna-return" type="button" [disabled]="p.meta.current_page>=p.meta.last_page" (click)="h.cargar(p.meta.current_page+1)">Siguiente →</button></nav>}
+      @if(h.detalleBusy()){<p role="status">Consultando detalle…</p>}
+      @if(h.detalleError()){<p role="alert">{{h.detalleError()}}</p>}
+      @if(h.detalle();as d){<article class="pedido real-detail"><div class="pedido-cabecera"><div><p class="etiqueta">DETALLE DEL PEDIDO</p><h2 class="real-ref">{{d.order_ref}}</h2></div><button class="sienna-return" type="button" (click)="h.cerrarDetalle()">Cerrar detalle</button></div><div class="seguimiento"><h3>Estado actual: {{estadoPedido(d.status)}}</h3>@if(d.status==='pendiente_pago'){<p>El pago aún no está confirmado. No acudas a la sucursal.</p>@if(d.expires_at){<p class="nota">Vencimiento informado: {{d.expires_at | date:'medium'}}</p>}}@else if(d.status==='para_retiro'){<p>El servidor indica que el pedido está listo para recoger.</p>}@else if(d.status==='pagado'){<p>Espera la confirmación de recolección.</p>}<p class="nota">{{sucursalDemo.nombre}} · {{sucursalDemo.direccion}} · {{sucursalDemo.horario}}. Ubicación académica de referencia.</p></div>@for(i of d.items;track i.variant_id){<div class="producto"><div><strong>{{i.name}}</strong><p>{{i.color}} · Talla {{i.size}} · {{i.quantity}} unidades · {{i.sku}}</p></div><strong>{{i.subtotal | currency:d.currency:'symbol-narrow'}}</strong></div>}<div class="total"><span>Total</span><strong>{{d.total | currency:d.currency:'symbol-narrow'}} {{d.currency}}</strong></div></article>}
+    }
+    <button class="sienna-return" type="button" [disabled]="h.busy()" (click)="h.cargar(h.pagina()?.meta?.current_page || 1)">Actualizar pedidos</button>
+  }
+</section>
+} @else {
 
 <section class="pedidos-pagina">
+  <nav class="sienna-return-nav" aria-label="Regresar de mis pedidos">
+    <a [routerLink]="retorno().ruta" class="sienna-return"><span aria-hidden="true">←</span> {{ retorno().texto }}</a>
+  </nav>
   <header class="encabezado">
     <p class="etiqueta">SIENNA · MI CUENTA</p>
     <h1>Mis pedidos</h1>
@@ -31,25 +53,22 @@
           <h3>Seguimiento para recolección</h3>
 
           <ol>
-            <li class="actual">
-              <strong>Pedido recibido</strong>
-              <span>Confirmación simulada registrada</span>
-            </li>
-            <li>
-              <strong>En preparación</strong>
-              <span>Pendiente</span>
-            </li>
-            <li>
-              <strong>Listo para recoger</strong>
-              <span>Pendiente</span>
-            </li>
-            <li>
-              <strong>Entregado en sucursal</strong>
-              <span>Pendiente</span>
-            </li>
+            @for (estado of estados; track estado; let i = $index) {
+              <li [class.actual]="paso(pedido.estado)>=i">
+                <strong>{{estado==='Entregado'?'Entregado en sucursal':estado}}</strong>
+                <span>{{paso(pedido.estado)>i?'Completado':paso(pedido.estado)===i?'Estado actual':'Pendiente'}}</span>
+              </li>
+            }
           </ol>
         </div>
 
+        <div class="seguimiento">
+          <h3>Punto de recolección</h3>
+          <p><strong>{{ sucursalDemo.nombre }}</strong></p>
+          <p>{{ sucursalDemo.direccion }}</p>
+          <p><strong>Horario:</strong> {{ sucursalDemo.horario }}</p>
+          <p class="nota">Ubicación de referencia académica. @if (pedido.estado !== 'Entregado') { Espera a que el pedido esté listo para recoger. }</p>
+        </div>
         <div class="productos">
           @for (articulo of pedido.articulos; track articulo.clave) {
             <div class="producto">
@@ -88,7 +107,9 @@
     }
   }
 
-  <a routerLink="/catalogo" class="volver">
-    ← Volver al catálogo
-  </a>
+  @if (retorno().ruta === '/perfil' && compra.pedidos().length) {
+    <a routerLink="/catalogo" class="volver">← Volver al catálogo</a>
+  }
 </section>
+
+}

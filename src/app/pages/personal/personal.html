@@ -1,5 +1,5 @@
 <div class="ops-shell">
-    <main class="ops-main">@if(aviso()){<div class="ops-notice" role="status">{{aviso()}}</div>}
+    <div class="ops-main">@if(aviso()){<div class="ops-notice" role="status">{{aviso()}}</div>}
         @if(seccion()==='perfil'){<div class="ops-heading">
             <p>CUENTA DE PERSONAL</p>
             <h1>Mi perfil</h1>
@@ -8,98 +8,11 @@
             <div class="avatar">MR</div>
             <div>
                 <h2>Mario Ruiz</h2>
-                <p>Personal de tienda · Sucursal Centro</p>
-                <p>mario&#64;ejemplo.com</p><a class="ops-btn" routerLink="/login">Cerrar sesión</a>
+                <p>Personal de tienda · Torreón</p>
+                <p>mario&#64;ejemplo.com</p><a class="ops-btn" routerLink="/login">Salir del panel</a>
             </div>
         </section>}
-        @else if(seccion()==='inventario'){@if(variante()){<div class="ops-heading">
-            <p>INVENTARIO / DETALLE DE VARIANTE</p>
-            <h1>{{variante()!.sku}}</h1><span>Consulta y edición de atributos de la variante</span>
-        </div><a class="ops-back" routerLink="/personal/inventario">Volver a inventario</a>
-        <div class="ops-two">
-            <section class="ops-panel">
-                <h2>Datos de la variante</h2>
-                <dl>
-                    <dt>Producto</dt>
-                    <dd>{{variante()!.nombre}}</dd>
-                    <dt>SKU</dt>
-                    <dd>{{variante()!.sku}}</dd>
-                    <dt>Talla</dt>
-                    <dd>{{variante()!.talla}}</dd>
-                    <dt>Color</dt>
-                    <dd>{{variante()!.color}}</dd>
-                    <dt>Marca</dt>
-                    <dd>{{variante()!.marca}}</dd>
-                    <dt>Categoría</dt>
-                    <dd>{{variante()!.categoria}}</dd>
-                    <dt>Precio</dt>
-                    <dd>{{variante()!.precio.toLocaleString('es-MX',{style:'currency',currency:'MXN'})}}</dd>
-                    <dt>Existencias</dt>
-                    <dd>{{variante()!.stock}}</dd>
-                    <dt>Reservados</dt>
-                    <dd>{{variante()!.reservados}}</dd>
-                    <dt>Disponibles</dt>
-                    <dd>{{variante()!.stock-variante()!.reservados}}</dd>
-                </dl>
-            </section>
-            <section class="ops-panel">
-                <h2>Editar variante</h2>
-                <p>Los cambios son de demostración y se restablecen al recargar.</p>
-                <div class="variant-form"><label>SKU<input #skuEdit
-                            [value]="variante()!.sku"></label><label>Nombre<input #nombreEdit
-                            [value]="variante()!.nombre"></label><label>Marca<input #marcaEdit
-                            [value]="variante()!.marca"></label><label>Categoría<input #categoriaEdit
-                            [value]="variante()!.categoria"></label><label>Talla<input #tallaEdit
-                            [value]="variante()!.talla"></label><label>Color<input #colorEdit
-                            [value]="variante()!.color"></label><label>Precio<input #precioEdit type="number" min="0"
-                            step="0.01" [value]="variante()!.precio"></label><label>Existencias<input #stockEdit
-                            type="number" min="0" step="1" [value]="variante()!.stock"></label><label>Reservados<input
-                            #reservadosEdit type="number" min="0" step="1"
-                            [value]="variante()!.reservados"></label><label>Estado<select #activoEdit
-                            [value]="variante()!.activo?'true':'false'">
-                            <option value="true">Activo</option>
-                            <option value="false">Inactivo</option>
-                        </select></label><button type="button" class="ops-btn"
-                        (click)="guardarVariante(variante()!.id,skuEdit.value,nombreEdit.value,categoriaEdit.value,marcaEdit.value,precioEdit.value,stockEdit.value,reservadosEdit.value,tallaEdit.value,colorEdit.value,activoEdit.value)">Guardar
-                        cambios</button></div>
-            </section>
-        </div>}@else{<div class="ops-heading">
-            <p>CONTROL DE EXISTENCIAS</p>
-            <h1>Inventario por variante</h1><span>Consulta existencias por SKU. Selecciona una variante para ver su
-                detalle y ajustar el stock.</span>
-        </div>
-        <section class="ops-panel">
-            <div class="panel-title">
-                <h2>Variantes registradas</h2><input type="search" placeholder="Buscar por SKU, producto o categoría"
-                    aria-label="Buscar por SKU" (input)="buscarSku($event)">
-            </div>
-            <div class="ops-table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>SKU</th>
-                            <th>Producto</th>
-                            <th>Categoría</th>
-                            <th>Existencias</th>
-                            <th>Reservados</th>
-                            <th>Disponibles</th>
-                            <th>Estado</th>
-                        </tr>
-                    </thead>
-                    <tbody>@for(v of variantesVisibles();track v.id){<tr>
-                            <td><a class="ops-link" [routerLink]="['/personal/inventario',v.id]">{{v.sku}}</a></td>
-                            <td>{{v.nombre}}</td>
-                            <td>{{v.categoria}}</td>
-                            <td><span class="pill" [class.low]="v.stock<6">{{v.stock}}</span></td>
-                            <td>{{v.reservados}}</td>
-                            <td>{{v.stock-v.reservados}}</td>
-                            <td>{{v.stock===0?'Sin existencias':v.stock<6?'Stock bajo':'Disponible'}}</td>
-                        </tr>}@empty{<tr>
-                            <td colspan="7">No se encontraron variantes.</td>
-                        </tr>}</tbody>
-                </table>
-            </div>
-        </section>}}
+        @else if(seccion()==='inventario'){<app-gestion-catalogo modo="inventario" responsable="Personal demo"/>}
         @else if(seccion()==='entrega'&&pedido()){<div class="ops-heading">
             <p>RECOLECCIÓN EN SUCURSAL</p>
             <h1>Confirmación de entrega</h1><span>Verifica los datos antes de entregar el pedido.</span>
@@ -126,9 +39,8 @@
                     id="folioPickup" type="text" placeholder="Introduce el folio presentado por el cliente"
                     [value]="folio()" [class.input-error]="folioError()"
                     (input)="folio.set($any($event.target).value);folioError.set(false)"
-                    aria-describedby="folioAyuda"><small id="folioAyuda">Demostración: se acepta cualquier folio no
-                    vacío. No se verifica contra un servidor.</small>@if(folioError()){<p class="field-error"
-                    role="alert">Folio incorrecto: introduce un folio para confirmar la entrega.</p>}</div><button
+                    aria-describedby="folioAyuda"><small id="folioAyuda">Folio esperado para la prueba: {{pedido()!.folio ?? ('SIENNA-DEMO-'+pedido()!.id)}}. Verificación local, no real.</small>@if(folioError()){<p class="field-error"
+                    role="alert">El folio no coincide con el pedido.</p>}</div><button
                 type="button" class="ops-btn" (click)="confirmarEntrega()">Confirmar entrega del pedido</button>}@else{
             <p>Este pedido todavía no está listo para entregar.</p><a class="ops-btn light"
                 [routerLink]="['/personal/pedidos',pedido()!.id]">Ver estado del pedido</a>}
@@ -178,21 +90,21 @@
 
             </section>
         </div>}
-        @else if(seccion()==='pedidos'){<div class="ops-heading">
+        @else if(seccion()==='pedidos'||seccion()==='resumen'||seccion()==='historial'){<div class="ops-heading">
             <p>GESTIÓN DE PEDIDOS</p>
-            <h1>Pedidos pickup</h1><span>Prepara, entrega y consulta los pedidos de la sucursal.</span>
+            <h1>{{seccion()==='historial'?'Historial de entregas':seccion()==='resumen'?'Resumen de operación':'Pedidos pickup'}}</h1><span>{{seccion()==='historial'?'Consulta los pedidos entregados en la sucursal.':'Prepara, entrega y consulta los pedidos de la sucursal.'}}</span>
         </div>
-        <div class="ops-stats">@for(e of estados;track e){<button type="button" class="stat"
+        @if(seccion()!=='historial'){<div class="ops-stats">@for(e of estados;track e){<button type="button" class="stat"
                 [class.selected]="filtro()===e" [class]="claseEstado(e)"
-                (click)="elegirEstado(e)"><span>{{e}}</span><strong>{{contar(e)}}</strong></button>}</div>
+                (click)="elegirEstado(e)"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="iconoEstado(e)"/></svg></span><span>{{e}}</span><strong>{{contar(e)}}</strong><small>Ver pedidos</small></button>}</div>}
         <section class="ops-panel">
             <div class="panel-title">
-                <h2>Listado de pedidos</h2>
+                <div><h2>Bandeja de pedidos</h2><p class="ops-muted">{{pedidosVisibles().length}} registros encontrados</p></div>
                 <div class="inline-actions"><input type="search" placeholder="Buscar pedido o cliente"
-                        aria-label="Buscar pedidos" (input)="buscar($event)"><select aria-label="Filtrar por estado"
+                        aria-label="Buscar pedidos" [value]="busqueda()" (input)="buscar($event)">@if(seccion()!=='historial'){<select aria-label="Filtrar por estado"
                         [value]="filtro()" (change)="filtrar($event)">
                         <option>Todos</option>@for(e of estados;track e){<option [value]="e">{{e}}</option>}
-                    </select></div>
+                    </select>}</div>
             </div>
             <div class="ops-table-wrap">
                 <table>
@@ -212,7 +124,7 @@
                             <td>{{p.fecha}}</td>
                             <td><span class="pill" [class]="claseEstado(p.estado)">{{p.estado}}</span></td>
                             <td>{{p.total.toLocaleString('es-MX',{style:'currency',currency:'MXN'})}}</td>
-                            <td><a class="ops-link" [routerLink]="['/personal/pedidos',p.id]">Ver detalle</a></td>
+                            <td><a class="ops-link" [routerLink]="['/personal/pedidos',p.id]">{{p.estado === 'Recibido' ? 'Preparar' : p.estado === 'En preparación' ? 'Revisar preparación' : p.estado === 'Listo para recoger' ? 'Revisar entrega' : 'Ver detalle'}} <span aria-hidden="true">→</span></a></td>
                         </tr>}@empty{<tr>
                             <td colspan="6">No hay pedidos para este filtro.</td>
                         </tr>}</tbody>
@@ -222,5 +134,5 @@
         @else{<div class="ops-heading">
             <h1>Sección no disponible</h1>
         </div><a routerLink="/personal/pedidos">Volver a pedidos</a>}
-    </main>
+    </div>
 </div>

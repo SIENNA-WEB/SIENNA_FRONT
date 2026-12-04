@@ -1,0 +1,54 @@
+<section class="int-shell" [class.int-modal]="!!modalVolver()">
+  @if(!modalVolver()){
+  <nav class="sienna-return-nav" aria-label="Regresar de seguridad"><a class="sienna-return" [routerLink]="api.cuenta()?'/perfil':'/catalogo'"><span aria-hidden="true">←</span> {{api.cuenta()?'Volver a mi cuenta':'Volver a la tienda'}}</a></nav>
+  <header class="int-heading"><p>SIENNA / ACCOUNT SECURITY</p><h1>{{api.cuenta()?'Tu cuenta segura.':'Bienvenida a SIENNA.'}}</h1><span>Integración Laravel · entorno de pruebas</span></header>
+  }
+  <div class="int-grid">
+    <div class="int-card">
+      @if(api.errorRestauracion()){<p class="int-error" role="alert">{{api.errorRestauracion()}}</p>} @else if(api.sesionExpirada()){<p class="int-error" role="alert">La sesión ya no es válida. Inicia sesión nuevamente.</p>}
+      @if(falloSalida){<p class="int-error" role="alert">El acceso local se cerró, pero no se pudo confirmar el cierre en Laravel.</p>}
+      @if(api.cuenta();as usuario){
+        <h2>Sesión autenticada</h2><p><small>Autenticación básica conectada. Las sesiones se consultan y revocan desde Laravel. MFA y cambio de contraseña siguen pendientes.</small></p><p>{{nombreCompleto(usuario)}} · {{usuario.email}}</p><p>Rol recibido: {{typeofRole(usuario.role)}}</p>
+        <div class="int-actions"><button type="button" (click)="cargarSesiones()" [disabled]="busy()">Consultar dispositivos</button><button type="button" class="secondary" (click)="salir()" [disabled]="busy()">Cerrar sesión</button></div>
+        @if(sesionesCargadas()) {<h3>Sesiones activas</h3>@for(s of sesiones();track s.id){<div class="int-session"><div><strong>{{s.device_name || 'Dispositivo sin identificar'}}</strong><small>{{(s.last_used_at || s.created_at | date:'dd/MM/yyyy HH:mm') || 'Fecha no informada'}} {{s.current ? ' · Actual' : ''}}</small>@if(s.expires_at){<small>Vence: {{s.expires_at | date:'dd/MM/yyyy HH:mm'}}</small>}</div><button class="secondary" type="button" (click)="cerrarSesion(s)" [disabled]="busy()">Revocar</button></div>}@empty{<p>No hay sesiones para mostrar.</p>}@if(sesiones().length>1){<button type="button" class="secondary" (click)="cerrarOtras()" [disabled]="busy()">Cerrar todas las demás sesiones</button>}}
+        <a [routerLink]="destinoCuenta()">Ir a mi panel →</a>
+        <app-mfa-configuracion/>
+        <details><summary>Cambiar contraseña</summary><form #cp="ngForm" (ngSubmit)="cambiarPassword()"><label for="actual-pass">Contraseña actual</label><input id="actual-pass" name="actual" type="password" [(ngModel)]="actualPassword" required autocomplete="current-password"><label for="nueva-pass">Contraseña nueva</label><input id="nueva-pass" name="nueva" type="password" [(ngModel)]="nuevaPassword" required minlength="8" autocomplete="new-password"><label for="repite-pass">Confirmar contraseña nueva</label><input id="repite-pass" name="repite" type="password" [(ngModel)]="confirmarNueva" required autocomplete="new-password"><button [disabled]="busy()||cp.invalid">Actualizar contraseña</button></form><small>Requiere que Laravel implemente el endpoint de cambio de contraseña.</small></details>
+        @if(api.esCliente()){<a routerLink="/bolsa-conectada">Ir a mi bolsa conectada →</a>}
+      } @else if(api.mfaPendiente()){
+        <h2>Verificación de seguridad</h2><p>Ingresa el código de tu autenticador. No se abrirá una sesión hasta que Laravel lo valide.</p>
+        <form (ngSubmit)="verificar()"><label for="mfa">{{usarRecuperacion?'Código de recuperación':'Código de Google Authenticator (6 dígitos)'}}</label><input id="mfa" name="mfa" [(ngModel)]="codigo" [attr.inputmode]="usarRecuperacion?'text':'numeric'" autocomplete="one-time-code" [attr.maxlength]="usarRecuperacion?128:6" required><button [disabled]="busy() || (usarRecuperacion?!codigo.trim():codigo.length!==6)">Verificar código</button><button class="text-link" type="button" [disabled]="busy()" (click)="usarRecuperacion=!usarRecuperacion;codigo=''">{{usarRecuperacion?'Usar autenticador':'Usar código de recuperación'}}</button><button class="secondary" type="button" (click)="cambiar('login')" [disabled]="busy()">Cancelar</button></form>
+      } @else {
+        @if(!modalVolver() && demo.disponible && mostrarDemoOperativo){<section aria-label="Demostración académica"><h2>Explorar paneles demo</h2><p>Datos ficticios · no crea una sesión real. Solo en desarrollo.</p><div class="int-actions"><button type="button" class="secondary" (click)="entrarDemo('admin')" [disabled]="busy()">Administrador demo</button><button type="button" class="secondary" (click)="entrarDemo('employee')" [disabled]="busy()">Personal demo</button></div></section>}
+        @if(desdeBolsa || modalVolver()==='/checkout' || modalVolver()==='/bolsa-conectada'){<p>Inicia sesión o crea tu cuenta para continuar con la compra. Conservaremos las prendas de tu bolsa de invitado.</p>}@else{<p>Accede a tu cuenta o regístrate para guardar tus favoritos y continuar con tus compras.</p>}<div class="int-tabs"><button class="secondary" type="button" (click)="cambiar('login')" [disabled]="busy()" [class.active]="modo()==='login'">Acceder</button><button class="secondary" type="button" (click)="cambiar('registro')" [disabled]="busy()" [class.active]="modo()==='registro'">Registrarme</button></div>
+        @if(modo()==='login'||modo()==='registro'){
+          <h2>{{modo()==='login'?'Iniciar sesión':'Crear cuenta'}}</h2>
+          <form #f="ngForm" (ngSubmit)="modo()==='login'?entrar():registrar()">
+            @if(modo()==='registro'){
+              <label for="nombre">Nombre(s)</label><input id="nombre" name="nombre" [(ngModel)]="nombre" required maxlength="35" autocomplete="given-name">
+              <label for="apellido">Primer apellido</label><input id="apellido" name="apellido" [(ngModel)]="apellido" required maxlength="30" autocomplete="family-name">
+              <label for="segundo-apellido">Segundo apellido (opcional)</label><input id="segundo-apellido" name="segundoApellido" [(ngModel)]="segundoApellido" maxlength="35">
+              <label for="telefono">Teléfono (opcional, 10 dígitos)</label><input id="telefono" name="telefono" type="tel" [(ngModel)]="telefono" pattern="[0-9]{10}" maxlength="10" autocomplete="tel-national">
+            }
+            <label for="email">Correo electrónico</label><input id="email" name="email" type="email" [(ngModel)]="email" required email [maxlength]="modo()==='registro'?50:254" autocomplete="username">
+            <label for="pass">Contraseña</label><input id="pass" name="password" type="password" [(ngModel)]="password" required [minlength]="modo()==='registro'?8:0" [maxlength]="modo()==='registro'?72:1024" [attr.autocomplete]="modo()==='login'?'current-password':'new-password'">
+            @if(modo()==='registro'){<label for="confirmar">Confirmar contraseña</label><input id="confirmar" name="confirmar" type="password" [(ngModel)]="confirmar" required minlength="8" maxlength="72" autocomplete="new-password">}
+            <button [disabled]="busy()||f.invalid||(modo()==='registro'&&password!==confirmar)">{{modo()==='login'?'Iniciar sesión':'Crear cuenta'}}</button>
+          </form>
+          <button class="text-link" type="button" (click)="cambiar('recuperar')" [disabled]="busy()">¿Olvidaste tu contraseña?</button>
+        } @else if(modo()==='recuperar'){
+          <h2>Recupera tu acceso</h2><form #r="ngForm" (ngSubmit)="solicitar()"><label for="rec-email">Correo de tu cuenta</label><input id="rec-email" name="email" type="email" [(ngModel)]="email" required email autocomplete="username"><label for="metodo">Método</label><select id="metodo" name="metodo" [(ngModel)]="metodo" (ngModelChange)="otpSolicitado.set(false);codigo=''" [disabled]="busy()"><option value="email">Correo electrónico</option><option value="sms">SMS al número registrado</option><option value="voice">Llamada al número registrado</option></select><button [disabled]="busy()||r.invalid">Solicitar recuperación</button></form>
+          @if(otpSolicitado()){<form (ngSubmit)="verificarOtp()"><label for="otp">Código recibido</label><input id="otp" name="otp" [(ngModel)]="codigo" maxlength="6" inputmode="numeric" autocomplete="one-time-code"><button [disabled]="busy()||codigo.length!==6">Verificar código</button></form>}
+          <button class="text-link" type="button" (click)="cambiar('reset')" [disabled]="busy()">Ya tengo un token de recuperación</button>
+          <small>SMS y llamada requieren un proveedor configurado en Laravel. Pregunta secreta: pendiente de contrato y aprobación de seguridad.</small>
+        } @else {
+          <h2>Nueva contraseña</h2><form #p="ngForm" (ngSubmit)="reset()"><label for="reset-email">Correo</label><input id="reset-email" name="email" type="email" [(ngModel)]="email" required email><label for="token">Token de recuperación</label><input id="token" name="token" type="password" [(ngModel)]="token" required autocomplete="off"><label for="new-pass">Contraseña nueva</label><input id="new-pass" name="password" type="password" [(ngModel)]="password" required minlength="8" autocomplete="new-password"><label for="new-confirm">Confirmar contraseña</label><input id="new-confirm" name="confirmar" type="password" [(ngModel)]="confirmar" required autocomplete="new-password"><button [disabled]="busy()||p.invalid">Guardar contraseña</button></form>
+        }
+      }
+      @if(busy()){<p role="status">Consultando servidor…</p>}
+      @if(error()){<p class="int-error" role="alert">{{error()}}</p>}
+      @if(mensaje()){<p class="int-message" role="status">{{mensaje()}}</p>}
+    </div>
+    @if(!modalVolver()){<aside class="int-aside"><p>THE SIENNA CLUB</p><h2>Privacidad y control.</h2><p>Contraseñas y sesiones verificadas por el servidor. Tu sesión se conserva temporalmente en esta pestaña y se comprueba con el servidor al recargar. Tus favoritos y bolsa están asociados a tu cuenta.</p><p>Usa exclusivamente cuentas de prueba hasta que la integración esté validada.</p><button class="secondary" type="button" (click)="salud()" [disabled]="busy()">Comprobar conexión Laravel</button></aside>}
+  </div>
+</section>

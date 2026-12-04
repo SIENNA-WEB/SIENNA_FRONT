@@ -1,8 +1,11 @@
+import type { EtiquetasStyle } from './style-studio';
 import type { CategoriaProducto, SubcategoriaProducto } from './catalogo-taxonomia';
 export type { CategoriaProducto } from './catalogo-taxonomia';
 
 export interface VarianteDemo {
   id: string;
+  backendId?: number;
+  sku?: string;
   talla: string;
   color: string;
   stock: number;
@@ -20,10 +23,12 @@ export interface ImagenProductoDemo {
 export interface ProductoDemo {
   /** IDs demo locales; no representan IDs definitivos del backend. */
   id: number;
+  backendId?: number;
   nombre: string;
   categoria: CategoriaProducto;
   subcategoria: SubcategoriaProducto;
   composicion?: string;
+  recomendacion?: EtiquetasStyle;
   guiaTallas?: string;
   precio: number;
   color: string;
@@ -31,7 +36,7 @@ export interface ProductoDemo {
   descripcion: string;
   variantes: VarianteDemo[];
   imagenes: ImagenProductoDemo[];
-  demo: true;
+  demo: boolean;
 }
 
 function productoDemo(
