@@ -1,3 +1,4 @@
+import { TIENDA_REAL } from '../../services/modo-tienda';
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -9,6 +10,7 @@ import { colorPrenda } from '../../utils/color-producto';
 
 @Component({selector:'app-style-studio',imports:[CurrencyPipe,RouterLink],templateUrl:'./style-studio.html',styleUrl:'./style-studio.scss'})
 export class StyleStudio {
+  readonly tiendaReal=inject(TIENDA_REAL);
   readonly studio=inject(StyleStudioService);
   private readonly catalogo=inject(CatalogoGestionDemoService);
   private readonly route=inject(ActivatedRoute);
@@ -83,6 +85,6 @@ export class StyleStudio {
   alternarPieza(id:number){this.excluidos.update(xs=>xs.includes(id)?xs.filter(x=>x!==id):[...xs,id]);this.mensaje.set('');this.agregado.set(false);}
   guardar(){if(!this.valido())return;const anterior=this.estaGuardado();this.studio.toggleGuardado(this.piezas());this.mensaje.set(anterior?'Look retirado de tus guardados.':'Look guardado en esta sesión.');}
   abrirGuardado(l:LookGuardado){this.resetLook();this.guardadoActivo.set(l);this.irPaso(5);if(!this.studio.resolver(l.piezas))this.mensaje.set('Este look ya no está disponible completo. Puedes retirarlo o descubrir otro.');}
-  agregar(){if(!this.valido()||this.agregado())return;const error=this.studio.agregarLook(this.piezas(),this.pref().presupuesto);this.mensaje.set(error??'Tu selección está en la bolsa.');this.agregado.set(!error);}
+  agregar(){if(this.tiendaReal){this.mensaje.set('Añade las prendas individualmente desde el catálogo conectado.');return;}if(!this.valido()||this.agregado())return;const error=this.studio.agregarLook(this.piezas(),this.pref().presupuesto);this.mensaje.set(error??'Tu selección está en la bolsa.');this.agregado.set(!error);}
   fotoEstilo(e:Estilo){if(this.pref().categoria==='Hombre')return ({Casual:'/imagenes/home/mosaico-playeras.webp',Elegante:'/imagenes/home/mosaico-camisas-hombre.webp',Streetwear:'/imagenes/home/mosaico-sudaderas.webp',Minimalista:'/imagenes/home/mosaico-pantalones-hombre.webp'})[e];if(this.pref().categoria==='Infantil')return ({Casual:'/imagenes/editorial/menu-infantil.webp',Elegante:'/imagenes/home/infantil.webp',Streetwear:'/imagenes/home/mosaico-denim-infantil.webp',Minimalista:'/imagenes/home/infantil-mobile.webp'})[e];const rutas:Record<Estilo,string>={Casual:'/imagenes/home/mujer/hero-everyday-looks-v2-mobile.webp',Elegante:'/imagenes/home/mujer/hero-girls-night-mobile.webp',Streetwear:'/imagenes/home/mosaico-denim-mujer.webp',Minimalista:'/imagenes/home/mujer/hero-cozy-club-mobile.webp'};return rutas[e];}
 }

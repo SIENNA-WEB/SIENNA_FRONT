@@ -104,6 +104,9 @@
     <a routerLink="/mujer" class="logo-sienna" aria-label="SIENNA, Home Mujer">SIENNA</a>
 
     <div class="acciones">
+      @if(catalogoGestion.tiendaReal && !esOperativo() && !comercio.cuenta() && !sesionRealActiva()){
+        <button type="button" class="boton-icono" aria-label="Iniciar sesión o crear cuenta" (click)="abrirCuenta($event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 21v-2.5a7.5 7.5 0 0 1 15 0V21"/></svg></button>
+      }@else{
       <a
         [routerLink]="
           esPersonal() ? '/personal/perfil' : esAdmin() ? '/administracion/perfil' : '/perfil'
@@ -122,6 +125,7 @@
           <path d="M4.5 21v-2.5a7.5 7.5 0 0 1 15 0V21" />
         </svg>
       </a>
+      }
       @if (!esOperativo()) {
         <button
           type="button"
@@ -143,7 +147,7 @@
             />
           </svg>
         </button>
-        <a routerLink="/carrito" class="boton-icono" aria-label="Ver carrito de compras">
+        <a [routerLink]="catalogoGestion.conectado() ? '/bolsa-conectada' : '/carrito'" class="boton-icono" [attr.aria-label]="'Ver carrito de compras'+(catalogoGestion.conectado()&&unidadesBolsa()?', '+unidadesBolsa()+' prendas':'')">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -154,6 +158,7 @@
             <path d="M5 8h14l1 13H4L5 8Z" />
             <path d="M9 9V6a3 3 0 0 1 6 0v3" />
           </svg>
+          @if(catalogoGestion.conectado() && unidadesBolsa()){<span style="font-size:10px;line-height:1" aria-hidden="true">{{unidadesBolsa()}}</span>}
         </a>
       }
     </div>
@@ -187,7 +192,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg><span>Buscar</span>
           </button>
           <a routerLink="/login" (click)="cerrarPaneles()" aria-label="Mi cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg></a>
-          <a routerLink="/carrito" (click)="cerrarPaneles()" aria-label="Bolsa de compra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 8h14l2 14H3L5 8Z M8 9V6a4 4 0 0 1 8 0v3"/></svg></a>
+          <a [routerLink]="catalogoGestion.conectado() ? '/bolsa-conectada' : '/carrito'" (click)="cerrarPaneles()" aria-label="Bolsa de compra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M5 8h14l2 14H3L5 8Z M8 9V6a4 4 0 0 1 8 0v3"/></svg></a>
         </div>
       </div>
       <div class="editorial-menu__layout">
@@ -236,15 +241,21 @@
           Cerrar ×
         </button>
       </div>
-      @if (favoritosProductos().length) {
-        <p class="favorites-note">Selección guardada durante esta sesión demo.</p>
+      @if(catalogoGestion.conectado() && !comercio.cuenta()){<p class="favorites-note">Tus favoritos se conservan en esta pestaña. Accede para guardarlos en tu cuenta.</p>}
+      @if(comercio.cuenta() && comercio.favoritosInvitado().length){<p role="status">{{comercio.avisoFavoritos() || 'Guardando favoritos de invitado…'}}</p><button type="button" class="sienna-return" [disabled]="comercio.fusionando()||comercio.favoritos().busy" (click)="comercio.incorporarFavoritosInvitado()">Guardar en mi cuenta</button>}
+      @if(catalogoGestion.conectado() && comercio.cuenta() && comercio.favoritos().busy && !comercio.favoritos().dato){<p role="status">Consultando favoritos…</p>
+      } @else if(catalogoGestion.conectado() && comercio.cuenta() && !comercio.favoritos().dato){<p>{{comercio.favoritos().error || 'Actualiza tus favoritos.'}}</p><button type="button" (click)="comercio.cargarFavoritos()">Actualizar</button>
+      } @else if (favoritosProductos().length) {
+        <p class="favorites-note">{{catalogoGestion.conectado() ? (comercio.cuenta()?'Selección guardada en tu cuenta.':'Selección temporal de invitado.') : 'Selección guardada durante esta sesión demo.'}}</p>
         @for (p of favoritosProductos(); track p.id) {
           <a class="favorite-item" [routerLink]="['/producto', p.id]">
             <img [src]="p.imagenes[0]?.src || '/imagenes/sin-imagen.svg'" [alt]="p.nombre" loading="lazy" />
             <div><strong>{{ p.nombre }}</strong><span>{{ p.categoria }}</span><span>{{ p.precio | currency:'MXN':'symbol-narrow':'1.0-0' }} MXN</span></div>
             <span aria-hidden="true">↗</span>
           </a>
+          @if(!p.demo){<div class="favorito-compra"><label [attr.for]="'fav-variante-'+p.id">Talla y color</label><select #variante [id]="'fav-variante-'+p.id"><option value="">Selecciona una variante</option>@for(v of p.variantes;track v.id){<option [value]="v.id" [disabled]="!v.disponible">{{v.talla}} · {{v.color}} @if(!v.disponible){(Agotado)}</option>}</select><button type="button" class="sienna-return" [disabled]="comercio.carrito().busy||invitado.busy()" (click)="agregarDesdeFavoritos(p,variante.value)">Añadir a la bolsa</button><button type="button" class="sienna-return" [disabled]="comercio.fusionando()||comercio.favoritos().busy" (click)="comercio.alternarFavorito(p)">Quitar favorito</button></div>}
         }
+        @if(avisoBolsaFavorito()){<p role="status">{{avisoBolsaFavorito()}} <a routerLink="/bolsa-conectada">Ver bolsa →</a></p>}
       } @else {
         <div class="favorites-empty">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" /></svg>
@@ -289,7 +300,7 @@
             <figcaption>La selección {{ categoria.nombre }} ↗</figcaption>
           </figure>
           <nav class="seasonal-menu-links" aria-label="Selecciones de temporada">
-            @for (link of seasonalLinks; track link.label) {
+            @for (link of seasonalLinks(); track link.label) {
               <a routerLink="/catalogo" [queryParams]="link.query"
                 >{{ link.label }} <span>↗</span></a
               >
@@ -345,7 +356,7 @@
         <a routerLink="/registro" (click)="cerrarMenu()">Crear cuenta</a
         ><a routerLink="/perfil" (click)="cerrarMenu()">Mi perfil</a
         ><a routerLink="/pedidos" (click)="cerrarMenu()">Mis pedidos</a
-        ><a routerLink="/carrito" (click)="cerrarMenu()">Mi carrito</a>
+        ><a [routerLink]="catalogoGestion.conectado() ? '/bolsa-conectada' : '/carrito'" (click)="cerrarMenu()">Mi carrito</a>
       }
     </nav>
   }
@@ -391,9 +402,10 @@
         <div class="bo-top-right"><span class="bo-demo"><i></i> Entorno demo</span><a [routerLink]="esAdmin() ? '/administracion/perfil' : '/personal/perfil'" class="bo-avatar" aria-label="Mi perfil">{{esAdmin() ? 'AD' : 'ST'}}</a></div>
       </div>
     }
-    @if(!esOperativo() && catalogoGestion.conectado()){
+    @if(!esOperativo() && catalogoGestion.conectado() && !catalogoGestion.tiendaReal){
       <div class="sienna-return-nav" style="padding:12px 20px; background:#f4f0eb;" role="status">
-        <span>Catálogo Laravel · Solo consulta. Carrito, favoritos y Style Studio siguen en demo.</span>
+        <span>Catálogo Laravel · Favoritos y bolsa conectados para clientes. Style Studio y pedidos aún en demo.</span>
+        @if(comercio.favoritos().error){<span role="alert">{{comercio.favoritos().error}}</span><button type="button" class="sienna-return" (click)="comercio.cargarFavoritos()">Actualizar favoritos</button>}
         <button type="button" class="sienna-return" (click)="catalogoGestion.desactivar()">Volver a catálogo demo</button>
       </div>
     }
@@ -418,7 +430,7 @@
     <div class="footer-column">
       <h2>Tu cuenta</h2>
       <a routerLink="/login">Iniciar sesión</a><a routerLink="/perfil">Mi perfil</a><a routerLink="/style-studio">Style Studio</a>
-      ><a routerLink="/pedidos">Mis pedidos</a><a routerLink="/carrito">Bolsa</a>
+      ><a routerLink="/pedidos">Mis pedidos</a><a [routerLink]="catalogoGestion.conectado() ? '/bolsa-conectada' : '/carrito'">Bolsa</a>
     </div>
     <div class="footer-note">
       <span>SIENNA / EST. 2026</span>
@@ -431,3 +443,5 @@
   </div>
 </footer>
 }
+
+@if(accesoModal.solicitud();as solicitud){<app-acceso-modal [volver]="solicitud.volver" [modo]="solicitud.modo"/>}

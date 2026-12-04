@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { requiereRol } from './guards/acceso.guard';
+import { requiereRol, flujoCliente, accesoComercial, bolsaPublica } from './guards/acceso.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'mujer' },
@@ -24,29 +24,36 @@ export const routes: Routes = [
       import('./pages/detalle-producto/detalle-producto').then((m) => m.DetalleProducto),
   },
   { path: 'cuenta-conectada', loadComponent: () => import('./pages/cuenta-conectada/cuenta-conectada').then(m=>m.CuentaConectada) },
-  { path: 'pago-conectado', canActivate: [requiereRol('customer')], loadComponent: () => import('./pages/pago-conectado/pago-conectado').then(m=>m.PagoConectado) },
+  { path: 'bolsa-conectada', canActivate: [bolsaPublica()], loadComponent: () => import('./pages/bolsa-conectada/bolsa-conectada').then(m=>m.BolsaConectada) },
+  { path: 'pago-conectado', canActivate: [flujoCliente('/checkout','/bolsa-conectada?finalizar=pendiente'), requiereRol('customer')], loadComponent: () => import('./pages/pago-conectado/pago-conectado').then(m=>m.PagoConectado) },
   {
     path: 'login',
+    canActivate: [accesoComercial()],
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),
   },
   {
     path: 'registro',
+    canActivate: [accesoComercial(true)],
     loadComponent: () => import('./pages/registro/registro').then((m) => m.Registro),
   },
   {
     path: 'perfil',
+    canActivate: [flujoCliente('/perfil')],
     loadComponent: () => import('./pages/perfil/perfil').then((m) => m.Perfil),
   },
   {
     path: 'carrito',
+    canActivate: [bolsaPublica(true)],
     loadComponent: () => import('./pages/carrito/carrito').then((m) => m.Carrito),
   },
   {
     path: 'checkout',
+    canActivate: [flujoCliente('/checkout','/bolsa-conectada?finalizar=pendiente')],
     loadComponent: () => import('./pages/checkout/checkout').then((m) => m.Checkout),
   },
   {
     path: 'pedidos',
+    canActivate: [flujoCliente('/pedidos')],
     loadComponent: () => import('./pages/pedidos/pedidos').then((m) => m.Pedidos),
   },
   {

@@ -1,6 +1,9 @@
+import { CatalogoComercialService } from '../../services/catalogo-comercial.service';
+import { ComercioConectadoService } from '../../services/comercio-conectado.service';
 import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TIENDA_REAL } from '../../services/modo-tienda';
 import { RouterLink } from '@angular/router';
 import { CatalogoGestionDemoService } from '../../services/catalogo-gestion-demo.service';
 import { StyleStudioService } from '../../services/style-studio.service';
@@ -13,6 +16,10 @@ import { colorPrenda } from '../../utils/color-producto';
 
 @Component({ selector: 'app-perfil', imports: [CurrencyPipe, NgTemplateOutlet, RouterLink, FormsModule], templateUrl: './perfil.html', styleUrl: './perfil.scss' })
 export class Perfil {
+  readonly catalogoReal=inject(CatalogoComercialService);
+  readonly comercio=inject(ComercioConectadoService);
+  readonly favoritosReales=computed(()=>this.catalogoReal.conectado()?this.catalogoReal.publicados().filter(p=>!p.demo&&this.comercio.contiene(p)):[]);
+  readonly tiendaReal=inject(TIENDA_REAL);
   private readonly catalogo = inject(CatalogoGestionDemoService);
   private readonly favoritosService = inject(FavoritosDemoService);
   readonly studio = inject(StyleStudioService);

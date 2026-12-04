@@ -4,6 +4,7 @@ import { firstValueFrom, timeout } from 'rxjs';
 import { PRODUCTOS_DEMO, ProductoDemo, VarianteDemo, ImagenProductoDemo } from '../data/productos-demo';
 import { CATEGORIAS_CATALOGO, CategoriaProducto } from '../data/catalogo-taxonomia';
 import { CatalogoGestionDemoService } from './catalogo-gestion-demo.service';
+import { TIENDA_REAL } from './modo-tienda';
 import { mensajeApi } from './integration-api.service';
 
 export interface VarianteLaravel { id:number; sku:string; size:string; color:string; price:string|number; stock:number; available:boolean; }
@@ -52,6 +53,7 @@ export class CatalogoComercialService {
   private readonly demo=inject(CatalogoGestionDemoService);
   private readonly http=inject(HttpClient,{optional:true});
   private readonly real=signal<ProductoDemo[]>([]);
+  readonly tiendaReal=inject(TIENDA_REAL);
   private readonly modo=signal(false);
   readonly conectado=this.modo.asReadonly();
   readonly revision=signal(0);
@@ -59,8 +61,9 @@ export class CatalogoComercialService {
   readonly error=signal('');
   readonly publicados=computed(()=>this.conectado()?this.real():this.demo.publicados());
   readonly categorias=computed(()=>this.conectado()?CATEGORIAS_CATALOGO:this.demo.categorias());
+  constructor(){if(this.tiendaReal)void this.activar();}
   async activar(){ if(!this.conectado()){this.modo.set(true);this.revision.update(n=>n+1);} await this.recargar(); }
-  desactivar(){this.revision.update(n=>n+1);this.modo.set(false);this.real.set([]);this.loading.set(false);this.error.set('');}
+  desactivar(){if(this.tiendaReal)return;this.revision.update(n=>n+1);this.modo.set(false);this.real.set([]);this.loading.set(false);this.error.set('');}
   async recargar(){
     if(!this.conectado()||this.loading())return;
     const revision=this.revision();this.loading.set(true);this.error.set('');this.real.set([]);

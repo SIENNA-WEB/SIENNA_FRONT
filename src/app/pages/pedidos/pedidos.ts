@@ -1,3 +1,4 @@
+import { TIENDA_REAL } from '../../services/modo-tienda';
 import { SUCURSAL_DEMO } from '../../data/sucursal-demo';
 
 import { CurrencyPipe } from '@angular/common';
@@ -13,6 +14,7 @@ import { CompraDemoService } from '../../services/compra-demo.service';
   styleUrl: './pedidos.scss',
 })
 export class Pedidos {
+  readonly tiendaReal=inject(TIENDA_REAL);
   private readonly ruta = inject(ActivatedRoute);
   private readonly parametros = toSignal(this.ruta.queryParamMap, {
     initialValue: this.ruta.snapshot.queryParamMap,

@@ -1,3 +1,6 @@
+import { AccesoModal } from './components/acceso-modal/acceso-modal';
+import { AccesoModalService } from './services/acceso-modal.service';
+import { ProductoDemo } from './data/productos-demo';
 import { AccesoDemoService } from './services/acceso-demo.service';
 import { IntegrationApi } from './services/integration-api.service';
 import { CatalogoComercialService } from './services/catalogo-comercial.service';
@@ -6,6 +9,8 @@ import { afterNextRender, type AfterRenderRef, Component, computed, ElementRef, 
 import { filter } from 'rxjs';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { CATEGORIAS_CATALOGO, type CategoriaProducto } from './data/catalogo-taxonomia';
+import { BolsaInvitadoService } from './services/bolsa-invitado.service';
+import { ComercioConectadoService } from './services/comercio-conectado.service';
 import { FavoritosDemoService } from './services/favoritos-demo.service';
 import { ImagenEditorial } from './components/imagen-editorial/imagen-editorial';
 import { CATEGORY_CAMPAIGNS, HOME_CAMPAIGNS } from './data/home-editorial';
@@ -14,11 +19,19 @@ import { NAVEGACION_HOMES } from './data/homes-comerciales';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, ImagenEditorial, CurrencyPipe],
+  imports: [RouterOutlet, RouterLink, ImagenEditorial, CurrencyPipe, AccesoModal],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
+  readonly accesoModal=inject(AccesoModalService);
+  readonly avisoBolsaFavorito=signal('');
+  async agregarDesdeFavoritos(p:ProductoDemo,id:string){const v=p.variantes.find(x=>x.id===id&&x.disponible);if(!v||p.demo){this.avisoBolsaFavorito.set('Selecciona una talla y un color disponibles.');return;}const ok=this.comercio.cuenta()?await this.comercio.agregar(p,v,1):this.invitado.agregar(p,v,1);this.avisoBolsaFavorito.set(ok?'Prenda añadida a tu bolsa.':this.invitado.mensaje()||this.comercio.carrito().error||'No se pudo añadir la prenda.');}
+  sesionRealActiva(){return !!this.injector.get(IntegrationApi).cuenta();}
+  abrirCuenta(event:MouseEvent){if(!this.catalogoGestion.tiendaReal||this.esOperativo()||this.comercio.cuenta()||this.injector.get(IntegrationApi).cuenta()||this.rutaActual().startsWith('/cuenta-conectada'))return;event.preventDefault();event.stopImmediatePropagation();this.cerrarPaneles();this.accesoModal.abrir('/perfil');}
+  readonly comercio=inject(ComercioConectadoService);
+  readonly invitado=inject(BolsaInvitadoService);
+  readonly unidadesBolsa=computed(()=>this.comercio.cuenta()?(this.comercio.carrito().dato?.totals.items_count||0)+this.invitado.unidades():this.invitado.unidades());
   readonly catalogoGestion = inject(CatalogoComercialService);
   private readonly router = inject(Router);
   private readonly element: ElementRef<HTMLElement> = inject(ElementRef);
@@ -107,14 +120,14 @@ export class App {
     () => this.esInicio() && !this.desplazado() && !this.panelAbierto(),
   );
   readonly favoritosProductos = computed(() =>
-    this.catalogoGestion.publicados().filter((p) => p.demo && this.favoritos.contiene(p.id)),
+    this.catalogoGestion.publicados().filter((p) => p.demo ? this.favoritos.contiene(p.id) : this.comercio.contiene(p)),
   );
-  readonly seasonalLinks = [
+  readonly seasonalLinks = computed(()=>[
     { label: 'NEW IN', query: { coleccion: 'new-in' } },
     ...HOME_CAMPAIGNS.filter(
       (c) => !!c.query.coleccion && productosColeccion(c.query.coleccion, this.catalogoGestion.publicados()).length > 0,
     ).map((c) => ({ label: c.etiqueta, query: c.query })),
-  ];
+  ]);
 
   @HostListener('window:scroll')
   alDesplazar(): void {

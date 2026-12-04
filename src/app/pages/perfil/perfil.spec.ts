@@ -53,7 +53,7 @@ describe('Mi cuenta V4.3', () => {
     cuenta.set({id:10,name:'Cliente conectado',email:'conectado@example.com',role:'customer'});
     const fixture = TestBed.createComponent(Perfil), p = fixture.componentInstance; fixture.detectChanges();
     const el=fixture.nativeElement as HTMLElement;
-    expect(el.textContent).toContain('Cliente conectado'); expect(el.querySelector('#cuenta-favoritos')).toBeNull(); expect(el.querySelector('#cuenta-datos')).toBeNull();
+    expect(el.textContent).toContain('Cliente conectado'); expect(el.querySelector('#cuenta-favoritos')).toBeNull(); expect(el.querySelector('#cuenta-datos')).toBeNull(); expect(el.querySelector('#cuenta-favoritos-real')).not.toBeNull(); expect(el.querySelector('#cuenta-looks-real')).not.toBeNull(); expect(el.textContent).not.toContain('Cliente de ejemplo');
     p.editarDatos(); expect(p.editando()).toBe(false); await p.salir(); expect(cuenta()).toBeNull();
   });
 });

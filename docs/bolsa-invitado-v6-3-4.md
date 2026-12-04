@@ -1,0 +1,7 @@
+# V6.3.4 — Bolsa de invitado
+
+Parche incremental sobre V6.3.3. La bolsa conectada es pública en el modo comercial real; el perfil y el checkout conservan la autenticación obligatoria. El invitado puede agregar, cambiar cantidades y eliminar prendas sin sesión. Solo SKU y cantidad se guardan en sessionStorage (misma pestaña); los precios y las existencias se leen del catálogo Laravel, sin reservar inventario. No se utilizan los pedidos ni el carrito demo.
+
+Al continuar al checkout se requiere login o registro. Tras autenticarse y regresar a la bolsa, se intenta incorporar las prendas automáticamente; si hay un error o una variante sin existencias se conserva lo pendiente y se permite corregir/reintentar. Si se entra a la bolsa por otro camino, el usuario puede incorporar sus prendas con el botón correspondiente. Si ya existe un SKU en Laravel, se conserva la mayor cantidad (no se suman ambas bolsas) para evitar duplicaciones al reintentar una respuesta ambigua. Solo se elimina una línea de invitado si el servidor confirma la cantidad y la sesión no ha cambiado. Los totales definitivos son los de Laravel. No hay pago ni generación de pedidos hasta que el backend correspondiente esté disponible.
+
+No cambia Laravel, MySQL, Vercel ni las dependencias. Mantiene recolección en sucursal sin costo; no añade envío a domicilio. Se añaden siete pruebas del servicio de invitado. Verificar el flujo manual y ejecutar la suite completa y build en el ambiente de integración antes de confirmar el parche.

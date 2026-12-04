@@ -1,3 +1,4 @@
+@if(tiendaReal && !cuenta()){<main class="mi-cuenta"><header class="cuenta-heading"><h1>Accede a tu cuenta.</h1><p>Inicia sesión o crea una cuenta para continuar.</p></header><a class="action dark" routerLink="/cuenta-conectada" [queryParams]="{volver:'/perfil'}">Iniciar sesión →</a><a class="action" routerLink="/cuenta-conectada" [queryParams]="{modo:'registro',volver:'/perfil'}">Crear cuenta →</a></main>} @else {
 <main class="mi-cuenta">
   <div class="cuenta-top"><a routerLink="/mujer">Inicio</a><span>/</span><span>Mi cuenta</span><a class="back-store sienna-return" routerLink="/catalogo"><span aria-hidden="true">←</span> Volver a la tienda</a></div>
   <header class="cuenta-heading"><div><p class="kicker">THE SIENNA CLUB</p><h1>Mi cuenta.</h1><p>Tu armario, tus compras y tu estilo, en un solo lugar.</p></div><span class="mode" [class.connected]="cuenta()"><i></i>{{cuenta()?'Cuenta conectada':'Vista de demostración'}}</span></header>
@@ -10,15 +11,36 @@
         <button type="button" (click)="ir('cuenta-looks')"><span class="shortcut-icon">✧</span><strong>Mis looks</strong><small>{{looks().length}} guardados</small></button>
         <a routerLink="/cuenta-conectada"><span class="shortcut-icon">♙</span><strong>Seguridad</strong><small>Acceso y sesiones</small></a>
       </nav>
-    } @else { <a class="action dark" routerLink="/cuenta-conectada">Gestionar seguridad →</a> }
+    } @else {
+      <nav class="shortcuts" aria-label="Accesos rápidos de mi cuenta">
+        <button type="button" (click)="ir('cuenta-pedidos-real')"><span class="shortcut-icon">▤</span><strong>Mis pedidos</strong><small>Recolección</small></button>
+        <button type="button" (click)="ir('cuenta-favoritos-real')"><span class="shortcut-icon">♡</span><strong>Favoritos</strong><small>{{comercio.favoritos().dato ? favoritosReales().length + ' prendas' : 'Mi selección'}}</small></button>
+        <button type="button" (click)="ir('cuenta-looks-real')"><span class="shortcut-icon">✧</span><strong>Mis looks</strong><small>Style Studio</small></button>
+        <a routerLink="/cuenta-conectada"><span class="shortcut-icon">♙</span><strong>Seguridad</strong><small>Acceso y sesiones</small></a>
+      </nav>
+    }
   </section>
   @if (mensaje()) { <p class="notice" role="status">{{mensaje()}}</p> }
   @if (error() && !editando()) { <p class="notice danger" role="alert">{{error()}}</p> }
   @if (cuenta(); as usuario) {
     <div class="account-grid">
-      <section class="account-card"><div class="card-head"><h2>Datos de tu cuenta</h2><span class="mini-tag">Laravel</span></div><dl class="data-list"><dt>Nombre completo</dt><dd>{{nombreVisible()}}</dd><dt>Correo</dt><dd>{{usuario.email}}</dd><dt>Teléfono</dt><dd>{{usuario.phone || 'Sin registrar'}}</dd></dl><p class="muted">Datos recibidos del servidor. La edición de perfil requiere un endpoint confirmado.</p></section>
-      <section class="account-card"><div class="card-head"><h2>Seguridad de mi cuenta</h2></div><p class="muted">Consulta el estado real de Google Authenticator, tus sesiones y dispositivos desde seguridad.</p><a class="action dark" routerLink="/cuenta-conectada">Administrar seguridad →</a></section>
-      <section class="account-card wide"><div class="card-head"><h2>Compras y preferencias</h2></div><p class="muted">El historial y las preferencias de tu cuenta real aún requieren integración con Laravel. No mostramos registros demo como si fueran tus datos personales.</p>@if(api.esCliente()){<a class="action" routerLink="/pago-conectado">Consultar checkout conectado →</a>}</section>
+      <section class="account-card" id="cuenta-datos-real"><div class="card-head"><h2>Datos personales</h2><span class="mini-tag">Cuenta conectada</span></div><dl class="data-list"><dt>Nombre completo</dt><dd>{{nombreVisible()}}</dd><dt>Correo electrónico</dt><dd>{{usuario.email}}</dd><dt>Teléfono</dt><dd>{{usuario.phone || 'Sin registrar'}}</dd></dl><p class="muted">La edición de tus datos estará disponible al conectar el servicio de perfil.</p></section>
+      <section class="account-card" id="cuenta-seguridad-real"><div class="card-head"><h2>Seguridad de mi cuenta</h2><a class="text-action" routerLink="/cuenta-conectada">Gestionar ↗</a></div>
+        <a class="security-row" routerLink="/cuenta-conectada"><span class="feature-icon">◎</span><div><strong>Google Authenticator</strong><small>Verificación en dos pasos</small></div><span class="mini-tag">Por conectar</span></a>
+        <a class="security-row" routerLink="/cuenta-conectada"><span class="feature-icon">▣</span><div><strong>Sesiones y dispositivos</strong><small>Administración de acceso</small></div><span>↗</span></a>
+        <a class="security-row" routerLink="/cuenta-conectada"><span class="feature-icon">⌑</span><div><strong>Contraseña y recuperación</strong><small>Protección de tu cuenta</small></div><span>↗</span></a>
+      </section>
+      <section class="account-card" id="cuenta-pedidos-real"><div class="card-head"><h2>Pedidos recientes</h2><span class="mini-tag">Próximamente</span></div><div class="empty"><span>▤</span><strong>Tus compras, en un solo lugar</strong><p>El historial y seguimiento estarán disponibles al habilitar pedidos y pagos.</p><a routerLink="/bolsa-conectada" class="text-action">Consultar mi bolsa →</a></div></section>
+      <section class="account-card" id="cuenta-favoritos-real"><div class="card-head"><h2>Mis favoritos</h2>@if(favoritosReales().length>3){<button class="text-action" type="button" (click)="todosFavoritos.set(!todosFavoritos())">{{todosFavoritos()?'Ver menos':'Ver todos'}} →</button>}</div>
+        @if(catalogoReal.loading()||comercio.favoritos().busy||comercio.fusionando()){<p class="muted" role="status">Consultando tu selección…</p>}
+        @else if(catalogoReal.error()||comercio.favoritos().error||!comercio.favoritos().dato){<div class="empty"><span>♡</span><p role="status">{{catalogoReal.error()||comercio.favoritos().error||'Consulta tu selección guardada.'}}</p><button class="action" type="button" (click)="catalogoReal.activar(); comercio.cargarFavoritos()">Actualizar favoritos</button></div>}
+        @else if(favoritosReales().length){<div class="product-grid three">@for(p of favoritosReales().slice(0,todosFavoritos()?favoritosReales().length:3);track p.id){<article class="product-tile"><div class="product-image"><a [routerLink]="['/producto',p.id]"><img [src]="p.imagenes[0]?.src||'/imagenes/sin-imagen.svg'" [alt]="p.nombre" loading="lazy"></a><button type="button" class="heart" aria-pressed="true" [disabled]="comercio.fusionando()||comercio.favoritos().busy" [attr.aria-label]="'Quitar de favoritos: '+p.nombre" (click)="comercio.alternarFavorito(p)">♥</button></div><a class="product-name" [routerLink]="['/producto',p.id]">{{p.nombre}}</a><strong class="product-price">{{p.precio|currency:'MXN':'symbol-narrow':'1.0-0'}} MXN</strong></article>}</div>}
+        @else{<div class="empty"><span>♡</span><strong>Guarda lo que te encanta</strong><p>Tus favoritos se conservan en tu cuenta.</p><a routerLink="/catalogo" class="text-action">Explorar catálogo →</a></div>}
+      </section>
+      <section class="account-card" id="cuenta-vistos-real"><div class="card-head"><h2>Vistos recientemente</h2><span class="mini-tag">Por conectar</span></div><div class="empty"><span>◷</span><strong>Redescubre tus prendas</strong><p>El historial personal estará disponible cuando se conecte este servicio.</p><a routerLink="/catalogo" class="text-action">Seguir explorando →</a></div></section>
+      <section class="account-card" id="cuenta-preferencias-real"><div class="card-head"><h2>Mis preferencias</h2><span class="mini-tag">Style Studio</span></div><div class="empty"><span>✧</span><strong>Encuentra tu estilo</strong><p>Explora el cuestionario en modo demostración. Las preferencias todavía no se guardan en tu cuenta.</p><a routerLink="/style-studio" class="action dark">Explorar Style Studio →</a></div></section>
+      <section class="account-card wide" id="cuenta-looks-real"><div class="card-head"><div><p class="kicker">THE ARCHIVE</p><h2>Mis looks guardados</h2></div><a class="text-action" routerLink="/style-studio" fragment="studio-archivo">Ir a Style Studio →</a></div><div class="empty compact"><span>✧</span><div><strong>Tu archivo de estilo</strong><p>Los looks se pueden explorar en la demostración. Su sincronización con tu cuenta está pendiente.</p></div></div></section>
+      <section class="account-card wide" id="cuenta-para-ti-real"><div class="card-head"><div><p class="kicker">DISCOVER SIENNA</p><h2>Descubre la colección</h2></div><a class="text-action" routerLink="/catalogo">Ver colección →</a></div><p class="muted recommendation-note">Una selección del catálogo actual. Las recomendaciones personales estarán disponibles al conectar tus preferencias.</p><div class="product-grid recommendation-grid">@for(p of catalogoReal.publicados().slice(0,4);track p.id){@if(!p.demo){<article class="product-tile"><div class="product-image"><a [routerLink]="['/producto',p.id]"><img [src]="p.imagenes[0]?.src||'/imagenes/sin-imagen.svg'" [alt]="p.nombre" loading="lazy"></a></div><a class="product-name" [routerLink]="['/producto',p.id]">{{p.nombre}}</a><strong class="product-price">{{p.precio|currency:'MXN':'symbol-narrow':'1.0-0'}} MXN</strong></article>}}</div></section>
     </div>
     <div class="account-footer"><span>Los datos de demostración se mantienen separados de tu cuenta conectada.</span><button class="action dark" type="button" (click)="salir()" [disabled]="cerrando()">{{cerrando()?'Cerrando…':'Cerrar sesión'}}</button></div>
   } @else {
@@ -69,3 +91,5 @@
   }
 </main>
 <ng-template #product let-p><article class="product-tile"><div class="product-image"><a [routerLink]="['/producto',p.id]"><img [src]="p.imagenes[0]?.src || '/imagenes/sin-imagen.svg'" [alt]="p.nombre" loading="lazy"></a><button type="button" class="heart" [attr.aria-pressed]="esFavorito(p.id)" [attr.aria-label]="(esFavorito(p.id)?'Quitar de favoritos: ':'Guardar en favoritos: ')+p.nombre" (click)="alternarFavorito(p.id)">{{esFavorito(p.id)?'♥':'♡'}}</button></div><a class="product-name" [routerLink]="['/producto',p.id]">{{p.nombre}}</a><strong class="product-price">{{p.precio | currency:'MXN':'symbol-narrow':'1.0-0'}} MXN</strong></article></ng-template>
+
+}

@@ -7,7 +7,7 @@
   margin-bottom: 18px;
 }
 .sienna-return-nav.studio-return-nav { margin-bottom: 0; }
-a.sienna-return {
+ .sienna-return {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -23,10 +23,25 @@ a.sienna-return {
   text-decoration: none;
   transition: background .18s, border-color .18s;
 }
-a.sienna-return span { font-size: 17px; line-height: 1; }
-a.sienna-return:hover { background: #f1ece6; border-color: #a99c90; }
-a.sienna-return:focus-visible { outline: 2px solid #302521; outline-offset: 3px; }
+ .sienna-return span { font-size: 17px; line-height: 1; }
+ .sienna-return:hover { background: #f1ece6; border-color: #a99c90; }
+ .sienna-return:focus-visible { outline: 2px solid #302521; outline-offset: 3px; }
 @media (max-width: 600px) {
-  a.sienna-return { min-height: 44px; }
+   .sienna-return { min-height: 44px; }
   .sienna-return-nav { gap: 10px; margin-bottom: 12px; }
+}
+
+/* Botones reales de bolsa y diálogo: mismos acabados que el escaparate. */
+app-bolsa-conectada {
+ .carrito-pagina{padding-inline:clamp(16px,3vw,32px)}
+ .resumen{border:1px solid #e4dcd4;padding:clamp(22px,3vw,34px);}
+ .resumen .continuar,.bag-secondary{width:100%;min-height:48px;border:1px solid #292421;font-family:inherit;cursor:pointer;transition:background .18s,color .18s;}
+ .resumen .continuar{padding:14px 12px;margin-top:20px;}
+ .resumen .continuar:not(:disabled):hover{background:#713746;border-color:#713746;}
+ .resumen .continuar:disabled{background:#c8bfb6;color:#51463f;border-color:#c8bfb6;cursor:not-allowed;}
+ .bag-secondary{display:block;background:transparent;color:#292421;font-size:12px;font-weight:600;margin-top:10px;padding:12px;}
+ .bag-secondary:hover{background:#fff;}
+ .bag-register{border:0;text-decoration:underline;text-underline-offset:3px;min-height:38px;margin-top:4px;}
+ .resumen-total strong{white-space:nowrap;}
+ .mensaje{border-left:2px solid #a88d77;background:#f5f0ea;color:#665448;}
 }

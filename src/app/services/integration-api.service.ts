@@ -10,7 +10,9 @@ export interface MfaEstadoApi { enabled: boolean; pending?: boolean; }
 export interface MfaAltaApi { qr_png_base64: string; }
 export interface MfaConfirmacionApi { enabled: boolean; recovery_codes?: string[]; }
 export interface SesionApi { id: string | number; device?: string; last_active_at?: string; current?: boolean; }
-export interface CarritoApi { items: {id: number; variant_id: number; qty: number; name?: string}[]; totals?: {total: string | number; currency?: string}; }
+export interface FavoritoApi { id:number; product_id:number; }
+export interface ItemCarritoApi { id:number; variant_id:number; product_id:number; name:string; sku:string; size:string; color:string; quantity:number; unit_price:number; subtotal:number; stock:number; available:boolean; images?:{url:string;variant_id:number|null;is_primary:boolean}[]; }
+export interface CarritoApi { id:number; items:ItemCarritoApi[]; totals:{items_count:number;subtotal:number;total:number;currency:string}; }
 export interface EstadoPagoApi { status: string; payment_status: string; }
 
 // Contrato propuesto en la planeación. Confirmar payloads con Laravel antes de producción.
@@ -92,6 +94,12 @@ export class IntegrationApi {
   otpVerificar(email:string,channel:'sms'|'voice',code:string) { return this.request<{reset_token?:string}>('POST','/auth/otp/verify',{email,channel,code}); }
   private compraCliente<T>(action:()=>Promise<T>):Promise<T> {return this.esCliente()?action():Promise.reject(new Error('El checkout conectado requiere una cuenta de cliente.'));}
   carrito() { return this.compraCliente(()=>this.request<CarritoApi>('GET','/cart',undefined,true)); }
+  favoritos() {return this.compraCliente(()=>this.request<{items:FavoritoApi[]}>('GET','/favorites',undefined,true));}
+  agregarFavorito(product_id:number) {return this.compraCliente(()=>this.request<FavoritoApi>('POST','/favorites',{product_id},true));}
+  quitarFavorito(id:number) {return this.compraCliente(()=>this.request<void>('DELETE',`/favorites/${id}`,undefined,true));}
+  agregarArticulo(variant_id:number,qty:number) {return this.compraCliente(()=>this.request<CarritoApi>('POST','/cart/items',{variant_id,qty},true));}
+  modificarArticulo(id:number,qty:number) {return this.compraCliente(()=>this.request<CarritoApi>('PATCH',`/cart/items/${id}`,{qty},true));}
+  quitarArticulo(id:number) {return this.compraCliente(()=>this.request<void>('DELETE',`/cart/items/${id}`,undefined,true));}
   preparar() { return this.compraCliente(()=>this.request<{order_ref:string; pending:boolean}>('POST','/orders/prepare',{delivery_method:'pickup'},true)); }
   checkout(ref:string) { return this.compraCliente(()=>this.request<{checkoutUrl:string}>('POST',`/orders/${encodeURIComponent(ref)}/checkout`,{},true)); }
   estado(ref:string) { return this.compraCliente(()=>this.request<EstadoPagoApi>('GET',`/orders/${encodeURIComponent(ref)}/status`,undefined,true)); }

@@ -46,7 +46,7 @@
         <button
           type="button"
           class="favorite-toggle"
-          [disabled]="!p.demo"
+          [disabled]="!p.demo && !!comercio.cuenta() && (comercio.fusionando() || comercio.favoritos().busy || !comercio.favoritos().dato)"
           [attr.aria-pressed]="favorito()"
           [attr.aria-label]="favorito() ? 'Retirar de favoritos' : 'Guardar en favoritos'"
           (click)="toggleFavorito()"
@@ -150,7 +150,7 @@
       @if (p.demo) {
         <p class="nota-demo">Producto demo · compra y disponibilidad ilustrativas.</p>
       } @else {
-        <p class="nota-demo">Datos de Laravel · Consulta real. Compra y favoritos conectados aún no habilitados.</p>
+        <p class="nota-demo">Datos de Laravel · Existencias y precio sujetos a validación al iniciar sesión. @if(!comercio.cuenta()){ <a routerLink="/cuenta-conectada" [queryParams]="{volver:'/producto/'+p.id}">Inicia sesión cuando quieras finalizar tu compra.</a> } @else { <a routerLink="/bolsa-conectada">Consultar bolsa conectada →</a> @if(comercio.carrito().error){ <span role="alert">{{comercio.carrito().error}}</span> } }</p>
       }
       <div class="pickup-info">
         <svg

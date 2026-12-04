@@ -3,6 +3,7 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ProductoDemo } from '../../data/productos-demo';
 import { colorPrenda } from '../../utils/color-producto';
+import { ComercioConectadoService } from '../../services/comercio-conectado.service';
 import { FavoritosDemoService } from '../../services/favoritos-demo.service';
 
 @Component({
@@ -13,6 +14,9 @@ import { FavoritosDemoService } from '../../services/favoritos-demo.service';
 })
 export class ProductoCard {
   readonly favoritos = inject(FavoritosDemoService);
+  readonly comercio=inject(ComercioConectadoService);
+  readonly marcado=computed(()=>this.product().demo?this.favoritos.contiene(this.product().id):this.comercio.contiene(this.product()));
+  alternar(){const p=this.product();if(p.demo)this.favoritos.toggle(p.id);else void this.comercio.alternarFavorito(p);}
   readonly product = input.required<ProductoDemo>();
   readonly image = input('/imagenes/sin-imagen.svg');
   readonly alt = input('Imagen de prenda');

@@ -1,0 +1,5 @@
+# V6.3.3 — Flujo comercial y autenticación
+
+Sobre V6.3.2. La configuración normal de Angular activa Laravel desde el inicio; no hay cambio silencioso a demo si falla. Los tests heredados mantienen la configuración demo explícitamente separada (token por defecto de pruebas); los nuevos casos prueban la configuración real. El acceso a perfil, bolsa y checkout requiere cliente autenticado. Registro y login utilizan la cuenta conectada y los retornos se limitan a rutas internas conocidas. Las selecciones de talla/color no se reproducen automáticamente después de autenticar. El checkout real retorna a la bolsa y no genera órdenes ni cobros hasta validar endpoints de pedidos y Shopify. Style Studio conserva recomendaciones demo y no añade looks al carrito demo en la tienda real. Backoffice y preferencias permanecen pendientes de conexión. No modifica Laravel ni Vercel.
+
+Paneles operativos de demostración: acceso explícito en desarrollo mediante `/cuenta-conectada?demo=operativo`. No se habilitan en builds de producción. No fusionar a la rama publicada hasta configurar el acceso de producción a Laravel.

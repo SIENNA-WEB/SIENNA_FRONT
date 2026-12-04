@@ -1,21 +1,29 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, input, output, OnInit } from '@angular/core';
 import { MfaConfiguracion } from './mfa-configuracion';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AccesoDemoService, RolOperativo } from '../../services/acceso-demo.service';
-import { destinoRol, RolCuenta } from '../../guards/acceso.guard';
+import { TIENDA_REAL } from '../../services/modo-tienda';
+import { destinoRol, RolCuenta, retornoComercial } from '../../guards/acceso.guard';
 import { IntegrationApi, SesionApi, mensajeApi, nombreCompleto } from '../../services/integration-api.service';
 
 @Component({selector:'app-cuenta-conectada',imports:[FormsModule,RouterLink,MfaConfiguracion],templateUrl:'./cuenta-conectada.html',styleUrl:'../pago-conectado/integracion.scss'})
-export class CuentaConectada {
+export class CuentaConectada implements OnInit {
+  readonly modalVolver=input<string|null>(null);
+  readonly modalModo=input<'login'|'registro'>('login');
+  readonly accesoCompletado=output<void>();
+  ngOnInit(){if(this.modalVolver())this.modo.set(this.modalModo());}
+  readonly tiendaReal=inject(TIENDA_REAL);
   readonly api=inject(IntegrationApi);
   readonly demo=inject(AccesoDemoService);
   private readonly router=inject(Router);
   private readonly route=inject(ActivatedRoute);
   actualPassword=''; nuevaPassword=''; confirmarNueva='';
+  readonly mostrarDemoOperativo=!this.tiendaReal||this.route.snapshot.queryParamMap.get('demo')==='operativo';
+  readonly desdeBolsa=['/checkout','/bolsa-conectada'].includes(this.route.snapshot.queryParamMap.get('volver')||'');
   readonly falloSalida=this.route.snapshot.queryParamMap.get('salida')==='no-confirmada';
   destinoCuenta(){const u=this.api.cuenta(); return u?destinoRol(this.typeofRole(u.role) as RolCuenta):'/perfil';}
-  private async redirigirAcceso(){if(this.api.cuenta() && this.route.snapshot.queryParamMap.has('acceso')){const r=this.typeofRole(this.api.cuenta()!.role);const destino=this.route.snapshot.queryParamMap.get('acceso');await this.router.navigateByUrl(destino==='customer'&&r==='customer'?'/pago-conectado':this.destinoCuenta());}}
+  private async redirigirAcceso(){if(!this.api.cuenta())return;const q=this.route.snapshot.queryParamMap;const r=this.typeofRole(this.api.cuenta()!.role);const volver=retornoComercial(this.modalVolver()||q.get('volver'));if(this.modalVolver())this.accesoCompletado.emit();if(this.tiendaReal||q.has('acceso')||volver){await this.router.navigateByUrl(r==='customer'?(volver||(q.get('acceso')==='customer'?'/bolsa-conectada':'/perfil')):this.destinoCuenta());}}
   async entrarDemo(rol:RolOperativo){if(this.busy()||this.api.cuenta()||this.api.mfaPendiente())return;if(this.demo.entrar(rol))await this.router.navigateByUrl(destinoRol(rol));}
   cambiarPassword(){return this.ejecutar(async()=>{try{if(!this.actualPassword||this.nuevaPassword.length<8||this.nuevaPassword!==this.confirmarNueva)throw new Error('Confirma la contraseña actual y la nueva (mínimo ocho caracteres).');await this.api.cambiarPassword(this.actualPassword,this.nuevaPassword);this.api.limpiar();this.sesiones.set([]);this.sesionesCargadas.set(false);this.modo.set('login');this.mensaje.set('Contraseña actualizada según Laravel. Inicia sesión nuevamente.');}finally{this.actualPassword='';this.nuevaPassword='';this.confirmarNueva='';}});}
   readonly modo=signal<'login'|'registro'|'recuperar'|'reset'>(this.route.snapshot.queryParamMap.get('modo')==='registro'?'registro':'login');
