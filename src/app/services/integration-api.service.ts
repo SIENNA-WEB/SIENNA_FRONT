@@ -145,7 +145,7 @@ export function urlCheckoutSegura(value:unknown): string {
   const host=u.hostname.toLowerCase();
   // Agregar dominio personalizado exacto únicamente después de verificarlo con la tienda.
   const permitido=host.endsWith('.myshopify.com') || host==='checkout.shopify.com' || host==='shop.app';
-  if(u.protocol!=='https:' || u.username || u.password || u.port || !permitido) throw new Error('La dirección de pago no pertenece a un dominio Shopify autorizado.');
+  if(u.protocol!=='https:' || u.username || u.password || u.port || !permitido || !u.pathname || u.pathname==='/') throw new Error('Shopify devolvió una dirección que no lleva al carrito o checkout.');
   return u.href;
 }
 export function mensajeApi(e:unknown):string {
