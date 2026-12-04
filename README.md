@@ -1,25 +1,27 @@
 # SiennaWork — Frontend y documentación académica
 
-**Universidad Tecnológica de Torreón** · Formulación de Proyectos de Tecnología · **Unidad 2**  
+**Universidad Tecnológica de Torreón** · Formulación de Proyectos de Tecnología · **Unidades 1–3**<br>
 **Proyecto:** SiennaWork, plataforma web de comercio electrónico para tienda de ropa, con **compra en línea y recolección en una sola sucursal (pickup)**.  
 **Responsables de la entrega:** Natalia Anile Díaz Alvarado y Juan Miguel Hinojos Gutiérrez (Mike).  
-**Última actualización documental:** 26 de octubre de 2026.  
+**Última actualización documental:** 4 de diciembre de 2026.<br>
 **Repositorios de la organización:** [SIENNA_FRONT](https://github.com/SIENNA-WEB/SIENNA_FRONT) · [SIENNA_BACK](https://github.com/SIENNA-WEB/SIENNA_BACK).
 
-> **Guía de lectura.** Los capítulos **1–4** integran la documentación de la **Unidad 1** (antecedentes, análisis, requisitos, riesgos, metodología y diseño). Los capítulos **5–13** documentan la **Unidad 2**, sus prototipos, la maquetación real en Angular, los diagramas, el modelo de datos, GitHub Flow y las evidencias. Los diagramas y requisitos de Unidad 1 se conservan como antecedentes cuando la evolución del proyecto los ajusta.
+> **Guía de lectura.** Los capítulos **1–4** integran la documentación de la **Unidad 1** (antecedentes, análisis, requisitos, riesgos, metodología y diseño). Los capítulos **5–13** conservan la documentación de la **Unidad 2**. Los capítulos **14–23** agregan el seguimiento de **Unidad 3** sin sustituir el material anterior. Los diagramas y requisitos previos se conservan como antecedentes cuando la evolución del proyecto los ajusta.
 
 ## Resumen técnico y estado verificable
 
 | Elemento | Tecnología | Evidencia y estado a la fecha |
 |---|---|---|
-| **Frontend** | Angular 22, TypeScript, SCSS | **Maquetado real desarrollado** para Cliente, Personal y Administrador. `app.routes.ts` define las rutas del prototipo; las capturas incluidas muestran catálogo, detalle, carrito, registro, perfil, seguimiento, panel administrativo e inventario/productos. |
+| **Frontend** | Angular 22, TypeScript, SCSS | Aplicación navegable para Cliente, Personal y Administrador, con catálogo, detalle, carrito demo, perfil, pedidos, Style Studio y paneles operativos. En este workspace, el 04/12/2026, pasaron **72/72 tests en 8 archivos** y el build de producción finalizó correctamente, con advertencias de presupuesto SCSS documentadas en §19. |
 | **Responsive** | CSS/SCSS con media queries | **Implementado en Angular**, con evidencia de ficha del cliente y pedidos operativos en formato móvil. Las capturas prueban estados visibles; no equivalen a una auditoría exhaustiva de accesibilidad. |
 | **Interacción académica** | Servicios Angular con datos de demostración | Carrito, pedidos, cambios de estado y ajustes de productos/usuarios cuentan con lógica demostrativa. **No implica almacenamiento persistente ni compras reales**. |
-| **Backend** | Laravel, PHP, Composer | Proyecto inicializado; en la evidencia actual no están acreditados endpoints propios ni integración real con el frontend. |
-| **Base de datos** | MySQL (previsto) | DER de 21 entidades y diccionario completos como **modelo propuesto**; las migraciones y persistencia deben implementarse y probarse después. |
+| **Backend** | Laravel 13, PHP, Composer | `main` incluye rutas/lógica parcial para autenticación, catálogo, disponibilidad, favoritos y carrito, y rutas adicionales para Sprint 2. El reporte JUnit incluido acredita 72 tests/335 aserciones; pedidos/checkout, MFA, recuperación, sesiones API, Shopify y operaciones staff/admin tienen controladores placeholder HTTP 501. Integración E2E pendiente. |
+| **Base de datos** | MySQL | Existen migraciones para las entidades del dominio y las tablas base de Laravel/Sanctum. La ejecución contra una base aislada y la persistencia integrada deben verificarse antes de afirmar disponibilidad operativa. |
 | **Pagos** | Pasarela por definir | Representados en la experiencia y diseño; **no hay transacciones reales ni proveedor integrado**. |
 | **Diseño UX/UI** | Figma | Enlaces definitivos del Cliente y de Personal/Administrador, documentados en el capítulo 6. |
-| **Colaboración** | Git + GitHub | Commits de Natalia y Mike, **PR #1–#4 integrados a `main`** y revisiones/aprobaciones confirmadas por el equipo; las revisiones pueden consultarse en cada PR. |
+| **Colaboración** | Git + GitHub | Se conservan las evidencias históricas de PR #1–#4. La rama `feat/u3-catalogo-issue-6` y la PR #14 aparecen en el handoff; su estado de merge, aprobación y CI no está confirmado en este documento. |
+
+El handoff de Unidad 3 reporta una ejecución V5.1 de **137/137 pruebas** y build de producción el 03/12/2026. Ese dato se conserva como evidencia previa, pero **no coincide con la copia local probada para esta actualización** (72/72); no se deben sumar ni intercambiar ambos resultados. Consultar [§19, pruebas y resultados](#19-plan-de-pruebas-y-resultados) para el alcance y las limitaciones.
 
 ### Ejecución local del maquetado
 
@@ -89,6 +91,19 @@ Las contribuciones de código se consultan en el historial de GitHub; esta distr
 - [11. Evidencias y anexos](#11-evidencias-anexos-y-trazabilidad-de-la-entrega)
 - [12. Pendientes](#12-pendientes-priorizados-y-plan-de-cierre)
 - [13. Conclusiones](#13-conclusión-de-unidad-2)
+
+### Unidad 3 — construcción, integración y calidad
+
+- [14. Construcción del MVP y UI/UX](#14-construcción-del-mvp-y-uiux)
+- [15. Arquitectura y patrones de diseño](#15-arquitectura-y-patrones-de-diseño)
+- [16. API, persistencia e integración de pagos](#16-api-persistencia-e-integración-de-pagos)
+- [17. Seguridad y control de acceso](#17-seguridad-y-control-de-acceso)
+- [18. Git, Scrum y riesgos por sprint](#18-git-scrum-y-riesgos-por-sprint)
+- [19. Plan de pruebas y resultados](#19-plan-de-pruebas-y-resultados)
+- [20. Defectos, auditoría y seguimiento](#20-defectos-auditoría-y-seguimiento)
+- [21. CI/CD, despliegue y logging](#21-cicd-despliegue-y-logging)
+- [22. Manual de usuario y evidencias](#22-manual-de-usuario-y-evidencias)
+- [23. Trazabilidad y conclusión de Unidad 3](#23-trazabilidad-y-conclusión-de-unidad-3)
 
 ---
 
@@ -1317,3 +1332,166 @@ La Unidad 2 permitió llevar la propuesta SiennaWork desde el planteamiento y lo
 El trabajo coordinado de **Natalia Anile Díaz Alvarado y Juan Miguel Hinojos Gutiérrez** quedó registrado mediante ramas, commits y cuatro Pull Requests integrados en GitHub. Paralelamente, los prototipos Figma, los cuatro diagramas de casos de uso, el DER y el diccionario de 21 entidades establecen una referencia coherente para el desarrollo posterior. La separación entre los repositorios Angular y Laravel facilita mantener responsabilidades técnicas diferenciadas.
 
 Estos resultados satisfacen el **propósito documental y demostrativo** de la entrega de Unidad 2: presentar la interfaz, su estructura de navegación, el proceso de colaboración y el diseño técnico que apoyará el MVP. El estado del prototipo se explica con precisión: las interacciones actuales utilizan datos de demostración, mientras que los pagos reales, la API y la base de datos persistente serán objeto de etapas siguientes. Esta delimitación permite defender el avance ante el docente sin confundir una interfaz ya maquetada con una plataforma de comercio electrónico puesta en producción.
+
+---
+
+## 14. Construcción del MVP y UI/UX
+
+Unidad 3 continúa el alcance de pickup en una sola sucursal y conserva las exclusiones originales: no se documentan envíos a domicilio, operación multisucursal ni recomendaciones con aprendizaje automático. El frontend ofrece recorridos navegables y datos de demostración; su presencia visual no demuestra persistencia ni autorización del servidor.
+
+| Área | Estado documentado | Evidencia / pendiente |
+|---|---|---|
+| Catálogo y detalle | Pantallas Angular con categorías, variantes, filtros y disponibilidad demo | Revisar en escritorio y móvil; comparar con Figma sin declarar fidelidad total sin evidencia lado a lado |
+| Carrito y Style Studio | Flujos de demostración, selección y revalidación local | Checkout comercial y existencias autoritativas requieren backend |
+| Cliente, personal y admin | Rutas y paneles para los tres perfiles | Las pantallas operativas demo no equivalen a roles autenticados por Laravel |
+| Responsive y accesibilidad | SCSS responsive reportado en las entregas previas | Pendiente validar teclado, lector de pantalla, contraste, zoom y navegadores |
+
+El objetivo de diseño es mantener consistencia visual, claridad de navegación, selección explícita de talla/color cuando corresponda y mensajes que no expongan información interna de inventario. La dirección y horario de pickup citados en el prototipo son datos académicos de demostración; deben confirmarse antes de publicarse como datos comerciales.
+
+## 15. Arquitectura y patrones de diseño
+
+La aplicación separa presentación, estado/reglas de interfaz y transporte HTTP. La operación sensible debe permanecer en Laravel; el frontend no es una frontera de seguridad.
+
+```mermaid
+flowchart LR
+  UI[Componentes y rutas Angular] --> S[Servicios y Signals]
+  S --> DEMO[Servicios/datos de demostración]
+  UI --> GUARD[Guardas de navegación]
+  GUARD --> API[IntegrationApi]
+  API -. HTTP preparado .-> L[Laravel]
+  L --> DB[(MySQL / migraciones)]
+  L -. pago pendiente .-> PAY[Proveedor por confirmar]
+```
+
+Patrones que se justifican con el código existente:
+
+| Patrón / concepto | Uso | Límite de la afirmación |
+|---|---|---|
+| Facade | `IntegrationApi` concentra solicitudes y normaliza respuestas/errores para la capa Angular | No es un interceptor global ni reemplaza validación del servidor |
+| Observer/reactividad | Signals y valores `computed` propagan cambios de estado de servicios a vistas | Es reactividad de Angular, no una implementación manual de Observer GoF |
+| Servicio compartido por DI | Servicios con `providedIn: 'root'` comparten reglas/estado en el inyector raíz | No es singleton estático ni almacenamiento durable entre pestañas |
+
+No se atribuyen Repository, Factory, MVC personalizado u otros patrones al backend sin localizar y probar sus implementaciones concretas.
+
+## 16. API, persistencia e integración de pagos
+
+El código disponible en `SIENNA_BACK/routes/api.php` contiene las siguientes rutas. Esto describe rutas definidas, no certifica que un servidor esté desplegado ni que todas las respuestas se hayan probado en integración:
+
+| Grupo | Rutas presentes en el archivo | Acceso |
+|---|---|---|
+| Salud | `GET /api/health`, `GET /api/v1/health` | Público |
+| Autenticación | `POST /api/v1/auth/register`, `POST /api/v1/auth/login` | Público; límite `throttle:5,1`; tests reportados en backend |
+| Sesión actual | `GET /api/v1/auth/me`, `POST /api/v1/auth/logout`, `GET /api/v1/user` | `auth:sanctum`; `/me` también requiere usuario activo |
+| Catálogo | `GET /api/v1/categories`, `GET /api/v1/products`, `GET /api/v1/products/{id}`, `GET /api/v1/variants/{id}/availability` | Público |
+| Favoritos y carrito | Rutas GET/POST/DELETE de favoritos y GET/POST/PATCH/DELETE de `/api/v1/cart` | `auth:sanctum`, usuario activo y rol `customer`; lógica implementada y cubierta por tests de Sprint 1 |
+| Compras/pedidos | Prepare, checkout, status e historial en `/api/v1/orders*` y `/api/v1/my/orders*` | Rutas declaradas; `OrderController` y `CheckoutController` responden 501 |
+| Sesiones/MFA/recuperación | `/api/v1/auth/sessions*`, `/mfa/*`, `/otp/*`, `/forgot-password`, `/reset-password` | Rutas declaradas; controladores responden 501 |
+| Personal/administración | `/api/v1/staff/orders*`, `/api/v1/admin/products*`, `/api/v1/admin/inventory/*` | Rutas con middleware employee/admin; controladores responden 501 |
+| Shopify | `POST /api/webhooks/shopify/orders` | Ruta declarada; controlador responde 501, no habilitar sin verificar firma |
+
+El backend contiene migraciones de dominio para catálogo, usuarios, inventario, carrito, intentos de compra, reservas, pedidos, historial y pagos, además de migraciones base de Laravel/Sanctum. La ejecución segura y consistente de todas las migraciones debe comprobarse en una base aislada. Las rutas implementadas con comportamiento probado en Sprint 1 incluyen autenticación, catálogo, favoritos, inventario disponible y carrito. Las rutas que enlazan a controladores Sprint 2 declarados pero aún placeholder responden HTTP 501; la existencia de una ruta no es evidencia de una función terminada.
+
+**No se consideran implementados/integrados todavía:** MFA/TOTP, recuperación por correo/SMS/llamada/pregunta secreta, listado/revocación de sesiones por API, flujo completo de pedidos pickup, Shopify/webhooks ni pago real. Esas rutas ya están declaradas pero devuelven 501 en sus controladores. El servidor debe recalcular importe y stock, validar propiedad/rol, persistir de manera transaccional e idempotente y confirmar el pago por un mecanismo verificable; una redirección del navegador no confirma una compra.
+
+## 17. Seguridad y control de acceso
+
+| Control | Estado / límite |
+|---|---|
+| Guardas Angular y pantalla 403 | Pruebas de rutas/roles simulados reportadas para V5.1; son UX, no sustituyen autorización Laravel |
+| Sanctum y middleware | Rutas de API usan `auth:sanctum`, `active` y middleware `role` en grupos protegidos |
+| Validación de negocio | Debe repetirse en el servidor para importes, stock, propiedad de pedidos y transiciones |
+| MFA y recuperación | Interfaz/adaptador preparados; rutas backend declaradas pero responden 501, flujos reales/proveedores pendientes |
+| Secretos y transporte | Mantener credenciales en variables locales/entorno, no en README; producción requiere HTTPS |
+| Pagos | No almacenar datos de tarjeta; secretos del proveedor solo en servidor y nunca en Angular |
+
+La protección de rutas tiene que probar invitado, rol permitido, rol denegado, usuario inactivo y acceso a recursos ajenos. Registrar errores sin tokens, contraseñas, códigos MFA, datos personales o contenido sensible de solicitudes.
+
+## 18. Git, Scrum y riesgos por sprint
+
+El handoff identifica la rama `feat/u3-catalogo-issue-6`, el commit frontend `e1d45f6` y la PR #14. El push de V5.1 está reportado, pero no se confirmó merge, aprobación ni ejecución de CI. No se asignan commits ni ceremonias a quien solo apoyó la documentación.
+
+| Bloque de trabajo orientativo (fechas por confirmar) | Riesgo | Probabilidad / impacto | Mitigación y evidencia requerida |
+|---|---|---|---|
+| Catálogo y alcance | Contratos/datos e imágenes incompletos | Alta / Alta | Acordar contrato, fixtures y aceptación con issue enlazado |
+| Operación y personalización | Stock divergente o alcance creciente | Media / Alta | Reglas de variantes, pruebas de borde y revisión de cambios |
+| Integración y cierre | API, MFA, pago o HTTPS no validados | Alta / Alta | Confirmar contrato con backend, probar E2E y registrar bloqueos |
+
+DoD propuesto: aceptación definida, cambio revisado, pruebas y build ejecutados, evidencia asociada, README actualizado y PR revisada por otra persona. Para declarar una historia integrada, agregar prueba con servidor/base de datos reales. Fechas de sprint, reuniones, aprobaciones y retrospectivas se completan únicamente con evidencia del equipo.
+
+## 19. Plan de pruebas y resultados
+
+**Ejecución de esta actualización:** el 04/12/2026 se ejecutó `npm.cmd test -- --watch=false` desde `SIENNA_FRONT`: **8 archivos y 72 pruebas aprobadas**. También se ejecutó `npm.cmd run build -- --configuration production`: compilación correcta, bundle inicial de 355.44 kB (transferencia estimada 91.67 kB). Angular emitió advertencias de presupuesto en 7 hojas SCSS por superar el aviso de 4 kB; no se reportó error de compilación. Estos resultados representan la copia local actual. El handoff aporta un resultado anterior de V5.1 de **17 archivos y 137 pruebas**, pero esa cifra no coincide con esta copia; se conserva como evidencia reportada, no se presenta como revalidada ni se combina con el resultado actual. Para backend, el reporte [`SIENNA_BACK/docs/testing-sprint-1.xml`](../SIENNA_BACK/docs/testing-sprint-1.xml) registra **72 tests, 335 aserciones, 0 errores/fallos** en Sprint 1; no se reejecutó para esta actualización. La configuración requiere MySQL `sienna_testing`, que debe confirmarse aislada antes de reproducir.
+
+La cobertura reportada en el handoff (66.25% líneas) corresponde a V4.6 y no se debe atribuir a V5.1 ni a la copia actual. Una suite aprobada no equivale a cobertura completa, pruebas E2E ni validación de producción.
+
+### 19.1 Escenarios propuestos (no ejecutados)
+
+Los siguientes casos son **escenarios académicos de prueba** diseñados para orientar la validación. Sus resultados son esperados, no observados; no representan una ejecución real.
+
+| ID | Precondición y pasos | Resultado esperado | Estado |
+|---|---|---|---|
+| API-01 Registro válido | En base aislada, enviar nombre, correo y contraseña válidos a `/api/v1/auth/register` | HTTP de creación, usuario persistido y rol inicial conforme al contrato; nunca exponer hash | Cubierto por test backend en reporte Sprint 1; integración E2E pendiente |
+| API-02 Acceso denegado | Enviar contraseña incorrecta a `/api/v1/auth/login` | 401 controlado, sin token y sin revelar si el correo existe | Cubierto por test backend en reporte Sprint 1 |
+| API-03 Rol | Autenticarse como `customer` e intentar una ruta protegida para admin | 403; sin cambios de datos | Middleware cubierto por tests backend en ruta aislada; controladores admin reales aún 501 |
+| API-04 Stock insuficiente | Agregar una variante con disponibilidad cero o superar stock en el carrito | Rechazo claro; no permitir existencia negativa | Cubierto por tests backend de carrito/inventario; checkout completo pendiente |
+| API-05 Compra duplicada | Repetir dos veces la confirmación de un mismo intento de compra | Una sola operación confirmada mediante idempotencia; resultado consistente | Propuesto; checkout/pago aún por integrar |
+| API-06 Sesión concurrente | Iniciar sesión desde dos dispositivos y cerrar solo una sesión | La sesión seleccionada deja de funcionar y la otra se conserva | Cubierto para tokens Sanctum por test backend en reporte Sprint 1; listado/revocación API aún responde 501 |
+| UI-01 Variante incompleta | Intentar agregar producto multicolor sin elegir talla/color requerido | La UI bloquea el envío y explica qué selección falta | Propuesto como prueba manual; validar versión actual |
+| E2E-01 Compra pickup | Catálogo conectado, stock disponible y entorno de pago de prueba | Compra confirmada por servidor, folio, estado inicial y stock consistente | No ejecutado; dependencias externas pendientes |
+| SEC-01 Acceso a pedido ajeno | Cliente A solicita consulta/modificación de pedido de cliente B | 403/404 controlado y sin filtrar información de B | Propuesto; verificar política y endpoint real |
+
+Antes de ejecutar pruebas Laravel, confirmar explícitamente que `sienna_testing` es una base aislada; respaldar datos que no deban perderse. Registrar fecha, entorno, persona ejecutora, comando, resultado y evidencia solo después de correr cada caso.
+
+## 20. Defectos, auditoría y seguimiento
+
+| ID | Hallazgo / escenario de reproducción | Severidad sugerida | Estado documentado |
+|---|---|---|---|
+| BUG-01 | Navegación de retorno inconsistente en seguridad/pedidos | Media | Handoff reporta corrección en V4.4; comprobación manual pendiente |
+| BUG-02 | Botón de retorno de pedidos no respetaba el origen | Media | Handoff reporta ajuste V4.6 y cuatro pruebas |
+| BUG-03 | Variante de color único requería selección innecesaria | Baja | Handoff reporta selección automática en V4.5 |
+| BUG-04 | Dirección pickup divergente entre vistas | Media | Handoff reporta centralización; validar valor antes de producción |
+| BUG-05 | Acceso directo a paneles sin guarda | Alta | Handoff reporta guardas V5.1; autorización backend aún necesaria |
+| DEBT-01 | Handoff reporta SCSS sobre advertencia de 4 kB, bajo límite de 10 kB | Baja | Optimizar sin aumentar presupuestos sin justificación |
+| DEBT-02 | Auditoría reportada con hallazgos transitivos en dependencias de desarrollo | Alta sugerida | Corresponde a auditoría previa; volver a ejecutar antes de cerrar |
+
+No se declara cerrada una vulnerabilidad por una auditoría de dependencias ni se interpreta un test de guarda frontend como autorización de backend. Vincular cada defecto con issue, evidencia reproducible, versión afectada, responsable y resolución.
+
+## 21. CI/CD, despliegue y logging
+
+El handoff menciona un workflow `frontend-quality.yml`, pero ese archivo no aparece en la copia local examinada. Por ello, su existencia en la rama remota y sus ejecuciones deben confirmarse antes de reportar CI aprobado. Los comandos locales y casos automatizados no acreditan despliegue.
+
+Para una entrega desplegada se requiere registrar URL HTTPS, commit publicado, fecha, variables configuradas sin valores secretos, fallback SPA, CORS limitado a orígenes permitidos, conexión privada a base de datos y smoke tests de salud/login/catálogo. Para Laravel: `APP_DEBUG=false`, permisos mínimos, respaldo y plan de reversión. No se documenta entorno de producción activo al corte.
+
+Logging debe permitir rastrear errores mediante identificadores de correlación y registrar eventos relevantes (autenticación fallida, cambios de inventario y transición de pedido) sin guardar contraseñas, tokens, códigos MFA, datos de tarjeta o datos personales innecesarios. Configuración de alertas/retención debe confirmarse con el entorno real.
+
+## 22. Manual de usuario y evidencias
+
+### Cliente (demo)
+1. Abrir la categoría, filtrar productos y consultar el detalle.
+2. Elegir talla y color cuando apliquen y agregar el artículo a la bolsa.
+3. Revisar cantidades y totales; utilizar únicamente datos ficticios en el checkout demo.
+4. Consultar el folio y los pedidos de demostración. No usar datos de pago ni información personal reales.
+
+### Style Studio (demo)
+Seleccionar colección, estilo, ocasión, preferencias y presupuesto; revisar las combinaciones y su disponibilidad antes de guardar o añadirlas. El recomendador utiliza reglas deterministas, no inteligencia artificial ni disponibilidad transaccional del servidor.
+
+### Personal y administración (demo)
+Usar las rutas demo solo en desarrollo. Revisar pedidos/inventario y cambios de catálogo ficticios; no confundirlos con operaciones persistentes. Para flujos conectados se requieren cuentas QA entregadas por canal seguro; nunca poner credenciales en este README.
+
+### Evidencias por recopilar
+Comparativas Figma/implementación de escritorio y móvil; prueba de teclado; tests y build de la revisión final; salida de `php artisan route:list`; estado de migraciones en base aislada; integración API; PR/Reviews/Actions; HTTPS y logs sanitizados. No adjuntar capturas inventadas ni datos sensibles.
+
+## 23. Trazabilidad y conclusión de Unidad 3
+
+| Criterio específico de la rúbrica U3 | Ubicación principal |
+|---|---|
+| Alcance/MVP y fidelidad UI/UX | §§1.4, 6, 14 |
+| Implementación frontend/backend e integración/BD | §§2, 15, 16, README de SIENNA_BACK |
+| Git, políticas de PR y patrones | §§9, 15, 18 |
+| Autenticación, multisesiones, recuperación y rutas seguras | §§16–17; distinguir código, pruebas y pendientes |
+| Seguridad, documentación técnica y metodología/riesgos | §§17–18, 21–22 |
+| Plan de pruebas, integración, E2E, defectos y CI/CD | §§19–21 |
+
+La rúbrica incluye además criterios generales de cumplimiento, calidad, creatividad, presentación, redacción y responsabilidad; no se asigna calificación ni se presume aceptación docente. Los casos de §§19.1 son datos de planificación, no resultados. Para el cierre final deben reemplazarse estados pendientes solo con evidencias auténticas del equipo.
+
+**Conclusión.** Se conserva íntegro el material de Unidades 1 y 2 y se añade una lectura de Unidad 3 que diferencia interfaz demo, rutas y migraciones presentes en el código, pruebas registradas y validaciones aún pendientes. El frontend local aprobó 72 pruebas durante esta actualización. En backend, `main` incluye features de catálogo, favoritos, carrito/media, un contrato de rutas ampliado y un reporte Sprint 1 de 72 tests/335 aserciones; varias rutas Sprint 2 están declaradas pero sus controladores responden 501. La integración E2E, MFA, recuperación, pedidos/pagos y despliegue requieren evidencia e implementación adicional. Esta distinción permite presentar avances verificables sin inflar resultados.
