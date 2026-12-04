@@ -2,7 +2,9 @@ import { Injectable, inject, signal, computed } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom, Observable, timeout } from 'rxjs';
 
-export interface CuentaApi { id: number; name: string; email: string; role: string | {name: string}; }
+export interface CuentaApi { id: number; name: string; last_name?: string; second_last_name?: string|null; email: string; phone?: string|null; role: string | {name: string}; active?: boolean; }
+export interface RegistroApi { name:string; last_name:string; second_last_name?:string; email:string; phone?:string; password:string; password_confirmation:string; }
+export function nombreCompleto(cuenta:CuentaApi):string { return [cuenta.name, cuenta.last_name, cuenta.second_last_name].filter(Boolean).join(' '); }
 export interface AccesoApi { token?: string; mfa_required?: boolean; challenge_id?: string; }
 export interface MfaEstadoApi { enabled: boolean; pending?: boolean; }
 export interface MfaAltaApi { qr_png_base64: string; }
@@ -65,7 +67,15 @@ export class IntegrationApi {
       this.account.set(u); this.challenge=''; this.mfaPendiente.set(false);
     } catch(e) { if (generation === this.generation) this.limpiar(); throw e; }
   }
-  registrar(name:string,email:string,password:string) { return this.request<unknown>('POST','/auth/register',{name,email,password,password_confirmation:password}); }
+  registrar(datos:RegistroApi) {
+    // El servidor asigna el rol customer; nunca se envía un rol desde el registro público.
+    const {name,last_name,second_last_name,email,phone,password,password_confirmation}=datos;
+    return this.request<{message:string;user:CuentaApi}>('POST','/auth/register',{
+      name:name.trim(),last_name:last_name.trim(),email:email.trim(),password,password_confirmation,
+      ...(second_last_name?.trim()?{second_last_name:second_last_name.trim()}:{}),
+      ...(phone?.trim()?{phone:phone.trim()}:{}),
+    });
+  }
   mfaEstado() { return this.request<MfaEstadoApi>('GET','/auth/mfa/status',undefined,true); }
   mfaIniciar(password:string) { return this.request<MfaAltaApi>('POST','/auth/mfa/setup',{password},true); }
   mfaConfirmar(code:string) { return this.request<MfaConfirmacionApi>('POST','/auth/mfa/confirm',{code},true); }
@@ -105,7 +115,12 @@ export function mensajeApi(e:unknown):string {
       case 404: case 405: return 'El endpoint todavía no está disponible o no coincide con el contrato.';
       case 409: return 'El estado cambió. Actualiza los datos antes de continuar.';
       case 419: return 'La sesión expiró. Vuelve a autenticarte.';
-      case 422: return 'El servidor rechazó los datos. Revisa los campos.';
+      case 422: {
+        const errors=e.error?.errors;
+        const campos:Record<string,string>={name:'Nombre',last_name:'Primer apellido',second_last_name:'Segundo apellido',email:'Correo electrónico',phone:'Teléfono',password:'Contraseña',password_confirmation:'Confirmación de contraseña'};
+        const detalles=Object.entries(campos).flatMap(([key,label])=>Array.isArray(errors?.[key])?[label+': '+errors[key].filter((v:unknown)=>typeof v==='string').slice(0,1).join('')]:[]);
+        return detalles.length?detalles.join(' · '):'El servidor rechazó los datos. Revisa los campos.';
+      }
       case 429: return 'Demasiados intentos. Inténtalo más tarde.';
       default: return 'El servidor no pudo completar la operación.';
     }

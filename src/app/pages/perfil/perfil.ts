@@ -7,7 +7,7 @@ import { StyleStudioService } from '../../services/style-studio.service';
 import { FavoritosDemoService } from '../../services/favoritos-demo.service';
 import { CompraDemoService } from '../../services/compra-demo.service';
 import { PerfilDemoService } from '../../services/perfil-demo.service';
-import { IntegrationApi, mensajeApi } from '../../services/integration-api.service';
+import { IntegrationApi, mensajeApi, nombreCompleto } from '../../services/integration-api.service';
 import { imagenPieza } from '../../data/style-studio';
 import { colorPrenda } from '../../utils/color-producto';
 
@@ -34,7 +34,7 @@ export class Perfil {
   readonly recomendaciones = computed(() => this.studio.paraTi());
   readonly recientes = computed(() => this.compra.pedidos().slice(0, 3));
   readonly looks = computed(() => this.studio.guardados().map(l => ({ ...l, nombre: this.studio.nombreGuardado(l), piezasVigentes: this.studio.resolver(l.piezas) })));
-  readonly nombreVisible = computed(() => this.cuenta()?.name || this.datos().nombre);
+  readonly nombreVisible = computed(() => {const cuenta=this.cuenta();return cuenta?nombreCompleto(cuenta):this.datos().nombre;});
   readonly iniciales = computed(() => this.nombreVisible().trim().split(/\s+/).slice(0, 2).map(s => s[0]?.toUpperCase() || '').join(''));
   readonly imagenPieza = imagenPieza;
   readonly colorPrenda = colorPrenda;

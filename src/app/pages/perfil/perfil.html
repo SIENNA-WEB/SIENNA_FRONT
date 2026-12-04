@@ -16,7 +16,7 @@
   @if (error() && !editando()) { <p class="notice danger" role="alert">{{error()}}</p> }
   @if (cuenta(); as usuario) {
     <div class="account-grid">
-      <section class="account-card"><div class="card-head"><h2>Datos de tu cuenta</h2><span class="mini-tag">Laravel</span></div><dl class="data-list"><dt>Nombre</dt><dd>{{usuario.name}}</dd><dt>Correo</dt><dd>{{usuario.email}}</dd></dl><p class="muted">Datos recibidos del servidor. La edición de perfil requiere un endpoint confirmado.</p></section>
+      <section class="account-card"><div class="card-head"><h2>Datos de tu cuenta</h2><span class="mini-tag">Laravel</span></div><dl class="data-list"><dt>Nombre completo</dt><dd>{{nombreVisible()}}</dd><dt>Correo</dt><dd>{{usuario.email}}</dd><dt>Teléfono</dt><dd>{{usuario.phone || 'Sin registrar'}}</dd></dl><p class="muted">Datos recibidos del servidor. La edición de perfil requiere un endpoint confirmado.</p></section>
       <section class="account-card"><div class="card-head"><h2>Seguridad de mi cuenta</h2></div><p class="muted">Consulta el estado real de Google Authenticator, tus sesiones y dispositivos desde seguridad.</p><a class="action dark" routerLink="/cuenta-conectada">Administrar seguridad →</a></section>
       <section class="account-card wide"><div class="card-head"><h2>Compras y preferencias</h2></div><p class="muted">El historial y las preferencias de tu cuenta real aún requieren integración con Laravel. No mostramos registros demo como si fueran tus datos personales.</p>@if(api.esCliente()){<a class="action" routerLink="/pago-conectado">Consultar checkout conectado →</a>}</section>
     </div>
