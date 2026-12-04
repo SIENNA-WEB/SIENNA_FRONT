@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom, timeout } from 'rxjs';
 import { PRODUCTOS_DEMO, ProductoDemo, VarianteDemo, ImagenProductoDemo } from '../data/productos-demo';
 import { CATEGORIAS_CATALOGO, CategoriaProducto } from '../data/catalogo-taxonomia';
+import { ESTILOS, OCASIONES, type Estilo, type Ocasion } from '../data/style-studio';
 import { CatalogoGestionDemoService } from './catalogo-gestion-demo.service';
 import { TIENDA_REAL } from './modo-tienda';
 import { mensajeApi } from './integration-api.service';
@@ -10,9 +11,31 @@ import { siennaApiOrigin, siennaApiUrl } from './api-url';
 
 export interface VarianteLaravel { id:number; sku:string; size:string; color:string; price:string|number; stock:number; available:boolean; }
 export interface ImagenLaravel { id:number; variant_id:number|null; url:string; alt?:string|null; sort_order:number; is_primary:boolean; }
-export interface ProductoLaravel { id:number; name:string; description:string; active:boolean; category:{id:number;name:string}; tags:{name:string}[]; variants:VarianteLaravel[]; images:ImagenLaravel[]; }
+export interface ProductoLaravel { id:number; name:string; description:string; active:boolean; category:{id:number;name:string}; tags:{name:string}[]; variants:VarianteLaravel[]; images:ImagenLaravel[]; styles?:string[]|null; occasions?:string[]|null; seasons?:string[]|null; }
 interface PaginaLaravel { items:ProductoLaravel[]; meta:{current_page:number;last_page:number;total:number;per_page:number}; }
 const MARKER='catalogo-sienna-v62';
+function atributosEnumerados<T extends string>(value:unknown,allowed:readonly T[],field:string):T[] {
+  if(value==null)return [];
+  if(!Array.isArray(value)||value.length>20)throw new Error(`Atributo Laravel incompatible: ${field}.`);
+  const result:T[]=[];
+  for(const entry of value){
+    if(typeof entry!=='string')throw new Error(`Atributo Laravel incompatible: ${field}.`);
+    const match=allowed.find(option=>option===entry);
+    if(match===undefined||result.includes(match))throw new Error(`Atributo Laravel incompatible: ${field}.`);
+    result.push(match);
+  }
+  return result;
+}
+function temporadasLaravel(value:unknown):string[] {
+  if(value==null)return [];
+  if(!Array.isArray(value)||value.length>10)throw new Error('Atributo Laravel incompatible: seasons.');
+  const result:string[]=[];
+  for(const entry of value){
+    if(typeof entry!=='string'||!entry.trim()||entry.length>50||result.includes(entry))throw new Error('Atributo Laravel incompatible: seasons.');
+    result.push(entry);
+  }
+  return result;
+}
 export function imagenLaravel(url:unknown, apiOrigin=siennaApiOrigin()):string {
   if(typeof url!=='string')return '/imagenes/sin-imagen.svg';
   try { const u=new URL(url,'http://localhost'); const path=/^\/storage\/products\/[\w/.-]+\.(webp|png|jpe?g|avif)$/i.test(u.pathname)&&!u.pathname.includes('..')?u.pathname:''; return path?(apiOrigin?new URL(path,apiOrigin).href:path):'/imagenes/sin-imagen.svg'; }
@@ -30,6 +53,9 @@ export function adaptarCatalogo(items:ProductoLaravel[]):ProductoDemo[] {
     const categoria=p.category?.name as CategoriaProducto;
     const sub=p.tags.find(t=>t.name.startsWith('subcategoria:'))?.name.slice('subcategoria:'.length);
     if(!base||ids.has(base.id)||!sub||!CATEGORIAS_CATALOGO.some(c=>c.nombre===categoria&&c.subcategorias.some(s=>s.id===sub)))throw new Error('Identidad o taxonomía del lote incompatible.');
+    const estilos=atributosEnumerados<Estilo>(p.styles,ESTILOS,'styles');
+    const ocasiones=atributosEnumerados<Ocasion>(p.occasions,OCASIONES,'occasions');
+    const temporadas=temporadasLaravel(p.seasons);
     const vs:VarianteDemo[]=p.variants.map(v=>{
       const k=/^SIENNA-(\d+)-V(\d+)$/i.exec(v.sku); const precio=Number(v.price);
       if(!k||Number(k[1])!==base.id||!Number.isSafeInteger(v.id)||v.id<=0||variants.has(v.id)||!v.size||!v.color||!Number.isFinite(precio)||precio<=0||!Number.isSafeInteger(v.stock)||v.stock<0||typeof v.available!=='boolean')throw new Error('Variante Laravel incompatible.');
@@ -45,7 +71,7 @@ export function adaptarCatalogo(items:ProductoLaravel[]):ProductoDemo[] {
       return [{src,alt,color,vista} as ImagenProductoDemo];
     });
     ids.add(base.id);backendIds.add(p.id);
-    resultado.push({...base,id:base.id,backendId:p.id,demo:false,nombre:p.name,descripcion:p.description,categoria,subcategoria:sub,precio:Math.min(...vs.map(v=>v.precio)),color:vs.some(v=>v.color===base.color)?base.color:vs[0].color,tallas:[...new Set(vs.map(v=>v.talla))],variantes:vs,imagenes:fotos});
+    resultado.push({...base,id:base.id,backendId:p.id,demo:false,nombre:p.name,descripcion:p.description,categoria,subcategoria:sub,recomendacion:{...base.recomendacion,estilos,ocasiones},temporadas,precio:Math.min(...vs.map(v=>v.precio)),color:vs.some(v=>v.color===base.color)?base.color:vs[0].color,tallas:[...new Set(vs.map(v=>v.talla))],variantes:vs,imagenes:fotos});
   }
   return resultado.sort((a,b)=>a.id-b.id);
 }

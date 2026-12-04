@@ -29,6 +29,7 @@ export interface ProductoDemo {
   subcategoria: SubcategoriaProducto;
   composicion?: string;
   recomendacion?: EtiquetasStyle;
+  temporadas?: string[];
   guiaTallas?: string;
   precio: number;
   color: string;
