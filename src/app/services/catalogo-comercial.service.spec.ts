@@ -18,6 +18,7 @@ describe('Catálogo conectado V6.3.1',()=>{
     expect(TestBed.inject(CompraDemoService).agregarProducto(adaptarCatalogo([producto])[0],'Beige','CH',1)).not.toBeNull();
   });
   it('limita las imágenes a rutas de almacenamiento de productos',()=>{expect(imagenLaravel('https://example.com/otro.svg')).toBe('/imagenes/sin-imagen.svg');});
+  it('sirve las imágenes de Laravel desde el origen configurado del API',()=>{expect(imagenLaravel('http://127.0.0.1:8000/storage/products/sienna-v62/1/foto.webp','https://demo.trycloudflare.com')).toBe('https://demo.trycloudflare.com/storage/products/sienna-v62/1/foto.webp');});
   it('activa el catálogo mediante HTTP, y permite regresar a demo',async()=>{
     const s=TestBed.inject(CatalogoComercialService);const h=TestBed.inject(HttpTestingController);expect(s.publicados().length).toBe(24);const loading=s.activar();h.expectOne(r=>r.url==='/api/v1/products').flush({items:[producto],meta:{current_page:1,last_page:1,total:1,per_page:100}});await loading;expect(s.publicados()[0].backendId).toBe(14);s.desactivar();expect(s.publicados()[0].demo).toBe(true);
   });

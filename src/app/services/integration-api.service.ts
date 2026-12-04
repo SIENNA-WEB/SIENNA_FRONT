@@ -1,6 +1,7 @@
 import { Injectable, InjectionToken, inject, signal, computed } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom, Observable, timeout } from 'rxjs';
+import { siennaApiUrl } from './api-url';
 
 export interface CuentaApi { id: number; name: string; last_name?: string; second_last_name?: string|null; email: string; phone?: string|null; role: string | {name: string}; active?: boolean; }
 export interface RegistroApi { name:string; last_name:string; second_last_name?:string; email:string; phone?:string; password:string; password_confirmation:string; }
@@ -59,7 +60,7 @@ export class IntegrationApi {
   readonly cuenta = this.account.asReadonly();
   readonly mfaPendiente = signal(false);
   readonly esCliente = computed(()=>{const role=this.cuenta()?.role;return (typeof role==='string'?role:role?.name)==='customer';});
-  readonly base = '/api/v1';
+  readonly base = siennaApiUrl('/api/v1');
   private request<T>(method:string, path:string, body?:unknown, auth=false): Promise<T> {
     if (auth && !this.token) return Promise.reject(new Error('Inicia sesión en la cuenta conectada.'));
     const generation = this.generation;

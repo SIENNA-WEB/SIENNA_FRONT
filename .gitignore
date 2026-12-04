@@ -2,6 +2,7 @@
 
 # Compiled output
 /dist
+/public/sienna-runtime-config.js
 /tmp
 /out-tsc
 /bazel-out

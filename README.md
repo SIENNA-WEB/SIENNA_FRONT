@@ -1458,6 +1458,12 @@ No se declara cerrada una vulnerabilidad por una auditoría de dependencias ni s
 
 ## 21. CI/CD, despliegue y logging
 
+### Conexión de demo con Laravel
+
+En Vercel configura `SIENNA_API_URL` con el origen HTTPS público del backend, sin ruta ni credenciales. El build genera `sienna-runtime-config.js` y la aplicación usa ese origen para llamadas API e imágenes; si la variable está vacía, conserva las rutas locales. Para un túnel HTTPS temporal, actualiza la variable en Vercel y vuelve a desplegar cuando cambie la URL. En Laravel configura `FRONTEND_URL` con el origen Vercel exacto y `APP_URL` con el origen HTTPS del túnel, luego refresca la caché de configuración.
+
+Esta configuración es para demos: un túnel temporal cambia al reiniciarse y su URL pública no debe tratarse como una URL estable de producción.
+
 El handoff menciona un workflow `frontend-quality.yml`, pero ese archivo no aparece en la copia local examinada. Por ello, su existencia en la rama remota y sus ejecuciones deben confirmarse antes de reportar CI aprobado. Los comandos locales y casos automatizados no acreditan despliegue.
 
 Para una entrega desplegada se requiere registrar URL HTTPS, commit publicado, fecha, variables configuradas sin valores secretos, fallback SPA, CORS limitado a orígenes permitidos, conexión privada a base de datos y smoke tests de salud/login/catálogo. Para Laravel: `APP_DEBUG=false`, permisos mínimos, respaldo y plan de reversión. No se documenta entorno de producción activo al corte.

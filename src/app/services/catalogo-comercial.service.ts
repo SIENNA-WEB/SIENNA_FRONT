@@ -6,15 +6,16 @@ import { CATEGORIAS_CATALOGO, CategoriaProducto } from '../data/catalogo-taxonom
 import { CatalogoGestionDemoService } from './catalogo-gestion-demo.service';
 import { TIENDA_REAL } from './modo-tienda';
 import { mensajeApi } from './integration-api.service';
+import { siennaApiOrigin, siennaApiUrl } from './api-url';
 
 export interface VarianteLaravel { id:number; sku:string; size:string; color:string; price:string|number; stock:number; available:boolean; }
 export interface ImagenLaravel { id:number; variant_id:number|null; url:string; alt?:string|null; sort_order:number; is_primary:boolean; }
 export interface ProductoLaravel { id:number; name:string; description:string; active:boolean; category:{id:number;name:string}; tags:{name:string}[]; variants:VarianteLaravel[]; images:ImagenLaravel[]; }
 interface PaginaLaravel { items:ProductoLaravel[]; meta:{current_page:number;last_page:number;total:number;per_page:number}; }
 const MARKER='catalogo-sienna-v62';
-export function imagenLaravel(url:unknown):string {
+export function imagenLaravel(url:unknown, apiOrigin=siennaApiOrigin()):string {
   if(typeof url!=='string')return '/imagenes/sin-imagen.svg';
-  try { const u=new URL(url,'http://localhost'); return /^\/storage\/products\/[\w/.-]+\.(webp|png|jpe?g|avif)$/i.test(u.pathname)&&!u.pathname.includes('..')?u.pathname:'/imagenes/sin-imagen.svg'; }
+  try { const u=new URL(url,'http://localhost'); const path=/^\/storage\/products\/[\w/.-]+\.(webp|png|jpe?g|avif)$/i.test(u.pathname)&&!u.pathname.includes('..')?u.pathname:''; return path?(apiOrigin?new URL(path,apiOrigin).href:path):'/imagenes/sin-imagen.svg'; }
   catch{return '/imagenes/sin-imagen.svg';}
 }
 /** Los IDs de navegación editorial no son IDs de Laravel. El SKU enlaza ambos catálogos. */
@@ -70,7 +71,7 @@ export class CatalogoComercialService {
     try{
       if(!this.http)throw new Error('No está configurado el cliente HTTP.');
       const items:ProductoLaravel[]=[];let page=1,last=1;
-      do{const r=await firstValueFrom(this.http.get<PaginaLaravel>('/api/v1/products',{params:{per_page:100,page}}).pipe(timeout(15000)));if(this.revision()!==revision)return;
+      do{const r=await firstValueFrom(this.http.get<PaginaLaravel>(siennaApiUrl('/api/v1/products'),{params:{per_page:100,page}}).pipe(timeout(15000)));if(this.revision()!==revision)return;
         if(!Array.isArray(r.items)||r.meta?.current_page!==page||!Number.isSafeInteger(r.meta.last_page)||r.meta.last_page<1||r.meta.last_page>50)throw new Error('Paginación Laravel incompatible.');
         items.push(...r.items);last=r.meta.last_page;page++;
       }while(page<=last);

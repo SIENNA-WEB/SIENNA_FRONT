@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, of, map } from 'rxjs';
 import { CategoriaProducto, ProductoDemo } from '../data/productos-demo';
+import { siennaApiOrigin } from './api-url';
 
 export interface CatalogoQuery { q?: string; categoria_id?: string; categoria?: CategoriaProducto; talla?: string; color?: string; precio_min?: number; precio_max?: number; pagina?: number; por_pagina?: number; }
 export interface CatalogoPage<T> { data: T[]; meta: { pagina: number; por_pagina: number; total: number }; }
@@ -15,7 +16,7 @@ export interface CatalogoApiCard { id: number; nombre: string; imagen: string; p
 export class CatalogoSource {
   private readonly catalogoGestion = inject(CatalogoGestionDemoService);
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = (globalThis as typeof globalThis & { SIENNA_API_URL?: string }).SIENNA_API_URL;
+  private readonly baseUrl = siennaApiOrigin();
   readonly isDemo = !this.baseUrl;
 
   list(query: CatalogoQuery): Observable<CatalogoPage<ProductoDemo | CatalogoApiCard>> {
