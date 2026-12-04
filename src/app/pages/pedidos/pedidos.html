@@ -1,5 +1,8 @@
 
 <section class="pedidos-pagina">
+  <nav class="sienna-return-nav" aria-label="Regresar de mis pedidos">
+    <a [routerLink]="retorno().ruta" class="sienna-return"><span aria-hidden="true">←</span> {{ retorno().texto }}</a>
+  </nav>
   <header class="encabezado">
     <p class="etiqueta">SIENNA · MI CUENTA</p>
     <h1>Mis pedidos</h1>
@@ -40,6 +43,13 @@
           </ol>
         </div>
 
+        <div class="seguimiento">
+          <h3>Punto de recolección</h3>
+          <p><strong>{{ sucursalDemo.nombre }}</strong></p>
+          <p>{{ sucursalDemo.direccion }}</p>
+          <p><strong>Horario:</strong> {{ sucursalDemo.horario }}</p>
+          <p class="nota">Ubicación de referencia académica. @if (pedido.estado !== 'Entregado') { Espera a que el pedido esté listo para recoger. }</p>
+        </div>
         <div class="productos">
           @for (articulo of pedido.articulos; track articulo.clave) {
             <div class="producto">
@@ -78,7 +88,7 @@
     }
   }
 
-  <a routerLink="/catalogo" class="volver">
-    ← Volver al catálogo
-  </a>
+  @if (retorno().ruta === '/perfil' && compra.pedidos().length) {
+    <a routerLink="/catalogo" class="volver">← Volver al catálogo</a>
+  }
 </section>

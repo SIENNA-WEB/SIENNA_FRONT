@@ -1,9 +1,11 @@
+import { SUCURSAL_DEMO } from '../../data/sucursal-demo';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { CarritoApi, EstadoPagoApi, IntegrationApi, mensajeApi, urlCheckoutSegura } from '../../services/integration-api.service';
 @Component({selector:'app-pago-conectado',imports:[RouterLink,FormsModule],templateUrl:'./pago-conectado.html',styleUrl:'./integracion.scss'})
 export class PagoConectado {
+  readonly sucursalDemo = SUCURSAL_DEMO;
   readonly api=inject(IntegrationApi); readonly carrito=signal<CarritoApi|null>(null);
   readonly estado=signal<EstadoPagoApi|null>(null); readonly referencia=signal(''); readonly checkoutUrl=signal('');
   readonly busy=signal(false); readonly error=signal(''); readonly preparandoIncierto=signal(false);

@@ -1,3 +1,4 @@
+import { SUCURSAL_DEMO } from '../data/sucursal-demo';
 import { OperacionDemoService, EstadoPedido } from './operacion-demo.service';
 import { CatalogoGestionDemoService } from './catalogo-gestion-demo.service';
 
@@ -225,7 +226,7 @@ export class CompraDemoService {
 
     const actualizados=articulos.map(a=>{const p=this.catalogoGestion.publicados().find(p=>p.id===a.productoId)!;const v=p.variantes.find(v=>v.color===a.color&&v.talla===a.talla)!;return {...a,precio:v.precio,nombre:p.nombre};});
     if(actualizados.some((a,i)=>a.precio!==articulos[i].precio)){this.articulosState.set(actualizados);return {pedido:null,error:'El precio cambió. Revisa el total actualizado y vuelve a confirmar.'};}
-    const operacion=this.operacion.registrarCompra({cliente:nombre.trim(),correo:correo.trim(),fecha:new Date().toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'numeric'}),total:this.total(),articulos:actualizados.map(a=>`${a.cantidad} × ${a.nombre} (${a.talla} / ${a.color})`).join(' · '),sucursal:'Sucursal Centro'});
+    const operacion=this.operacion.registrarCompra({cliente:nombre.trim(),correo:correo.trim(),fecha:new Date().toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'numeric'}),total:this.total(),articulos:actualizados.map(a=>`${a.cantidad} × ${a.nombre} (${a.talla} / ${a.color})`).join(' · '),sucursal:SUCURSAL_DEMO.nombre});
     for(const a of actualizados){const v=this.catalogoGestion.publicados().find(p=>p.id===a.productoId)!.variantes.find(v=>v.color===a.color&&v.talla===a.talla)!;this.catalogoGestion.ajustar(a.productoId,v.id,-a.cantidad,`Compra ${operacion.folio}`,'Checkout demo');}
 
     const pedido: PedidoDemo = {

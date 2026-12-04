@@ -1,3 +1,4 @@
+import { SUCURSAL_DEMO } from '../../data/sucursal-demo';
 
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
@@ -20,6 +21,7 @@ import {
   styleUrl: './checkout.scss',
 })
 export class Checkout {
+  readonly sucursalDemo = SUCURSAL_DEMO;
   private readonly fb = inject(FormBuilder);
 
   readonly compra = inject(CompraDemoService);

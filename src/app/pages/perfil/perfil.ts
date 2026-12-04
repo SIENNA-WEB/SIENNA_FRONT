@@ -1,65 +1,55 @@
+import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { CatalogoGestionDemoService } from '../../services/catalogo-gestion-demo.service';
-
 import { StyleStudioService } from '../../services/style-studio.service';
 import { FavoritosDemoService } from '../../services/favoritos-demo.service';
-import { CurrencyPipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { CompraDemoService } from '../../services/compra-demo.service';
+import { PerfilDemoService } from '../../services/perfil-demo.service';
+import { IntegrationApi, mensajeApi } from '../../services/integration-api.service';
+import { imagenPieza } from '../../data/style-studio';
+import { colorPrenda } from '../../utils/color-producto';
 
-
-@Component({
-  selector: 'app-perfil',
-  imports: [CurrencyPipe, RouterLink],
-  templateUrl: './perfil.html',
-  styleUrl: './perfil.scss',
-})
+@Component({ selector: 'app-perfil', imports: [CurrencyPipe, NgTemplateOutlet, RouterLink, FormsModule], templateUrl: './perfil.html', styleUrl: './perfil.scss' })
 export class Perfil {
-  private readonly catalogoGestion = inject(CatalogoGestionDemoService);
-  // Datos ficticios. No existe una sesión autenticada.
-  readonly nombre = signal('Cliente de ejemplo');
-  readonly correo = signal('cliente@ejemplo.com');
-  readonly mensaje = signal('');
-
-  readonly studio = inject(StyleStudioService);
+  private readonly catalogo = inject(CatalogoGestionDemoService);
   private readonly favoritosService = inject(FavoritosDemoService);
+  readonly studio = inject(StyleStudioService);
+  readonly compra = inject(CompraDemoService);
+  readonly api = inject(IntegrationApi);
+  readonly perfil = inject(PerfilDemoService);
+  readonly datos = this.perfil.datos;
+  readonly cuenta = this.api.cuenta;
   readonly preferencias = this.studio.preferencias;
-  readonly favoritos = computed(() => this.catalogoGestion.publicados().filter(p=>this.favoritosService.contiene(p.id)));
-  readonly vistosRecientemente = computed(() => this.studio.vistos().map(id=>this.catalogoGestion.publicados().find(p=>p.id===id)).filter(p=>p!==undefined));
+  readonly editando = signal(false);
+  readonly mensaje = signal('');
+  readonly error = signal('');
+  readonly cerrando = signal(false);
+  readonly todosFavoritos = signal(false);
+  readonly todasRecomendaciones = signal(false);
+  borrador = { ...this.datos() };
+  readonly favoritos = computed(() => this.catalogo.publicados().filter(p => this.favoritosService.contiene(p.id)));
+  readonly vistosRecientemente = computed(() => this.studio.vistos().map(id => this.catalogo.publicados().find(p => p.id === id)).filter(p => p !== undefined));
   readonly recomendaciones = computed(() => this.studio.paraTi());
-
-  actualizarNombre(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.nombre.set(input.value);
-    this.mensaje.set('');
+  readonly recientes = computed(() => this.compra.pedidos().slice(0, 3));
+  readonly looks = computed(() => this.studio.guardados().map(l => ({ ...l, nombre: this.studio.nombreGuardado(l), piezasVigentes: this.studio.resolver(l.piezas) })));
+  readonly nombreVisible = computed(() => this.cuenta()?.name || this.datos().nombre);
+  readonly iniciales = computed(() => this.nombreVisible().trim().split(/\s+/).slice(0, 2).map(s => s[0]?.toUpperCase() || '').join(''));
+  readonly imagenPieza = imagenPieza;
+  readonly colorPrenda = colorPrenda;
+  editarDatos() { if (this.cuenta()) return; this.borrador = { ...this.datos() }; this.editando.set(true); this.mensaje.set(''); this.error.set(''); }
+  cancelar() { this.editando.set(false); this.error.set(''); this.borrador = { ...this.datos() }; }
+  guardarDatos() { if (this.cuenta() || !this.editando()) return; const error = this.perfil.guardar(this.borrador); this.error.set(error || ''); if (!error) { this.editando.set(false); this.mensaje.set('Datos de demostración actualizados en esta sesión.'); } }
+  esFavorito(id: number) { return this.favoritosService.contiene(id); }
+  alternarFavorito(id: number) { if (!this.cuenta()) this.favoritosService.toggle(id); }
+  quitarLook(id: string) { if (!this.cuenta()) this.studio.quitarGuardado(id); }
+  ir(id: string) { if (typeof document !== 'undefined') document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  async salir() {
+    if (!this.cuenta() || this.cerrando()) return;
+    this.cerrando.set(true); this.mensaje.set(''); this.error.set('');
+    try { await this.api.salir(); this.mensaje.set('Sesión conectada cerrada.'); }
+    catch (e) { this.error.set('Se cerró el acceso local, pero no se pudo confirmar la revocación del servidor. ' + mensajeApi(e)); }
+    finally { this.cerrando.set(false); }
   }
-
-  actualizarCorreo(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.correo.set(input.value);
-    this.mensaje.set('');
-  }
-
-  guardarDatos(event: Event): void {
-    event.preventDefault();
-
-    const nombre = this.nombre().trim();
-    const correo = this.correo().trim();
-
-    const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
-
-    if (!nombre || !correoValido) {
-      this.mensaje.set(
-        'Ingresa un nombre y un correo electrónico válido.'
-      );
-      return;
-    }
-
-    this.mensaje.set(
-      'Cambios aplicados únicamente en esta demostración. ' +
-      'No se guardaron en una cuenta ni en una base de datos.'
-    );
-  }
-
-  esFavorito(id:number):boolean{return this.favoritosService.contiene(id);}
-  alternarFavorito(id:number):void{this.favoritosService.toggle(id);}
 }

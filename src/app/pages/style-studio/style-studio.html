@@ -1,7 +1,7 @@
 <section class="studio" id="studio-inicio">
   <header class="masthead">
     <div><p class="eyebrow">SIENNA / PERSONAL STYLING</p><h1>Style <em>Studio.</em></h1><p class="intro">Tu estilo, tus reglas. Encuentra combinaciones hechas para ti.</p></div>
-    <a routerLink="/catalogo" class="quiet">Volver a la tienda ↗</a>
+    <nav class="sienna-return-nav studio-return-nav" aria-label="Regresar de Style Studio"><a class="sienna-return" routerLink="/perfil"><span aria-hidden="true">←</span> Mi cuenta</a><a routerLink="/catalogo" class="quiet">Volver a la tienda</a></nav>
   </header>
   @if(anclaProducto();as p){<div class="anchor"><span>Tu prenda de referencia: <strong>{{p.nombre}}</strong></span><button type="button" class="quiet" (click)="quitarAncla()">Quitar referencia ×</button></div>}
   @if(paso()<=4){
@@ -44,6 +44,6 @@
     }
     @if(mensaje()){<p class="message" role="status">{{mensaje()}}</p>}
   }
-  <section class="saved"><div class="archive-heading"><div><p class="eyebrow">THE ARCHIVE</p><h2>Mis looks guardados</h2></div><span class="archive-count">{{studio.guardados().length}} looks</span></div>@if(!studio.guardados().length){<div class="archive-empty"><span aria-hidden="true">♡</span><div><strong>Tu próximo look favorito te espera.</strong><p class="muted">Guarda las combinaciones que te gusten para volver a ellas aquí.</p></div></div>}@for(l of studio.guardados();track l.id){<article class="saved-row"><button type="button" class="saved-preview" (click)="abrirGuardado(l)"><span class="saved-images">@for(p of studio.resolver(l.piezas)??[];track p.producto.id){<img [src]="imagenPieza(p)" [alt]="p.producto.nombre" loading="lazy">}@empty{<span>Look no disponible</span>}</span><span class="saved-name">{{studio.nombreGuardado(l)}} <span aria-hidden="true">↗</span></span></button><button type="button" class="quiet remove-look" (click)="studio.quitarGuardado(l.id)" [attr.aria-label]="'Quitar look: '+studio.nombreGuardado(l)">Quitar ×</button></article>}</section>
+  <section class="saved" id="studio-archivo" style="scroll-margin-top: 145px"><div class="archive-heading"><div><p class="eyebrow">THE ARCHIVE</p><h2>Mis looks guardados</h2></div><span class="archive-count">{{studio.guardados().length}} looks</span></div>@if(!studio.guardados().length){<div class="archive-empty"><span aria-hidden="true">♡</span><div><strong>Tu próximo look favorito te espera.</strong><p class="muted">Guarda las combinaciones que te gusten para volver a ellas aquí.</p></div></div>}@for(l of studio.guardados();track l.id){<article class="saved-row"><button type="button" class="saved-preview" (click)="abrirGuardado(l)"><span class="saved-images">@for(p of studio.resolver(l.piezas)??[];track p.producto.id){<img [src]="imagenPieza(p)" [alt]="p.producto.nombre" loading="lazy">}@empty{<span>Look no disponible</span>}</span><span class="saved-name">{{studio.nombreGuardado(l)}} <span aria-hidden="true">↗</span></span></button><button type="button" class="quiet remove-look" (click)="studio.quitarGuardado(l.id)" [attr.aria-label]="'Quitar look: '+studio.nombreGuardado(l)">Quitar ×</button></article>}</section>
   <p class="footnote">Recomendaciones de catálogo mediante reglas de estilo y disponibilidad. Preferencias guardadas en esta pestaña. Entorno de demostración.</p>
 </section>

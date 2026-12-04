@@ -80,6 +80,7 @@
               [attr.aria-pressed]="colorSeleccionado() === color"
               [attr.aria-label]="'Seleccionar color ' + color"
               [title]="color"
+              [disabled]="colores().length === 1"
               (click)="seleccionarColor(color)"
             ></button>
           }
@@ -105,7 +106,7 @@
       </div>
       <div class="disponibilidad" aria-live="polite">
         @if (!colorSeleccionado() || !tallaSeleccionada()) {
-          Selecciona una talla y un color.
+          {{ colorSeleccionado() ? 'Selecciona tu talla.' : 'Selecciona una talla y un color.' }}
         } @else if (!variante()) {
           Esta combinación de talla y color no existe.
         } @else if (existencia() > 0) {
@@ -191,6 +192,7 @@
           Completa tu compra en línea y recoge tu pedido en la sucursal establecida. Consulta el
           estado desde Mis pedidos antes de acudir.
         </p>
+        <p><strong>{{ sucursalDemo.nombre }}</strong><br>{{ sucursalDemo.direccion }}<br>{{ sucursalDemo.horario }}<br>Ubicación de referencia para la demostración académica.</p>
         <a routerLink="/pedidos">Consultar mis pedidos ↗</a>
       </details>
     </div>

@@ -1,239 +1,71 @@
-
-<section class="perfil">
-
-  <header class="perfil-encabezado">
-    <a routerLink="/catalogo" class="volver">
-      ← Volver a la tienda
-    </a>
-
-    <p class="etiqueta">SIENNA · MI CUENTA</p>
-    <h1>Mi perfil</h1>
-    <p><a routerLink="/cuenta-conectada">Seguridad de cuenta y dispositivos (integración) →</a></p>
-
-
-    <p class="intro">
-      Un espacio para tus datos, preferencias y prendas favoritas.
-    </p>
-
-    <p class="aviso-demo">
-      Vista de demostración académica. No existe una sesión autenticada. Las preferencias de estilo se conservan localmente durante la sesión de esta pestaña.
-      Utiliza únicamente información ficticia.
-    </p>
-  </header>
-
-  <div class="perfil-grid">
-
-    <!-- INFORMACIÓN PERSONAL -->
-    <section class="panel">
-      <div class="panel-titulo">
-        <span>01</span>
-        <h2>Información personal</h2>
-      </div>
-
-      <form (submit)="guardarDatos($event)">
-
-        <div class="campo">
-          <label for="nombre-perfil">Nombre completo</label>
-          <input
-            id="nombre-perfil"
-            type="text"
-            [value]="nombre()"
-            (input)="actualizarNombre($event)"
-          />
-        </div>
-
-        <div class="campo">
-          <label for="correo-perfil">Correo electrónico</label>
-          <input
-            id="correo-perfil"
-            type="email"
-            [value]="correo()"
-            (input)="actualizarCorreo($event)"
-          />
-        </div>
-
-        <button type="submit" class="boton-principal">
-          APLICAR CAMBIOS · DEMO
-        </button>
-
-        @if (mensaje()) {
-          <p class="mensaje" role="status">
-            {{ mensaje() }}
-          </p>
-        }
-
-      </form>
-    </section>
-
-    <!-- PREFERENCIAS -->
-    <section class="panel">
-      <div class="panel-titulo">
-        <span>02</span>
-        <h2>Mis preferencias</h2>
-      </div>
-
-      @if(preferencias();as p){<div class="grupo-preferencia"><h3>{{p.categoria}} · {{p.estilos.join(' / ')}}</h3><p>Tallas: {{p.tallaSuperior}} / {{p.tallaInferior}}</p><p>Colores: {{p.colores.join(', ') || 'Sin preferencia'}}</p><p>{{p.ocasion}} · Presupuesto {{p.presupuesto | currency:'MXN':'symbol-narrow':'1.0-0'}} MXN</p></div>} @else {<p class="nota">Cuéntanos qué te gusta vestir para recibir recomendaciones en tu talla.</p>}
-      <a routerLink="/style-studio" class="boton-principal" style="display:inline-block;text-decoration:none;margin-top:18px">{{preferencias()?'EDITAR MI ESTILO':'DESCUBRIR MI ESTILO'}} →</a>
-      <p class="nota">{{studio.guardados().length}} looks guardados · Preferencias locales de esta pestaña.</p>
-    </section>
-
-  </div>
-
-  <!-- PEDIDOS -->
-  <section class="pedidos-panel">
-    <div>
-      <p class="etiqueta">TUS COMPRAS</p>
-      <h2>Historial de pedidos</h2>
-      <p>
-        Consulta el estado de tus compras y la preparación
-        para recolección en sucursal.
-      </p>
-    </div>
-
-    <a routerLink="/pedidos" class="boton-secundario">
-      VER MIS PEDIDOS →
-    </a>
+<main class="mi-cuenta">
+  <div class="cuenta-top"><a routerLink="/mujer">Inicio</a><span>/</span><span>Mi cuenta</span><a class="back-store sienna-return" routerLink="/catalogo"><span aria-hidden="true">←</span> Volver a la tienda</a></div>
+  <header class="cuenta-heading"><div><p class="kicker">THE SIENNA CLUB</p><h1>Mi cuenta.</h1><p>Tu armario, tus compras y tu estilo, en un solo lugar.</p></div><span class="mode" [class.connected]="cuenta()"><i></i>{{cuenta()?'Cuenta conectada':'Vista de demostración'}}</span></header>
+  <section class="welcome">
+    <div class="identity"><span class="avatar" aria-hidden="true">{{iniciales()}}</span><div><p class="kicker">BIENVENIDA A TU ESPACIO</p><h2>Hola, {{nombreVisible()}}.</h2><p>{{cuenta()?.email || datos().correo}}</p></div></div>
+    @if (!cuenta()) {
+      <nav class="shortcuts" aria-label="Accesos rápidos de mi cuenta">
+        <button type="button" (click)="ir('cuenta-pedidos')"><span class="shortcut-icon">▤</span><strong>Mis pedidos</strong><small>{{compra.pedidos().length}} pedidos</small></button>
+        <button type="button" (click)="ir('cuenta-favoritos')"><span class="shortcut-icon">♡</span><strong>Favoritos</strong><small>{{favoritos().length}} prendas</small></button>
+        <button type="button" (click)="ir('cuenta-looks')"><span class="shortcut-icon">✧</span><strong>Mis looks</strong><small>{{looks().length}} guardados</small></button>
+        <a routerLink="/cuenta-conectada"><span class="shortcut-icon">♙</span><strong>Seguridad</strong><small>Acceso y sesiones</small></a>
+      </nav>
+    } @else { <a class="action dark" routerLink="/cuenta-conectada">Gestionar seguridad →</a> }
   </section>
-
-  <!-- FAVORITOS -->
-  <section class="seccion-productos">
-    <div class="seccion-titulo">
-      <div>
-        <p class="etiqueta">TU SELECCIÓN</p>
-        <h2>Mis favoritos</h2>
-      </div>
-      <span>{{ favoritos().length }} productos</span>
+  @if (mensaje()) { <p class="notice" role="status">{{mensaje()}}</p> }
+  @if (error() && !editando()) { <p class="notice danger" role="alert">{{error()}}</p> }
+  @if (cuenta(); as usuario) {
+    <div class="account-grid">
+      <section class="account-card"><div class="card-head"><h2>Datos de tu cuenta</h2><span class="mini-tag">Laravel</span></div><dl class="data-list"><dt>Nombre</dt><dd>{{usuario.name}}</dd><dt>Correo</dt><dd>{{usuario.email}}</dd></dl><p class="muted">Datos recibidos del servidor. La edición de perfil requiere un endpoint confirmado.</p></section>
+      <section class="account-card"><div class="card-head"><h2>Seguridad de mi cuenta</h2></div><p class="muted">Consulta el estado real de Google Authenticator, tus sesiones y dispositivos desde seguridad.</p><a class="action dark" routerLink="/cuenta-conectada">Administrar seguridad →</a></section>
+      <section class="account-card wide"><div class="card-head"><h2>Compras y preferencias</h2></div><p class="muted">El historial y las preferencias de tu cuenta real aún requieren integración con Laravel. No mostramos registros demo como si fueran tus datos personales.</p>@if(api.esCliente()){<a class="action" routerLink="/pago-conectado">Consultar checkout conectado →</a>}</section>
     </div>
-
-    @if (favoritos().length > 0) {
-      <div class="productos-grid">
-        @for (producto of favoritos(); track producto.id) {
-          <article class="producto-card">
-
-            <a [routerLink]="['/producto', producto.id]">
-              <img
-                [src]="producto.imagenes[0]?.src || '/imagenes/sin-imagen.svg'"
-                [alt]="producto.imagenes[0]?.alt || producto.nombre"
-                loading="lazy"
-              />
-            </a>
-
-            <p class="categoria">{{ producto.categoria }}</p>
-            <h3>{{ producto.nombre }}</h3>
-
-            <p class="precio">
-              {{ producto.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}
-              MXN
-            </p>
-
-            <button
-              type="button"
-              class="favorito-accion"
-              (click)="alternarFavorito(producto.id)">
-              ♥ Quitar de favoritos
-            </button>
-
-          </article>
-        }
-      </div>
-    } @else {
-      <p class="vacio">
-        No tienes productos favoritos en esta demostración.
-      </p>
-    }
-  </section>
-
-  <!-- VISTOS RECIENTEMENTE -->
-  <section class="seccion-productos">
-    <div class="seccion-titulo">
-      <div>
-        <p class="etiqueta">TU HISTORIAL</p>
-        <h2>Vistos recientemente</h2>
-      </div>
+    <div class="account-footer"><span>Los datos de demostración se mantienen separados de tu cuenta conectada.</span><button class="action dark" type="button" (click)="salir()" [disabled]="cerrando()">{{cerrando()?'Cerrando…':'Cerrar sesión'}}</button></div>
+  } @else {
+    <div class="account-grid">
+      <section class="account-card" id="cuenta-datos"><div class="card-head"><h2>Datos personales</h2>@if(!editando()){<button type="button" class="text-action" (click)="editarDatos()">Editar ↗</button>}</div>
+        @if(editando()){
+          <form class="edit-form" (ngSubmit)="guardarDatos()" #f="ngForm">
+            <label for="perfil-nombre">Nombre completo</label><input id="perfil-nombre" name="nombre" [(ngModel)]="borrador.nombre" required minlength="2" maxlength="100" autocomplete="off">
+            <label for="perfil-correo">Correo electrónico</label><input id="perfil-correo" name="correo" [(ngModel)]="borrador.correo" required email maxlength="254" type="email" autocomplete="off">
+            <label for="perfil-telefono">Teléfono (opcional)</label><input id="perfil-telefono" name="telefono" [(ngModel)]="borrador.telefono" type="tel" maxlength="24" autocomplete="off">
+            @if(error()){<p role="alert" class="form-error">{{error()}}</p>}
+            <div class="form-actions"><button class="action" type="button" (click)="cancelar()">Cancelar</button><button class="action dark" [disabled]="f.invalid" type="submit">Guardar cambios</button></div>
+          </form>
+        }@else{<dl class="data-list"><dt>Nombre completo</dt><dd>{{datos().nombre}}</dd><dt>Correo electrónico</dt><dd>{{datos().correo}}</dd><dt>Teléfono</dt><dd>{{datos().telefono || 'Sin registrar'}}</dd></dl><p class="muted">Datos ficticios, disponibles mientras permanezca abierta la aplicación.</p>}
+      </section>
+      <section class="account-card" id="cuenta-seguridad"><div class="card-head"><h2>Seguridad de mi cuenta</h2><a class="text-action" routerLink="/cuenta-conectada">Gestionar ↗</a></div>
+        <div class="security-row"><span class="feature-icon">◎</span><div><strong>Google Authenticator</strong><small>Verificación en dos pasos</small></div><span class="mini-tag">Requiere acceso</span></div>
+        <a class="security-row" routerLink="/cuenta-conectada"><span class="feature-icon">▣</span><div><strong>Sesiones y dispositivos</strong><small>Consulta y revoca sesiones activas</small></div><span>↗</span></a>
+        <a class="security-row" routerLink="/cuenta-conectada"><span class="feature-icon">⌑</span><div><strong>Contraseña y recuperación</strong><small>Acceso seguro mediante Laravel</small></div><span>↗</span></a>
+      </section>
+      <section class="account-card" id="cuenta-pedidos"><div class="card-head"><h2>Pedidos recientes</h2><a class="text-action" routerLink="/pedidos" [queryParams]="{ origen: 'cuenta' }">Ver todos →</a></div>
+        @for(p of recientes(); track p.folio){<a class="order-row" routerLink="/pedidos" [queryParams]="{ origen: 'cuenta' }"><img [src]="p.articulos[0]?.imagen || '/imagenes/sin-imagen.svg'" alt="" loading="lazy"><div><strong>{{p.folio}}</strong><small>{{p.unidades}} prenda(s) · {{p.fecha}}</small><span class="order-state" [class.delivered]="p.estado==='Entregado'" [class.ready]="p.estado==='Listo para recoger'">{{p.estado}}</span></div><strong class="order-total">{{p.total | currency:'MXN':'symbol-narrow':'1.0-0'}}</strong></a>}
+        @empty{<div class="empty"><span>▤</span><strong>Aún no tienes pedidos</strong><p>Tus compras para recoger en sucursal aparecerán aquí.</p><a routerLink="/catalogo" class="text-action">Descubrir prendas →</a></div>}
+      </section>
+      <section class="account-card" id="cuenta-favoritos"><div class="card-head"><h2>Mis favoritos</h2><button class="text-action" type="button" (click)="todosFavoritos.set(!todosFavoritos())" [hidden]="favoritos().length<=3">{{todosFavoritos()?'Ver menos':'Ver todos'}} →</button></div>
+        @if(favoritos().length){<div class="product-grid three">@for(p of favoritos().slice(0,todosFavoritos()?favoritos().length:3);track p.id){<ng-container [ngTemplateOutlet]="product" [ngTemplateOutletContext]="{$implicit:p}"/>}</div>}
+        @else{<div class="empty"><span>♡</span><strong>Guarda lo que te encanta</strong><p>Marca el corazón de cualquier prenda para crear tu selección.</p><a routerLink="/catalogo" class="text-action">Explorar catálogo →</a></div>}
+      </section>
+      <section class="account-card" id="cuenta-vistos"><div class="card-head"><h2>Vistos recientemente</h2><a class="text-action" routerLink="/catalogo">Seguir explorando →</a></div>
+        @if(vistosRecientemente().length){<div class="product-grid four">@for(p of vistosRecientemente().slice(0,4);track p.id){<ng-container [ngTemplateOutlet]="product" [ngTemplateOutletContext]="{$implicit:p}"/>}</div>}
+        @else{<div class="empty"><span>◷</span><strong>Tu historial empieza aquí</strong><p>Las prendas que visites en esta pestaña aparecerán en esta sección.</p></div>}
+      </section>
+      <section class="account-card" id="cuenta-preferencias"><div class="card-head"><h2>Mis preferencias</h2><a class="text-action" routerLink="/style-studio">{{preferencias()?'Editar':'Configurar'}} ↗</a></div>
+        @if(preferencias();as p){<div class="preferences"><div><small>Colección</small><strong>{{p.categoria}}</strong></div><div><small>Tallas</small><div class="chips"><span>Superior: {{p.tallaSuperior || 'Cualquiera'}}</span><span>Inferior: {{p.tallaInferior || 'Cualquiera'}}</span></div></div><div><small>Colores preferidos</small><div class="chips">@for(c of p.colores;track c){<span class="color-chip"><i [style.background]="colorPrenda(c)"></i>{{c}}</span>}@empty{<span>Sin restricción</span>}</div></div><div><small>Estilos</small><div class="chips">@for(e of p.estilos;track e){<span>{{e}}</span>}@empty{<span>Por definir</span>}</div></div><div><small>Ocasión y presupuesto</small><strong>{{p.ocasion}} · {{p.presupuesto | currency:'MXN':'symbol-narrow':'1.0-0'}} MXN</strong></div></div>}
+        @else{<div class="empty"><span>✧</span><strong>Encuentra tu estilo</strong><p>Responde el cuestionario de Style Studio y descubre combinaciones a tu medida.</p><a class="action dark" routerLink="/style-studio">Crear mi look →</a></div>}
+      </section>
+      <section class="account-card wide" id="cuenta-looks"><div class="card-head"><div><p class="kicker">THE ARCHIVE</p><h2>Mis looks guardados</h2></div><a class="text-action" routerLink="/style-studio" fragment="studio-archivo">Ir a Style Studio →</a></div>
+        @if(looks().length){<div class="look-grid">@for(l of looks().slice(0,3);track l.id){<article class="look-card"><a routerLink="/style-studio" fragment="studio-archivo" class="look-images">@for(p of l.piezasVigentes || [];track p.producto.id){<img [src]="imagenPieza(p)" [alt]="p.producto.nombre" loading="lazy">}@empty{<span>Look no disponible actualmente</span>}</a><div class="look-info"><strong>{{l.nombre}}</strong><button class="text-action" type="button" (click)="quitarLook(l.id)" [attr.aria-label]="'Quitar look: '+l.nombre">Quitar ×</button></div></article>}</div>}
+        @else{<div class="empty compact"><span>✧</span><div><strong>Tu colección personal de looks</strong><p>Guarda tus outfits favoritos desde Style Studio.</p></div><a class="action" routerLink="/style-studio">Descubrir looks →</a></div>}
+      </section>
+      <section class="account-card wide" id="cuenta-para-ti"><div class="card-head"><div><p class="kicker">CURATED FOR YOU</p><h2>Para ti</h2></div>@if(recomendaciones().length>4){<button type="button" class="text-action" (click)="todasRecomendaciones.set(!todasRecomendaciones())">{{todasRecomendaciones()?'Ver menos':'Ver más prendas'}} →</button>}</div>
+        <p class="muted recommendation-note">Selección basada en tus preferencias y disponibilidad del catálogo.</p>
+        @if(recomendaciones().length){<div class="product-grid recommendation-grid">@for(p of recomendaciones().slice(0,todasRecomendaciones()?recomendaciones().length:4);track p.id){<ng-container [ngTemplateOutlet]="product" [ngTemplateOutletContext]="{$implicit:p}"/>}</div>}
+        @else{<div class="empty compact"><span>✧</span><div><strong>Un estilo que se parece a ti</strong><p>Completa o ajusta tus preferencias para recibir recomendaciones.</p></div><a routerLink="/style-studio" class="action dark">Personalizar →</a></div>}
+      </section>
     </div>
-
-    <div class="productos-grid">
-      @for (producto of vistosRecientemente(); track producto.id) {
-        <article class="producto-card">
-
-          <a [routerLink]="['/producto', producto.id]">
-            <img
-              [src]="producto.imagenes[0]?.src || '/imagenes/sin-imagen.svg'"
-              [alt]="producto.imagenes[0]?.alt || producto.nombre"
-              loading="lazy"
-            />
-          </a>
-
-          <p class="categoria">{{ producto.categoria }}</p>
-          <h3>{{ producto.nombre }}</h3>
-
-          <p class="precio">
-            {{ producto.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}
-            MXN
-          </p>
-        </article>
-      }
-    </div>
-
-    <p class="nota">
-      Las prendas que consultes en esta pestaña aparecerán aquí.
-    </p>
-  </section>
-
-  <!-- PARA TI -->
-  <section class="seccion-productos">
-    <div class="seccion-titulo">
-      <div>
-        <p class="etiqueta">DESCUBRE SIENNA</p>
-        <h2>Para ti</h2>
-      </div>
-    </div>
-
-    <p class="nota">
-      Selección basada en tus preferencias de Style Studio y las variantes disponibles.
-    </p>
-
-    @if (recomendaciones().length > 0) {
-      <div class="productos-grid">
-
-        @for (producto of recomendaciones(); track producto.id) {
-          <article class="producto-card">
-
-            <a [routerLink]="['/producto', producto.id]">
-              <img
-                [src]="producto.imagenes[0]?.src || '/imagenes/sin-imagen.svg'"
-                [alt]="producto.imagenes[0]?.alt || producto.nombre"
-                loading="lazy"
-              />
-            </a>
-
-            <p class="categoria">{{ producto.categoria }}</p>
-            <h3>{{ producto.nombre }}</h3>
-
-            <p class="precio">
-              {{ producto.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}
-              MXN
-            </p>
-
-            <button
-              type="button"
-              class="favorito-accion"
-              [attr.aria-pressed]="esFavorito(producto.id)"
-              (click)="alternarFavorito(producto.id)">
-              {{ esFavorito(producto.id)
-                  ? '♥ Quitar de favoritos'
-                  : '♡ Agregar a favoritos' }}
-            </button>
-
-          </article>
-        }
-
-      </div>
-    } @else {
-      <p class="vacio">
-        Completa Style Studio o ajusta tus preferencias para descubrir productos disponibles.
-      </p>
-    }
-  </section>
-
-</section>
+    <div class="account-footer"><span>Entorno académico · usa información ficticia. Los datos de cuenta, carrito y pedidos no están sincronizados con Laravel.</span><a class="action dark" routerLink="/cuenta-conectada">Acceder a mi cuenta →</a></div>
+  }
+</main>
+<ng-template #product let-p><article class="product-tile"><div class="product-image"><a [routerLink]="['/producto',p.id]"><img [src]="p.imagenes[0]?.src || '/imagenes/sin-imagen.svg'" [alt]="p.nombre" loading="lazy"></a><button type="button" class="heart" [attr.aria-pressed]="esFavorito(p.id)" [attr.aria-label]="(esFavorito(p.id)?'Quitar de favoritos: ':'Guardar en favoritos: ')+p.nombre" (click)="alternarFavorito(p.id)">{{esFavorito(p.id)?'♥':'♡'}}</button></div><a class="product-name" [routerLink]="['/producto',p.id]">{{p.nombre}}</a><strong class="product-price">{{p.precio | currency:'MXN':'symbol-narrow':'1.0-0'}} MXN</strong></article></ng-template>

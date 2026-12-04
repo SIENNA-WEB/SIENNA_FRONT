@@ -1,3 +1,4 @@
+import { SUCURSAL_DEMO } from '../data/sucursal-demo';
 import { Injectable, signal } from '@angular/core';
 export type EstadoPedido = 'Recibido' | 'En preparación' | 'Listo para recoger' | 'Entregado';
 export interface PedidoDemo { id: number; cliente: string; correo: string; fecha: string; estado: EstadoPedido; total: number; articulos: string; sucursal: string; folio?:string; entrega?:string; }
@@ -5,10 +6,10 @@ export interface UsuarioDemo { id: number; nombre: string; correo: string; rol: 
 @Injectable({ providedIn: 'root' })
 export class OperacionDemoService {
   readonly pedidos = signal<PedidoDemo[]>([
-    { id: 1042, cliente: 'Andrea Ruiz', correo: 'andrea@ejemplo.com', fecha: '25/10/2026', estado: 'Recibido', total: 1998, articulos: '1 × Vestido midi de lino (CH / Beige) · 1 × Blusa de manga larga (CH / Negro)', sucursal: 'Sucursal Centro' },
-    { id: 1043, cliente: 'Carlos López', correo: 'carlos@ejemplo.com', fecha: '25/10/2026', estado: 'En preparación', total: 899, articulos: '1 × Camisa de algodón (G / Blanco)', sucursal: 'Sucursal Centro' },
-    { id: 1044, cliente: 'Valeria Torres', correo: 'valeria@ejemplo.com', fecha: '24/10/2026', estado: 'Listo para recoger', total: 749, articulos: '1 × Conjunto casual infantil (6 / Azul)', sucursal: 'Sucursal Centro' },
-    { id: 1045, cliente: 'Fernanda Díaz', correo: 'fernanda@ejemplo.com', fecha: '24/10/2026', estado: 'Entregado', total: 1299, articulos: '1 × Vestido midi de lino (CH / Negro)', sucursal: 'Sucursal Centro' },
+    { id: 1042, cliente: 'Andrea Ruiz', correo: 'andrea@ejemplo.com', fecha: '25/10/2026', estado: 'Recibido', total: 1998, articulos: '1 × Vestido midi de lino (CH / Beige) · 1 × Blusa de manga larga (CH / Negro)', sucursal: SUCURSAL_DEMO.nombre },
+    { id: 1043, cliente: 'Carlos López', correo: 'carlos@ejemplo.com', fecha: '25/10/2026', estado: 'En preparación', total: 899, articulos: '1 × Camisa de algodón (G / Blanco)', sucursal: SUCURSAL_DEMO.nombre },
+    { id: 1044, cliente: 'Valeria Torres', correo: 'valeria@ejemplo.com', fecha: '24/10/2026', estado: 'Listo para recoger', total: 749, articulos: '1 × Conjunto casual infantil (6 / Azul)', sucursal: SUCURSAL_DEMO.nombre },
+    { id: 1045, cliente: 'Fernanda Díaz', correo: 'fernanda@ejemplo.com', fecha: '24/10/2026', estado: 'Entregado', total: 1299, articulos: '1 × Vestido midi de lino (CH / Negro)', sucursal: SUCURSAL_DEMO.nombre },
   ]);
   readonly usuarios = signal<UsuarioDemo[]>([
     { id: 1, nombre: 'Hugo Sánchez', correo: 'hugo@ejemplo.com', rol: 'Administrador', activo: true },

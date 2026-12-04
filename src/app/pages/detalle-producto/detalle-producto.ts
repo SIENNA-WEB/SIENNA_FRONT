@@ -1,7 +1,8 @@
+import { SUCURSAL_DEMO } from '../../data/sucursal-demo';
 import { StyleStudioService } from '../../services/style-studio.service';
 import { CatalogoGestionDemoService } from '../../services/catalogo-gestion-demo.service';
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, linkedSignal } from '@angular/core';
 
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
@@ -19,6 +20,7 @@ import { FavoritosDemoService } from '../../services/favoritos-demo.service';
   styleUrl: './detalle-producto.scss',
 })
 export class DetalleProducto {
+  readonly sucursalDemo = SUCURSAL_DEMO;
   private readonly catalogoGestion = inject(CatalogoGestionDemoService);
   readonly colorPrenda = colorPrenda;
   private readonly studio=inject(StyleStudioService);
@@ -50,15 +52,22 @@ export class DetalleProducto {
     ...new Set(this.producto()?.variantes.map((v) => v.talla) ?? []),
   ]);
 
-  readonly colorSeleccionado = signal('');
-  readonly tallaSeleccionada = signal('');
-  readonly cantidad = signal(1);
-  readonly mensaje = signal('');
+  readonly colorSeleccionado = linkedSignal<{ id: number | undefined; colores: string[] }, string>({
+    source: () => ({ id: this.producto()?.id, colores: this.colores() }),
+    computation: (actual, anterior) => actual.colores.length === 1
+      ? actual.colores[0]
+      : anterior?.source.id === actual.id && actual.colores.includes(anterior?.value ?? '')
+        ? anterior?.value ?? '' : '',
+  });
+  // Restablecer la selección cuando se navega a otra prenda sin recrear el componente.
+  readonly tallaSeleccionada = linkedSignal(() => { this.parametros(); return ''; });
+  readonly cantidad = linkedSignal(() => { this.parametros(); return 1; });
+  readonly mensaje = linkedSignal(() => { this.parametros(); return ''; });
   readonly favorito = computed(() => this.favoritos.contiene(this.producto()?.id ?? -1));
 
   // GALERÍA
 
-  readonly indiceImagen = signal(0);
+  readonly indiceImagen = linkedSignal(() => { this.parametros(); return 0; });
 
   readonly imagenesVisibles = computed(() => {
     const producto = this.producto();

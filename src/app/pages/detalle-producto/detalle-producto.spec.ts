@@ -1,18 +1,20 @@
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, provideRouter, convertToParamMap } from '@angular/router';
-import { of } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import { DetalleProducto } from './detalle-producto';
 import { CompraDemoService } from '../../services/compra-demo.service';
 import { PRODUCTOS_DEMO } from '../../data/productos-demo';
 
 describe('DetalleProducto, variantes demo', () => {
+  let ruta: BehaviorSubject<ReturnType<typeof convertToParamMap>>;
   beforeEach(async () => {
     const paramMap = convertToParamMap({ id: '1' });
+    ruta = new BehaviorSubject(paramMap);
     await TestBed.configureTestingModule({
       imports: [DetalleProducto],
       providers: [
         provideRouter([]),
-        { provide: ActivatedRoute, useValue: { paramMap: of(paramMap), snapshot: { paramMap } } },
+        { provide: ActivatedRoute, useValue: { paramMap: ruta, snapshot: { paramMap } } },
       ],
     }).compileComponents();
   });
@@ -20,6 +22,30 @@ describe('DetalleProducto, variantes demo', () => {
   it('no permite agregar si no se eligieron color y talla', () => {
     const fixture = TestBed.createComponent(DetalleProducto);
     expect(fixture.componentInstance.puedeAgregar()).toBe(false);
+  });
+
+  it('selecciona el único color sin exigir otro clic y sigue exigiendo talla y stock', () => {
+    ruta.next(convertToParamMap({ id: '10' }));
+    const detalle = TestBed.createComponent(DetalleProducto).componentInstance;
+    expect(detalle.colorSeleccionado()).toBe('Terracota');
+    expect(detalle.puedeAgregar()).toBe(false);
+    const disponible = detalle.producto()!.variantes.find(v => v.stock > 0)!;
+    detalle.seleccionarTalla(disponible.talla);
+    expect(detalle.puedeAgregar()).toBe(true);
+    expect(detalle.variante()?.color).toBe('Terracota');
+  });
+
+  it('reinicia color, talla y cantidad al cambiar de producto', () => {
+    const detalle = TestBed.createComponent(DetalleProducto).componentInstance;
+    detalle.seleccionarColor('Beige');
+    detalle.seleccionarTalla('CH');
+    detalle.cambiarCantidad(1);
+    ruta.next(convertToParamMap({ id: '10' }));
+    expect(detalle.colorSeleccionado()).toBe('Terracota');
+    expect(detalle.tallaSeleccionada()).toBe('');
+    expect(detalle.cantidad()).toBe(1);
+    ruta.next(convertToParamMap({ id: '1' }));
+    expect(detalle.colorSeleccionado()).toBe('');
   });
 
   it('no permite agregar una variante agotada y comunica el estado sin revelar unidades', () => {
