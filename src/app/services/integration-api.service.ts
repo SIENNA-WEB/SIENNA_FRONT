@@ -6,9 +6,9 @@ import { siennaApiUrl } from './api-url';
 export interface CuentaApi { id: number; name: string; last_name?: string; second_last_name?: string|null; email: string; phone?: string|null; role: string | {name: string}; active?: boolean; }
 export interface RegistroApi { name:string; last_name:string; second_last_name?:string; email:string; phone?:string; password:string; password_confirmation:string; }
 export function nombreCompleto(cuenta:CuentaApi):string { return [cuenta.name, cuenta.last_name, cuenta.second_last_name].filter(Boolean).join(' '); }
-export interface AccesoApi { token?: string; mfa_required?: boolean; challenge_id?: string; }
+export interface AccesoApi { token?: string; mfa_required?: boolean; challenge?: string; }
 export interface MfaEstadoApi { enabled: boolean; pending?: boolean; }
-export interface MfaAltaApi { qr_png_base64: string; }
+export interface MfaAltaApi { secret: string; otpauth_url: string; }
 export interface MfaConfirmacionApi { enabled: boolean; recovery_codes?: string[]; }
 export interface SesionApi { id: number; device_name: string; last_used_at: string|null; created_at: string|null; expires_at: string|null; current: boolean; }
 export interface PedidoItemApi { variant_id:number; product_id:number; name:string; sku:string; size:string; color:string; quantity:number; unit_price:number; subtotal:number; }
@@ -80,14 +80,14 @@ export class IntegrationApi {
     this.limpiar();
     const r=await this.request<AccesoApi>('POST','/auth/login',{email,password,device_name:nombreDispositivo(typeof navigator==='undefined'?'':navigator.userAgent)});
     if(r.mfa_required===true) {
-      if(!r.challenge_id) throw new Error('Respuesta MFA incompleta. Verifica el contrato API.');
-      this.challenge=r.challenge_id; this.mfaPendiente.set(true); return;
+      if(!r.challenge) throw new Error('Respuesta MFA incompleta. Verifica el contrato API.');
+      this.challenge=r.challenge; this.mfaPendiente.set(true); return;
     }
     await this.establecer(r);
   }
   async verificarMfa(code:string, recovery=false) {
     if(!this.challenge) throw new Error('Inicia sesión antes de verificar el código.');
-    const r=await this.request<AccesoApi>('POST','/auth/mfa/verify',{challenge_id:this.challenge,...(recovery?{recovery_code:code}:{code})});
+    const r=await this.request<AccesoApi>('POST','/auth/mfa/verify',{challenge:this.challenge,code});
     await this.establecer(r);
   }
   private async establecer(r:AccesoApi) {
