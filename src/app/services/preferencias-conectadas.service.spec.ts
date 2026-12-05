@@ -1,0 +1,7 @@
+import { preferenciasDesdeApi, preferenciasParaApi } from './preferencias-conectadas.service';
+import { preferenciasIniciales } from '../data/style-studio';
+describe('Adaptación de preferencias Laravel',()=>{
+  it('envía listas de preferencias y elimina tallas duplicadas',()=>{const p={...preferenciasIniciales(),estilos:['Casual' as const],tallaSuperior:'M',tallaInferior:'M',subcategorias:['tops'],colores:['Negro']};expect(preferenciasParaApi(p)).toEqual({preferred_sizes:['M'],preferred_colors:['Negro'],preferred_categories:['Mujer','tops'],preferred_styles:['Casual'],preferred_occasions:['Diario'],min_budget:0,max_budget:2500});});
+  it('recupera estilos, prendas, colores y presupuesto sin atribuir tallas ambiguas',()=>{const p=preferenciasDesdeApi({preferred_sizes:['S','M'],preferred_colors:['Negro'],preferred_categories:['Mujer','tops'],preferred_styles:['Casual','No válido'],preferred_occasions:['Evento'],min_budget:0,max_budget:1500});expect(p.tallaSuperior).toBe('');expect(p.tallaInferior).toBe('');expect(p.estilos).toEqual(['Casual']);expect(p.ocasion).toBe('Evento');expect(p.presupuesto).toBe(1500);});
+  it('admite respuesta vacía sin inventar estilos guardados',()=>{const p=preferenciasDesdeApi({preferred_sizes:[],preferred_colors:[],preferred_categories:[],preferred_styles:[],preferred_occasions:[],min_budget:null,max_budget:null});expect(p).toEqual(preferenciasIniciales());});
+});

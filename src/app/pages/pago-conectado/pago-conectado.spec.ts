@@ -24,4 +24,15 @@ describe('Pago conectado',()=>{
   expect(redirect).toHaveBeenCalledWith('https://sienna.myshopify.com/checkouts/test');
   fixture.destroy();
  });
+ it('reconoce el estado oficial pagado sin payment_status',async()=>{
+  const fixture=TestBed.createComponent(PagoConectado); const c=fixture.componentInstance;
+  api.estado.mockResolvedValue({order_ref:'P-1',status:'pagado',total:1299,currency:'MXN'});
+  c.consulta='P-1'; await c.consultar(); expect(c.estadoTexto()).toBe('Pago confirmado por Laravel'); expect(c.puedeReintentar()).toBe(false); fixture.destroy();
+ });
+ it('solo permite reintentar un pedido pendiente de pago',()=>{
+  const fixture=TestBed.createComponent(PagoConectado); const c=fixture.componentInstance;
+  expect(c.puedeReintentar({status:'pendiente_pago'})).toBe(true);
+  expect(c.puedeReintentar({status:'cancelado'})).toBe(false);
+  expect(c.estadoPago({status:'desconocido',payment_status:'paid'})).toBe('desconocido'); fixture.destroy();
+ });
 });

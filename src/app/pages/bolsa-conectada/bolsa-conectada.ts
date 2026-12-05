@@ -1,3 +1,4 @@
+import { RetiroSucursal } from '../../components/retiro-sucursal/retiro-sucursal';
 import { AccesoModalService } from '../../services/acceso-modal.service';
 import { Component, inject, effect, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -8,7 +9,7 @@ import { carritoListoParaPago, ComercioConectadoService } from '../../services/c
 import { CatalogoComercialService, imagenLaravel } from '../../services/catalogo-comercial.service';
 import { BolsaInvitadoService } from '../../services/bolsa-invitado.service';
 import { IntegrationApi, nombreCompleto, ItemCarritoApi } from '../../services/integration-api.service';
-@Component({selector:'app-bolsa-conectada',imports:[CurrencyPipe,RouterLink],templateUrl:'./bolsa-conectada.html',styleUrl:'../carrito/carrito.scss'})
+@Component({selector:'app-bolsa-conectada',imports:[RetiroSucursal,CurrencyPipe,RouterLink],templateUrl:'./bolsa-conectada.html',styleUrl:'../carrito/carrito.scss'})
 export class BolsaConectada {
   readonly accesoModal=inject(AccesoModalService);
   readonly api=inject(IntegrationApi); readonly nombreCompleto=nombreCompleto;

@@ -1,7 +1,7 @@
 <section class="studio" id="studio-inicio">
   <header class="masthead">
     <div><p class="eyebrow">SIENNA / PERSONAL STYLING</p><h1>Style <em>Studio.</em></h1><p class="intro">Tu estilo, tus reglas. Encuentra combinaciones hechas para ti.</p></div>
-    @if(tiendaReal){<p class="muted">Recomendaciones de demostración. Consulta cada prenda en el catálogo real antes de comprar.</p>}
+    @if(tiendaReal){<p class="muted">Recomendaciones según el catálogo actual. Los looks guardados permanecen en esta pestaña.</p>@if(catalogo.loading()){<p class="muted" role="status">Actualizando catálogo…</p>}@if(catalogo.error()){<p role="alert" class="muted">{{catalogo.error()}}</p><button type="button" class="secondary" (click)="catalogo.recargar()">Reintentar catálogo</button>}@if(api?.esCliente()&&preferenciasReal;as pr){@if(pr.busy()){<p class="muted" role="status">Consultando preferencias…</p>}@if(pr.error()){<p class="muted" role="alert">{{pr.error()}}</p><button type="button" class="secondary" (click)="pr.cargar()">Reintentar</button>}@if(pr.tiene()){<button class="secondary" type="button" [disabled]="pr.busy()" (click)="cargarPreferencias()">Cargar mis preferencias</button>}@if(avisoPreferencias()){<p class="message" role="status">{{avisoPreferencias()}}</p>}}}
     <nav class="sienna-return-nav studio-return-nav" aria-label="Regresar de Style Studio"><a class="sienna-return" routerLink="/perfil"><span aria-hidden="true">←</span> Mi cuenta</a><a routerLink="/catalogo" class="quiet">Volver a la tienda</a></nav>
   </header>
   @if(anclaProducto();as p){<div class="anchor"><span>Tu prenda de referencia: <strong>{{p.nombre}}</strong></span><button type="button" class="quiet" (click)="quitarAncla()">Quitar referencia ×</button></div>}
@@ -17,7 +17,7 @@
         <div class="question">
           @switch(paso()){
             @case(1){<p class="eyebrow">01 — STYLE IDENTITY</p><h2>¿Cuál es tu estilo?</h2><p class="muted">Elige una colección y uno o varios estilos que te representen.</p>
-              <div class="chips collection">@for(c of colecciones;track c){<button type="button" [disabled]="!!ancla()&&pref().categoria!==c" [class.active]="pref().categoria===c" [attr.aria-pressed]="pref().categoria===c" (click)="cambiarCategoria(c)">{{c}}</button>}</div>
+              <div class="chips collection">@for(c of colecciones;track c){<button type="button" [disabled]="!!anclaProducto()&&pref().categoria!==c" [class.active]="pref().categoria===c" [attr.aria-pressed]="pref().categoria===c" (click)="cambiarCategoria(c)">{{c}}</button>}</div>
               <div class="style-grid">@for(e of estilos;track e){<button type="button" class="style-card" [class.active]="pref().estilos.includes(e)" [attr.aria-pressed]="pref().estilos.includes(e)" (click)="alternarEstilo(e)"><img [src]="fotoEstilo(e)" alt="" loading="lazy"><span class="choice">{{pref().estilos.includes(e)?'✓':'+'}}</span><span class="style-label"><strong>{{e}}</strong><span>{{estiloTextos[e]}}</span></span></button>}</div>}
             @case(2){<p class="eyebrow">02 — THE WARDROBE</p><h2>Elige tus favoritas.</h2><p class="muted">Opcional. Te sugeriremos también prendas complementarias.</p><div class="wardrobe-grid">@for(c of subcategorias();track c.id){<button type="button" class="wardrobe-card" [class.active]="pref().subcategorias.includes(c.id)" [attr.aria-pressed]="pref().subcategorias.includes(c.id)" (click)="alternarSubcategoria(c.id)"><img [src]="fotoSubcategoria(c.id)" alt="" loading="lazy"><span>{{c.nombre}}</span><span class="choice">{{pref().subcategorias.includes(c.id)?'✓':'+'}}</span></button>}</div>}
             @case(3){<p class="eyebrow">03 — THE PERFECT FIT</p><h2>A tu medida.</h2><p class="muted">Las tallas mostradas tienen existencias en su tipo de prenda. Si aún no conoces tu talla, elígela al revisar el look.</p>
@@ -30,7 +30,7 @@
           }
         </div>
         @if(mensaje()){<p class="message" role="status">{{mensaje()}}</p>}
-        <div class="wizard-actions"><span>Paso {{paso()}} / 4</span>@if(paso()>1){<button type="button" class="secondary" (click)="atras()">← Atrás</button>}<button type="button" class="primary" (click)="avanzar()">{{paso()===4?'Ver mis looks':'Continuar'}} →</button></div>
+        @if(tiendaReal&&paso()===4&&api?.esCliente()&&preferenciasReal){<button class="secondary" type="button" [disabled]="preferenciasReal.busy()||!pref().estilos.length||pref().presupuesto<=0||pref().presupuesto>99999999.99" (click)="guardarEnCuenta()">{{preferenciasReal.busy()?'Guardando…':'Guardar preferencias en mi cuenta'}}</button>@if(avisoPreferencias()){<p class="message" role="status">{{avisoPreferencias()}}</p>}}<div class="wizard-actions"><span>Paso {{paso()}} / 4</span>@if(paso()>1){<button type="button" class="secondary" (click)="atras()">← Atrás</button>}<button type="button" class="primary" (click)="avanzar()">{{paso()===4?'Ver mis looks':'Continuar'}} →</button></div>
       </div>
     </div>
   }@else{

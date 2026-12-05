@@ -1,5 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { CatalogoGestionDemoService } from './catalogo-gestion-demo.service';
+import { CatalogoComercialService } from './catalogo-comercial.service';
+import { TIENDA_REAL } from './modo-tienda';
 import { CompraDemoService } from './compra-demo.service';
 import { ESTILOS, OCASIONES, Look, LookGuardado, PiezaLook, PreferenciasStyle, ReferenciaPieza, combinables, tipoPrenda, compatibilidadColor, generarLooks, preferenciasIniciales, variantesElegibles } from '../data/style-studio';
 import type { ProductoDemo } from '../data/productos-demo';
@@ -19,6 +21,8 @@ function leer():{preferencias:PreferenciasStyle|null;guardados:LookGuardado[];vi
 @Injectable({providedIn:'root'})
 export class StyleStudioService {
   private readonly catalogo=inject(CatalogoGestionDemoService);
+  private readonly real=inject(TIENDA_REAL)?inject(CatalogoComercialService):null;
+  private publicados(){return this.real?this.real.publicados():this.catalogo.publicados();}
   private readonly compra=inject(CompraDemoService);
   private readonly inicial=leer();
   private readonly prefState=signal<PreferenciasStyle|null>(this.inicial.preferencias);
@@ -31,16 +35,16 @@ export class StyleStudioService {
   guardarPreferencias(p:PreferenciasStyle){this.prefState.set({...p,estilos:[...p.estilos],colores:[...p.colores],subcategorias:[...p.subcategorias]});this.persistir();}
   limpiar(){this.prefState.set(null);this.guardadosState.set([]);this.vistosState.set([]);this.persistir();}
   registrarVista(id:number){if(this.vistos()[0]===id)return;this.vistosState.update(xs=>[id,...xs.filter(x=>x!==id)].slice(0,12));this.persistir();}
-  generar(p:PreferenciasStyle,ancla?:number){return generarLooks(this.catalogo.publicados(),p,ancla);}
-  paraTi():ProductoDemo[]{const pref=this.preferencias();if(!pref)return [];const ids=[...new Set(this.generar(pref).flatMap(l=>l.piezas.map(p=>p.producto.id)))];return ids.map(id=>this.catalogo.publicados().find(p=>p.id===id)!).filter(Boolean).slice(0,8);}
-  complementos(p:ProductoDemo,color:string):ProductoDemo[]{return this.catalogo.publicados().filter(x=>(combinables(p,x)||(p.id!==x.id&&p.categoria===x.categoria&&((tipoPrenda(p)==='capa'&&['superior','inferior'].includes(tipoPrenda(x)))||(tipoPrenda(x)==='capa'&&['superior','inferior'].includes(tipoPrenda(p))))))&&x.variantes.some(v=>v.stock>0&&v.disponible)).sort((a,b)=>Math.max(...b.variantes.filter(v=>v.stock>0).map(v=>compatibilidadColor(color,v.color)))-Math.max(...a.variantes.filter(v=>v.stock>0).map(v=>compatibilidadColor(color,v.color)))).slice(0,3);}
+  generar(p:PreferenciasStyle,ancla?:number){return generarLooks(this.publicados(),p,ancla);}
+  paraTi():ProductoDemo[]{const pref=this.preferencias();if(!pref)return [];const ids=[...new Set(this.generar(pref).flatMap(l=>l.piezas.map(p=>p.producto.id)))];return ids.map(id=>this.publicados().find(p=>p.id===id)!).filter(Boolean).slice(0,8);}
+  complementos(p:ProductoDemo,color:string):ProductoDemo[]{return this.publicados().filter(x=>(combinables(p,x)||(p.id!==x.id&&p.categoria===x.categoria&&((tipoPrenda(p)==='capa'&&['superior','inferior'].includes(tipoPrenda(x)))||(tipoPrenda(x)==='capa'&&['superior','inferior'].includes(tipoPrenda(p))))))&&x.variantes.some(v=>v.stock>0&&v.disponible)).sort((a,b)=>Math.max(...b.variantes.filter(v=>v.stock>0).map(v=>compatibilidadColor(color,v.color)))-Math.max(...a.variantes.filter(v=>v.stock>0).map(v=>compatibilidadColor(color,v.color)))).slice(0,3);}
   referencias(piezas:PiezaLook[]):ReferenciaPieza[]{return piezas.map(p=>({productoId:p.producto.id,varianteId:p.variante.id}));}
   resolver(refs:ReferenciaPieza[]):PiezaLook[]|null {
     const piezas:PiezaLook[]=[];
-    for(const r of refs){const producto=this.catalogo.publicados().find(p=>p.id===r.productoId);const variante=producto?.variantes.find(v=>v.id===r.varianteId&&v.stock>0&&v.disponible);if(!producto||!variante)return null;piezas.push({producto,variante});}
+    for(const r of refs){const producto=this.publicados().find(p=>p.id===r.productoId);const variante=producto?.variantes.find(v=>v.id===r.varianteId&&v.stock>0&&v.disponible);if(!producto||!variante)return null;piezas.push({producto,variante});}
     return piezas.length?piezas:null;
   }
-  nombreGuardado(l:LookGuardado):string{return l.piezas.map(r=>this.catalogo.todos().find(p=>p.id===r.productoId)?.nombre??'Prenda retirada').join(' + ');}
+  nombreGuardado(l:LookGuardado):string{return l.piezas.map(r=>(this.real?this.real.publicados():this.catalogo.todos()).find(p=>p.id===r.productoId)?.nombre??'Prenda retirada').join(' + ');}
   toggleGuardado(piezas:PiezaLook[]):string {
     const refs=this.referencias(piezas);const id=refs.map(r=>r.varianteId).sort().join('|');
     if(this.guardados().some(l=>l.id===id))this.guardadosState.update(xs=>xs.filter(l=>l.id!==id));

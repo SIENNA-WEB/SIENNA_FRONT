@@ -1,8 +1,10 @@
 import { TIENDA_REAL } from '../../services/modo-tienda';
 import { CurrencyPipe } from '@angular/common';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { CatalogoGestionDemoService } from '../../services/catalogo-gestion-demo.service';
+import { CatalogoComercialService } from '../../services/catalogo-comercial.service';
+import { PreferenciasConectadasService, preferenciasDesdeApi } from '../../services/preferencias-conectadas.service';
+import { IntegrationApi } from '../../services/integration-api.service';
 import { StyleStudioService } from '../../services/style-studio.service';
 import { ESTILOS, OCASIONES, Estilo, Ocasion, PreferenciasStyle, PiezaLook, LookGuardado, imagenPieza, generarLooks, preferenciasIniciales, tipoPrenda, variantesElegibles } from '../../data/style-studio';
 import type { CategoriaProducto } from '../../data/productos-demo';
@@ -12,9 +14,12 @@ import { colorPrenda } from '../../utils/color-producto';
 export class StyleStudio {
   readonly tiendaReal=inject(TIENDA_REAL);
   readonly studio=inject(StyleStudioService);
-  private readonly catalogo=inject(CatalogoGestionDemoService);
+  readonly catalogo=inject(CatalogoComercialService);
+  readonly api=this.tiendaReal?inject(IntegrationApi):null;
+  readonly preferenciasReal=this.tiendaReal?inject(PreferenciasConectadasService):null;
+  readonly avisoPreferencias=signal('');
   private readonly route=inject(ActivatedRoute);
-  readonly ancla=signal(this.catalogo.publicados().find(p=>p.id===Number(this.route.snapshot.queryParamMap.get('producto')))?.id);
+  readonly ancla=signal<number|undefined>((()=>{const id=Number(this.route.snapshot.queryParamMap.get('producto'));return Number.isSafeInteger(id)&&id>0&&(this.tiendaReal||this.catalogo.publicados().some(p=>p.id===id))?id:undefined;})());
   readonly pasos=['Estilo','Prendas','Tallas y colores','Ocasión'];
   readonly paso=signal(1);
   readonly estilos=ESTILOS;
@@ -46,18 +51,19 @@ export class StyleStudio {
   readonly idActual=computed(()=>this.piezas().map(p=>p.variante.id).sort().join('|'));
   readonly estaGuardado=computed(()=>this.studio.guardados().some(l=>l.id===this.idActual()));
   readonly valido=computed(()=>this.piezas().length>0&&this.total()<=this.pref().presupuesto);
+  constructor(){if(this.tiendaReal)effect(()=>{const p=this.anclaProducto();const carga=this.catalogo.loading();const fallo=this.catalogo.error();if(!p&&!carga&&!fallo&&this.ancla()!==undefined){untracked(()=>this.ancla.set(undefined));}if(p)untracked(()=>{if(this.pref().categoria!==p.categoria||this.paso()===1){this.pref.set(this.iniciar(this.pref()));}});});}
   private tallasDisponibles(tipo:'superior'|'inferior'){return [...new Set(this.prendas().filter(p=>tipo==='inferior'?tipoPrenda(p)==='inferior':['superior','capa','completa'].includes(tipoPrenda(p))).flatMap(p=>p.variantes.filter(v=>v.stock>0&&v.disponible).map(v=>v.talla)))];}
   fotoColeccion(){return ({Mujer:'/imagenes/home/mujer/hero-everyday-looks-v2-mobile.webp',Hombre:'/imagenes/home/hombre-mobile.webp',Infantil:'/imagenes/home/infantil-mobile.webp'})[this.pref().categoria];}
   fotoSubcategoria(id:string){const p=this.prendas().find(p=>p.subcategoria===id&&p.imagenes.length);return p?.imagenes.find(i=>!i.vista||i.vista==='frontal')?.src??this.fotoColeccion();}
   irPaso(p:number){this.paso.set(p);this.mensaje.set('');if(typeof document!=='undefined')document.getElementById('studio-inicio')?.scrollIntoView({block:'start',behavior:'smooth'});}
-  ampliarPresupuesto(){const min=this.minimo();if(min===null)return;this.pref.update(p=>({...p,presupuesto:min}));this.studio.guardarPreferencias(this.pref());this.resetLook();}
-  elegirSinTalla(){this.pref.update(p=>({...p,tallaSuperior:'',tallaInferior:''}));this.studio.guardarPreferencias(this.pref());this.resetLook();}
+  ampliarPresupuesto(){const min=this.minimo();if(min===null)return;this.pref.update(p=>({...p,presupuesto:min}));if(!this.tiendaReal)this.studio.guardarPreferencias(this.pref());this.resetLook();}
+  elegirSinTalla(){this.pref.update(p=>({...p,tallaSuperior:'',tallaInferior:''}));if(!this.tiendaReal)this.studio.guardarPreferencias(this.pref());this.resetLook();}
   ajustarTallas(){this.resetLook();this.irPaso(3);}
   ajustarPresupuesto(){this.resetLook();this.irPaso(4);}
   readonly imagenPieza=imagenPieza;
   readonly colorPrenda=colorPrenda;
-  private iniciar():PreferenciasStyle {
-    const saved=this.studio.preferencias()??preferenciasIniciales();
+  private iniciar(base?:PreferenciasStyle):PreferenciasStyle {
+    const saved=base??(this.tiendaReal?preferenciasIniciales():this.studio.preferencias()??preferenciasIniciales());
     const anchor=this.catalogo.publicados().find(p=>p.id===this.ancla());
     const c=anchor?.categoria??this.route.snapshot.queryParamMap.get('categoria');
     let pref=c&&['Mujer','Hombre','Infantil'].includes(c)&&c!==saved.categoria?{...saved,categoria:c as CategoriaProducto,subcategorias:[],tallaSuperior:'',tallaInferior:'',colores:[]}: {...saved};
@@ -66,14 +72,16 @@ export class StyleStudio {
     if(anchor&&color&&anchor.variantes.some(v=>v.color===color))pref={...pref,colores:[color,...pref.colores.filter(c=>c!==color)]};
     return pref;
   }
-  cambiarCategoria(categoria:CategoriaProducto){if(this.ancla()||categoria===this.pref().categoria)return;this.pref.update(p=>({...p,categoria,subcategorias:[],tallaSuperior:'',tallaInferior:'',colores:[]}));}
+  cargarPreferencias(){const d=this.preferenciasReal?.dato();if(!d||!this.preferenciasReal?.tiene())return;this.pref.set(this.iniciar(preferenciasDesdeApi(d)));this.resetLook();this.avisoPreferencias.set(d.preferred_sizes.length?'Preferencias recuperadas. Confirma las tallas superior e inferior en el paso 3.':'Preferencias recuperadas de tu cuenta.');this.irPaso(1);}
+  async guardarEnCuenta(){if(!this.api?.esCliente()||!this.preferenciasReal||!this.pref().estilos.length||!Number.isFinite(this.pref().presupuesto)||this.pref().presupuesto<=0||this.pref().presupuesto>99999999.99)return;this.avisoPreferencias.set('');const ok=await this.preferenciasReal.guardar(this.pref());this.avisoPreferencias.set(ok?'Preferencias guardadas en tu cuenta.':this.preferenciasReal.error()||'No fue posible guardar las preferencias.');}
+  cambiarCategoria(categoria:CategoriaProducto){if(this.anclaProducto()||categoria===this.pref().categoria)return;this.pref.update(p=>({...p,categoria,subcategorias:[],tallaSuperior:'',tallaInferior:'',colores:[]}));}
   alternarEstilo(estilo:Estilo){this.pref.update(p=>({...p,estilos:p.estilos.includes(estilo)?p.estilos.filter(x=>x!==estilo):[...p.estilos,estilo]}));}
   alternarSubcategoria(id:string){this.pref.update(p=>({...p,subcategorias:p.subcategorias.includes(id)?p.subcategorias.filter(x=>x!==id):[...p.subcategorias,id]}));}
   alternarColor(color:string){this.pref.update(p=>({...p,colores:p.colores.includes(color)?p.colores.filter(x=>x!==color):[...p.colores,color]}));}
   talla(tipo:'tallaSuperior'|'tallaInferior',valor:string){this.pref.update(p=>({...p,[tipo]:valor}));}
   ocasion(ocasion:Ocasion){this.pref.update(p=>({...p,ocasion}));}
   presupuesto(valor:string){this.pref.update(p=>({...p,presupuesto:Number(valor)}));}
-  avanzar(){this.mensaje.set('');if(this.paso()===1&&!this.pref().estilos.length){this.mensaje.set('Selecciona al menos un estilo.');return;}if(this.paso()===3&&((this.pref().tallaSuperior&&!this.tallasSuperior().includes(this.pref().tallaSuperior))||(this.pref().tallaInferior&&!this.tallasInferior().includes(this.pref().tallaInferior)))){this.mensaje.set('La talla guardada ya no tiene existencias. Elige otra o selecciona cualquier talla.');return;}if(this.paso()===4){if(!Number.isFinite(this.pref().presupuesto)||this.pref().presupuesto<=0){this.mensaje.set('Indica un presupuesto mayor a cero.');return;}this.studio.guardarPreferencias(this.pref());this.resetLook();}this.irPaso(Math.min(5,this.paso()+1));}
+  avanzar(){this.mensaje.set('');if(this.paso()===1&&!this.pref().estilos.length){this.mensaje.set('Selecciona al menos un estilo.');return;}if(this.paso()===3&&((this.pref().tallaSuperior&&!this.tallasSuperior().includes(this.pref().tallaSuperior))||(this.pref().tallaInferior&&!this.tallasInferior().includes(this.pref().tallaInferior)))){this.mensaje.set('La talla guardada ya no tiene existencias. Elige otra o selecciona cualquier talla.');return;}if(this.paso()===4){if(!Number.isFinite(this.pref().presupuesto)||this.pref().presupuesto<=0){this.mensaje.set('Indica un presupuesto mayor a cero.');return;}if(!this.tiendaReal)this.studio.guardarPreferencias(this.pref());this.resetLook();}this.irPaso(Math.min(5,this.paso()+1));}
   atras(){this.irPaso(Math.max(1,this.paso()-1));}
   editar(){this.resetLook();this.irPaso(1);}
   quitarAncla(){this.ancla.set(undefined);this.resetLook();}

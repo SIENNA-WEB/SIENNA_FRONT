@@ -4,6 +4,8 @@ import { firstValueFrom, Observable, timeout } from 'rxjs';
 import { siennaApiUrl } from './api-url';
 
 export interface CuentaApi { id: number; name: string; last_name?: string; second_last_name?: string|null; email: string; phone?: string|null; role: string | {name: string}; active?: boolean; }
+export interface PerfilActualizacionApi { name:string; last_name:string; second_last_name:string|null; phone:string|null; }
+export interface PreferenciasApi { preferred_sizes:string[]; preferred_colors:string[]; preferred_categories:string[]; preferred_styles:string[]; preferred_occasions:string[]; min_budget:number|null; max_budget:number|null; }
 export interface RegistroApi { name:string; last_name:string; second_last_name?:string; email:string; phone?:string; password:string; password_confirmation:string; }
 export function nombreCompleto(cuenta:CuentaApi):string { return [cuenta.name, cuenta.last_name, cuenta.second_last_name].filter(Boolean).join(' '); }
 export interface AccesoApi { token?: string; mfa_required?: boolean; challenge?: string; }
@@ -17,7 +19,7 @@ export interface PaginaPedidosApi { items:PedidoApi[]; meta:{current_page:number
 export interface FavoritoApi { id:number; product_id:number; }
 export interface ItemCarritoApi { id:number; variant_id:number; product_id:number; name:string; sku:string; size:string; color:string; quantity:number; unit_price:number; subtotal:number; stock:number; available:boolean; images?:{url:string;variant_id:number|null;is_primary:boolean}[]; }
 export interface CarritoApi { id:number; items:ItemCarritoApi[]; totals:{items_count:number;subtotal:number;total:number;currency:string}; }
-export interface EstadoPagoApi { status: string; payment_status: string; }
+export interface EstadoPagoApi { status: string; payment_status?: string; order_ref?: string; total?: number; currency?: string; }
 
 // Persistencia temporal inyectable: solo la aplicación real la activa.
 export const ALMACEN_SESION = new InjectionToken<Storage|null>('Almacén temporal de sesión');
@@ -125,6 +127,14 @@ export class IntegrationApi {
   otpEnviar(email:string,channel:'sms'|'voice') { return this.request<unknown>('POST','/auth/otp/send',{email,channel}); }
   otpVerificar(email:string,channel:'sms'|'voice',code:string) { return this.request<{reset_token?:string}>('POST','/auth/otp/verify',{email,channel,code}); }
   private compraCliente<T>(action:()=>Promise<T>):Promise<T> {return this.esCliente()?action():Promise.reject(new Error('El checkout conectado requiere una cuenta de cliente.'));}
+  async actualizarPerfil(datos:PerfilActualizacionApi) {
+    const anterior=this.cuenta();
+    const u=await this.compraCliente(()=>this.request<CuentaApi>('PATCH','/auth/me',{name:datos.name.trim(),last_name:datos.last_name.trim(),second_last_name:datos.second_last_name?.trim()||null,phone:datos.phone?.trim()||null},true));
+    if(!anterior||!u||u.id!==anterior.id||u.email!==anterior.email||u.role!=='customer'||u.active===false||typeof u.name!=='string')throw new Error('Respuesta de perfil incompatible.');
+    this.account.set(u);return u;
+  }
+  preferenciasCliente(){return this.compraCliente(()=>this.request<PreferenciasApi>('GET','/me/preferences',undefined,true));}
+  guardarPreferenciasCliente(datos:PreferenciasApi){return this.compraCliente(()=>this.request<PreferenciasApi>('PUT','/me/preferences',datos,true));}
   carrito() { return this.compraCliente(()=>this.request<CarritoApi>('GET','/cart',undefined,true)); }
   favoritos() {return this.compraCliente(()=>this.request<{items:FavoritoApi[]}>('GET','/favorites',undefined,true));}
   agregarFavorito(product_id:number) {return this.compraCliente(()=>this.request<FavoritoApi>('POST','/favorites',{product_id},true));}
