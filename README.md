@@ -1471,7 +1471,7 @@ Para una entrega desplegada se requiere registrar URL HTTPS, commit publicado, f
 Logging debe permitir rastrear errores mediante identificadores de correlación y registrar eventos relevantes (autenticación fallida, cambios de inventario y transición de pedido) sin guardar contraseñas, tokens, códigos MFA, datos de tarjeta o datos personales innecesarios. Configuración de alertas/retención debe confirmarse con el entorno real.
 
 ## 22. Manual de usuario y evidencias
-
+docs/anexos/Manual_SIENNA_Work_Oficial.pdf
 ### Cliente (demo)
 1. Abrir la categoría, filtrar productos y consultar el detalle.
 2. Elegir talla y color cuando apliquen y agregar el artículo a la bolsa.
